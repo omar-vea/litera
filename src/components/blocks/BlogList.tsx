@@ -8,6 +8,8 @@ import './BlogList.css';
 /* Обложки статей пока на живом сайте (litera.studio/wp-content, см. remotePatterns в next.config). */
 
 function Cover({ src, width, height }: { src: string; width: number; height: number }) {
+  // без обложки — серая подложка того же размера, сетка не прыгает
+  if (!src) return <span className="ls-cover-empty" style={{ aspectRatio: `${width} / ${height}` }} />;
   return (
     <Image
       src={src}
@@ -38,9 +40,11 @@ export function BlogList({ top, columns }: { top: Post[]; columns: Rubric[][] })
       <div className="ls-blog-cols">
         {columns.map((col, i) => (
           <div key={i}>
-            {col.map((r) => (
-              <RubricList key={r.title} rubric={r} />
-            ))}
+            {col
+              .filter((r) => r.posts.length) // пустая рубрика — без заголовка-сироты
+              .map((r) => (
+                <RubricList key={r.title} rubric={r} />
+              ))}
           </div>
         ))}
       </div>

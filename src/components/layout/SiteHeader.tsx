@@ -242,9 +242,9 @@ export function SiteHeader({ noHero = false, ctaHref = '#zayavka' }: Props) {
           <a href={site.phone.href}>{site.phone.display}</a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <p className="ls-menu-links">
-            <a href={site.messengers.telegram}>Telegram</a>
-            <a href={site.messengers.whatsapp}>WhatsApp</a>
-            <a href={site.messengers.max}>Max</a>
+            {site.messengers.telegram && <a href={site.messengers.telegram}>Telegram</a>}
+            {site.messengers.whatsapp && <a href={site.messengers.whatsapp}>WhatsApp</a>}
+            {site.messengers.max && <a href={site.messengers.max}>Max</a>}
           </p>
         </div>
       </div>

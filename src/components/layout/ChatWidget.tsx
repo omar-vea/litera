@@ -9,7 +9,7 @@ const channels = [
   { label: 'Telegram', href: site.messengers.telegram },
   { label: 'WhatsApp', href: site.messengers.whatsapp },
   { label: 'Max', href: site.messengers.max },
-];
+].filter((c) => c.href); // мессенджер без ссылки в site-settings не выводится
 
 /**
  * Кнопка связи в углу. На телефоне не висит на первом экране — перекрывает
@@ -77,6 +77,8 @@ export function ChatWidget() {
       document.removeEventListener('pointerdown', onPointer);
     };
   }, [open]);
+
+  if (!channels.length) return null;
 
   return (
     <div ref={root} className={`ls-chat${away ? ' ls-is-away' : ''}`}>

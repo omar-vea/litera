@@ -41,7 +41,7 @@ export function SectionList({ items }: { items: Tile[] }) {
       <h2 className="ls-sr-only">Разделы</h2>
       <ul className="ls-rows">
         {items.map((t) => (
-          <Row key={t.href} tile={t} sizes="(min-width: 1024px) 200px, 120px" />
+          <Row key={t.href + t.title} tile={t} sizes="(min-width: 1024px) 200px, 120px" />
         ))}
       </ul>
     </section>
@@ -61,20 +61,22 @@ export function Catalog({ columns }: { columns: CatalogGroup[][] }) {
       <div className="ls-rows-cols">
         {columns.map((groups, i) => (
           <div key={i} className="ls-cat-col">
-            {groups.map((g) => (
-              <div key={g.title} className="ls-cat-group">
-                <h3>{g.title}</h3>
-                <ul className="ls-rows">
-                  {g.items.map((t) => (
-                    <Row
-                      key={t.href}
-                      tile={t}
-                      sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, 50vw"
-                    />
-                  ))}
-                </ul>
-              </div>
-            ))}
+            {groups
+              .filter((g) => g.items.length) // группа без услуг — без заголовка-сироты
+              .map((g) => (
+                <div key={g.title} className="ls-cat-group">
+                  <h3>{g.title}</h3>
+                  <ul className="ls-rows">
+                    {g.items.map((t) => (
+                      <Row
+                        key={t.href + t.title}
+                        tile={t}
+                        sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, 50vw"
+                      />
+                    ))}
+                  </ul>
+                </div>
+              ))}
           </div>
         ))}
       </div>

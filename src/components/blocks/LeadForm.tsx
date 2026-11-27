@@ -1,16 +1,14 @@
 'use client';
 
-import { useActionState, useEffect, useRef, useState } from 'react';
+import { Fragment, useActionState, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { site } from '@/content/site';
 import { submitLead } from '@/app/actions.static';
-import type { LeadState } from '@/app/actions';
+import { FILE_LIMIT, PHONE, type LeadState } from '@/lib/lead';
 import { withBase } from '@/lib/base';
 import '@/styles/shared/form.css';
 
-const FILE_LIMIT = 25 * 1024 * 1024; // отраслевая норма для макетов
 const FILE_NOTE = 'PDF, AI, CDR, PSD, фото или архив — до 25 МБ';
-const PHONE = /^[\d\s()+\-]{7,}$/;
 const channels = [
   { value: 'telegram', label: 'Telegram' },
   { value: 'whatsapp', label: 'WhatsApp' },
@@ -18,6 +16,13 @@ const channels = [
   { value: 'звонок', label: 'Звонок' },
   { value: 'почта', label: 'Почта' },
 ];
+
+// Мессенджер без ссылки в site-settings из строки «Не любите формы…» пропадает.
+const chats = [
+  { label: 'Telegram', href: site.messengers.telegram },
+  { label: 'WhatsApp', href: site.messengers.whatsapp },
+  { label: 'Max', href: site.messengers.max },
+].filter((m) => m.href);
 
 const sizeLabel = (b: number) =>
   b < 1024 * 1024
@@ -48,6 +53,7 @@ export function LeadForm() {
   }, [state.status]);
 
   const sent = state.status === 'sent';
+  const err = state.status === 'error' ? state.field : undefined;
   const fileNote = heavy.length
     ? heavy.length === 1
       ? `Файл ${heavy[0]} тяжелее 25 МБ — пришлите ссылкой на облако`
@@ -99,11 +105,13 @@ export function LeadForm() {
               autoComplete="tel"
               inputMode="tel"
               required
-              aria-invalid={state.status === 'error' && state.field === 'phone'}
+              // формат проверяет браузер до отправки, иначе кривой номер ловил бы только сервер
+              pattern="[\d\s\(\)\+\-]{7,}"
+              aria-invalid={err === 'phone'}
+              aria-describedby={err === 'phone' ? 'lead-err' : undefined}
               onInput={(e) => e.currentTarget.setCustomValidity('')}
               onInvalid={(e) => {
-                const v = e.currentTarget.value.trim();
-                if (v && !PHONE.test(v))
+                if (!PHONE.test(e.currentTarget.value.trim()))
                   e.currentTarget.setCustomValidity(
                     'Укажите номер телефона — по нему мы напишем в мессенджер или позвоним',
                   );
@@ -204,12 +212,22 @@ export function LeadForm() {
           <p className={`ls-file-note${heavy.length ? ' ls-err' : ''}`}>{fileNote}</p>
 
           <label className="ls-agree">
-            <input type="checkbox" name="agreement" required />
+            <input
+              type="checkbox"
+              name="agreement"
+              required
+              aria-invalid={err === 'agreement'}
+              aria-describedby={err === 'agreement' ? 'lead-err' : undefined}
+            />
             <span>
               Даю{' '}
-              <a href={withBase(site.legal[1].href)} target="_blank" rel="noopener">
-                согласие
-              </a>{' '}
+              {site.legal[1].href ? (
+                <a href={withBase(site.legal[1].href)} target="_blank" rel="noopener">
+                  согласие
+                </a>
+              ) : (
+                'согласие'
+              )}{' '}
               {site.company.name} на обработку моих персональных данных для ответа на заявку и подтверждаю,
               что ознакомлен с{' '}
               {site.legal[0].href ? (
@@ -226,7 +244,7 @@ export function LeadForm() {
             нём телефон, оставленный в форме.
           </p>
           {state.status === 'error' && (
-            <p className="ls-file-note ls-err" role="alert">
+            <p className="ls-file-note ls-err" role="alert" id="lead-err">
               {state.message}
             </p>
           )}
@@ -244,10 +262,20 @@ export function LeadForm() {
           <li>Пришлём смету и первый вариант макета</li>
         </ol>
         <p className="ls-or">
-          {sent ? 'Если нужно быстрее — напишите в ' : 'Не любите формы\u00a0— напишите в '}
-          <a href={site.messengers.telegram}>Telegram</a>, <a href={site.messengers.whatsapp}>WhatsApp</a> или{' '}
-          <a href={site.messengers.max}>Max</a>, позвоните{' '}
-          <a href={site.phone.href}>{site.phone.display.replace(/ /g, '\u00a0')}</a> или напишите на{' '}
+          {sent ? 'Если нужно быстрее\u00a0— ' : 'Не любите формы\u00a0— '}
+          {chats.length > 0 && (
+            <>
+              напишите в{' '}
+              {chats.map((m, i) => (
+                <Fragment key={m.label}>
+                  {i > 0 && (i === chats.length - 1 ? ' или ' : ', ')}
+                  <a href={m.href}>{m.label}</a>
+                </Fragment>
+              ))}
+              ,{' '}
+            </>
+          )}
+          позвоните <a href={site.phone.href}>{site.phone.display.replace(/ /g, '\u00a0')}</a> или напишите на{' '}
           <a href={`mailto:${site.email}`}>{site.email}</a>.
         </p>
       </div>

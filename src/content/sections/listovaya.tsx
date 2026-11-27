@@ -206,6 +206,12 @@ export const listovaya: SectionPage = {
             title: 'Кубарики',
             note: 'Блок для записей с логотипом, склеенный или в подставке',
             href: '/dizajn-kubarika',
+            img: {
+              src: '/img/services/kubariki.jpg',
+              w: 416,
+              h: 416,
+              alt: 'Кубарик в прозрачной подставке',
+            },
           },
         ],
       },
@@ -227,6 +233,12 @@ export const listovaya: SectionPage = {
             title: 'Билеты',
             note: 'С нумерацией, отрывным корешком и защитой от подделки',
             href: '/dizajn-bileta',
+            img: {
+              src: '/img/services/bilety.jpg',
+              w: 416,
+              h: 416,
+              alt: 'Билеты с отрывным корешком',
+            },
           },
           {
             title: 'Бейджи',

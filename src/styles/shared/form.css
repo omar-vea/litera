@@ -48,11 +48,11 @@
   color: var(--muted);
 }
 
-/* Что нужно напечатать: одна строка, растёт по мере ввода (assets/js/form-task.js) */
+/* Что нужно напечатать: растёт по мере ввода (onInput в LeadForm) */
 /* Поле в две строки на телефоне: подсказка «Что печатаем, тираж, срок,
    комментарии» — это 328 пикселей, а внутри поля при 390 остаётся 318,
    и хвост обрезался. С 600 подсказка влезает в строку, там поле обычное.
-   Дальше поле растёт по вводу — assets/js/form-task.js. */
+   Дальше поле растёт по вводу — onInput в LeadForm. */
 .ls-lead-form textarea {
   margin-top: 10px;
   width: 100%;
@@ -182,20 +182,9 @@
   height: 56px;
   font-size: var(--t-h3);
 }
-.ls-lead-form .ls-btn:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-/* .ls-sent и .ls-sent-mark создаёт assets/js/form-submit.js после отправки */
+/* после отправки форма сменяется знаком (LeadForm, state.status === 'sent') */
 .ls-lead-form .ls-sent {
   margin-top: 20px;
-}
-.ls-lead-form .ls-sent p {
-  margin: 16px 0 0;
-  font-size: var(--t-base);
-  line-height: 1.5;
-  color: var(--ink-2);
-  max-width: 34ch;
 }
 .ls-lead-form .ls-sent-mark {
   display: block;
@@ -263,9 +252,13 @@
   line-height: 1.35;
   color: var(--muted);
 }
-/* .ls-err включает assets/js/file-attach.js, когда файл тяжелее лимита */
+/* ошибка: файл тяжелее лимита или ответ проверки с сервера */
 .ls-lead-form .ls-file-note.ls-err {
-  color: var(--ink);
+  color: var(--err);
+}
+/* поле, на которое указала ошибка; сбрасывается при следующей отправке */
+.ls-lead-form input[aria-invalid='true'] {
+  border-color: var(--err);
 }
 .ls-lead-form .ls-file-list {
   margin-top: 20px;
@@ -288,7 +281,7 @@
 .ls-lead-form .ls-file-list li + li {
   border-top: 1px solid var(--line);
 }
-/* .ls-n и .ls-s создаёт assets/js/file-attach.js — имя файла и его размер */
+/* имя файла и его размер в списке прикреплённых */
 .ls-lead-form .ls-file-list .ls-n {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -346,7 +339,7 @@
 }
 .ls-lead-form .ls-agree input:checked {
   border-color: var(--ink);
-  background: var(--ink) url('/litera/img/check.svg') center / 12px 9px no-repeat;
+  background: var(--ink) url('../../../public/img/check.svg') center / 12px 9px no-repeat;
 }
 .ls-lead-form .ls-agree input:focus-visible {
   outline: none;

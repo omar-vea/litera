@@ -4,7 +4,7 @@
 // Next подключает стили компонентов в порядке импорта, и он меняется при
 // переходах между страницами, поэтому таких мест быть не должно.
 //
-//   npm run build && npm start      (сервер на 3100: PORT=3100 npm start)
+//   npm run build && npm run serve   (собранный сайт на 3100)
 //   node scripts/css-conflicts.mjs / /dizajn-vizitki ...
 //
 // Нужен Google Chrome. Вывод «ВСЕГО конфликтов: 0» — каскад в порядке.
@@ -16,7 +16,7 @@ const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return
 const files = walk(join(ROOT, 'src'));
 const order = files.map((f) => relative(join(ROOT, 'src'), f));
 const css = Object.fromEntries(files.map((f) => [relative(join(ROOT, 'src'), f), readFileSync(f, 'utf8')]));
-const BASE = process.env.BASE || 'http://localhost:3100';
+const BASE = process.env.BASE || 'http://localhost:3100/litera';
 const PORT = +(process.env.CDP_PORT || 9481); const pages = process.argv.slice(2);
 const c = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=/tmp/cdp-conf-${PORT}`, 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); let t;

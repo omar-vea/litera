@@ -24,6 +24,10 @@
 .ls-more summary:hover {
   text-decoration-color: var(--ink);
 }
+.ls-more summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
 .ls-more .ls-s-open,
 .ls-more[open] .ls-s-closed {
   display: none;

@@ -4,7 +4,7 @@ import type { SectionPage, Tile } from '@/content/sections/types';
 import type { DirectionPage } from '@/content/direction-pages/types';
 import type { CaseData } from '@/components/templates/CaseTemplate';
 import type { WorksSet } from '@/content/works';
-import type { Direction } from '@/content/directions';
+import { directions, type Direction } from '@/content/directions';
 import Link from 'next/link';
 import { prodHeroes } from '@/content/prod-heroes';
 import { Rich, plain } from './Rich';
@@ -28,6 +28,11 @@ export type Page =
   | { kind: 'section'; page: SectionPage; title: string }
   | { kind: 'service'; data: ServiceData; title: string }
   | { kind: 'case'; data: CaseData; title: string };
+
+const dirShot = (slug: Dir) => {
+  const d = directions.find((x) => x.slug === slug)!;
+  return { src: d.shot.src, w: 1100, h: 1100, alt: d.shot.alt };
+};
 
 const plural = (n: number) =>
   `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'услуга' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'услуги' : 'услуг'}`;
@@ -78,7 +83,7 @@ const byName = (name: string) => {
 function works(projects: ProdProject[], tax: string[], skip?: number, name?: string): WorksSet | undefined {
   const named = name ? byName(name) : () => false;
   const list = projects
-    .filter((p) => p.id !== skip && (p.prod.some((t) => tax.includes(t)) || named(p)))
+    .filter((p) => p.id !== skip && p.slides.length && (p.prod.some((t) => tax.includes(t)) || named(p)))
     .slice(0, 4);
   if (list.length < 3) return undefined;
   return {
@@ -221,6 +226,7 @@ export function build(slug: string, cat: Catalog, projects: ProdProject[]): Page
       : cat.services.filter((x) => x.id !== s.id && x.cat === s.cat).slice(0, 6);
     // у большинства услуг на проде описание — только список: первый пункт идёт под заголовок
     const intro = plain(s.desc);
+    const set = works(projects, s.tax, undefined, s.title);
     const list = points(s.desc);
     const value = bullets(intro ? list : list.slice(1));
     return {
@@ -234,9 +240,10 @@ export function build(slug: string, cat: Catalog, projects: ProdProject[]): Page
         back: home ? { href: `/${home.slug}`, label: home.title } : { href: '/', label: 'Главная' },
         title: s.title,
         desc: intro || (list[0] ? sentence(list[0]) : ''),
-        // кадр из портфолио, иначе своё фото, иначе обложка из карточки
-        hero: picked(s.slug, projects) ?? s.head ?? s.img!,
-        works: works(projects, s.tax, undefined, s.title),
+        // кадр из портфолио, иначе своё фото, иначе обложка из карточки, иначе кадр первой
+        // подходящей работы, иначе снимок направления: первый экран без фото не бывает
+        hero: picked(s.slug, projects) ?? s.head ?? s.img ?? set?.works[0].shots[0] ?? dirShot(dir(home)),
+        works: set,
         value: value.length ? { title: 'Что сделаем', items: value } : undefined,
         about: about('Об услуге', s.more, s.moreTitle),
         related: similar.length

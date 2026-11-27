@@ -46,14 +46,17 @@ export async function GET() {
     const r = root(s.cat);
     if (r) for (const t of s.tax) if (!byTag.has(t)) byTag.set(t, r);
   }
-  const w = list.map((p) => [
-    p.title,
-    old.get(p.key) ?? TAGS[p.dir[0]] ?? p.prod.map((t) => byTag.get(t)).find(Boolean) ?? '',
-    p.prod,
-    p.slides[0].src,
-    p.ind,
-    p.tech,
-    p.id,
-  ]);
+  // работа без кадров в сетку не попадает: показать нечего, а страница работы её тоже не рисует
+  const w = list
+    .filter((p) => p.slides.length)
+    .map((p) => [
+      p.title,
+      old.get(p.key) ?? TAGS[p.dir[0]] ?? p.prod.map((t) => byTag.get(t)).find(Boolean) ?? '',
+      p.prod,
+      p.slides[0].src,
+      p.ind,
+      p.tech,
+      p.id,
+    ]);
   return Response.json({ g: NAMES, w });
 }

@@ -57,7 +57,7 @@ export function CaseTemplate({ data }: { data: CaseData }) {
           <section className="ls-case-head">
             <BackLink href="/projects" label="Работы" />
             <h1 className="ls-title">{data.title}</h1>
-            <p className="ls-desc">{typo(data.description)}</p>
+            {data.description && <p className="ls-desc">{typo(data.description)}</p>}
           </section>
 
           {data.facts.length > 0 && (
@@ -83,7 +83,7 @@ export function CaseTemplate({ data }: { data: CaseData }) {
           {data.inline && bothTexts && (
             <figure className="ls-case-inline">
               <GalleryPic src={data.inline.src} alt={data.inline.alt} />
-              <figcaption>{data.inline.caption}</figcaption>
+              {data.inline.caption && <figcaption>{data.inline.caption}</figcaption>}
             </figure>
           )}
 
@@ -103,7 +103,7 @@ export function CaseTemplate({ data }: { data: CaseData }) {
               {gallery.map((g) => (
                 <figure key={g.src} className={'wide' in g && g.wide ? 'is-wide' : undefined}>
                   <GalleryPic src={g.src} alt={g.alt} />
-                  <figcaption>{g.caption}</figcaption>
+                  {g.caption && <figcaption>{g.caption}</figcaption>}
                 </figure>
               ))}
             </section>

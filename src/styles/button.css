@@ -33,6 +33,13 @@
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
+/* недоступна или занята (форма отправляется): бледнеет и не реагирует */
+.ls-btn:disabled,
+.ls-btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: default;
+  scale: 1;
+}
 
 /* ── Размеры ──────────────────────────────────────────────────── */
 /* 44 — тап-цель для пальца, 36 — для мыши в шапке */
@@ -55,16 +62,20 @@
   background: var(--ink);
   color: var(--paper);
 }
-.ls-btn-main:hover {
-  background: var(--ink-hover);
+@media (hover: hover) {
+  .ls-btn-main:hover:not(:disabled) {
+    background: var(--ink-hover);
+  }
 }
 /* светлая: на тёмном фоне — баннер, виджет, панель меню */
 .ls-btn-light {
   background: var(--paper);
   color: var(--ink);
 }
-.ls-btn-light:hover {
-  background: var(--line);
+@media (hover: hover) {
+  .ls-btn-light:hover:not(:disabled) {
+    background: var(--line);
+  }
 }
 .ls-btn-light:focus-visible {
   outline-color: var(--paper);
@@ -75,7 +86,9 @@
   color: var(--ink);
   border: 1.5px solid var(--ink);
 }
-.ls-btn-line:hover {
-  background: var(--ink);
-  color: var(--paper);
+@media (hover: hover) {
+  .ls-btn-line:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--paper);
+  }
 }

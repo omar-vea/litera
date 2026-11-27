@@ -6,6 +6,8 @@
  * Страницы по этим данным рисует `ProdPage` уже в браузере.
  */
 
+import { prodTitles } from '@/content/prod-titles';
+
 const SITE = 'https://litera.studio';
 
 /** Богатый текст Payload (lexical) — как есть, рисует `Rich`. */
@@ -69,10 +71,20 @@ export type ProdText = {
 
 type Raw = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 
-async function get(path: string): Promise<Raw> {
+async function page(path: string): Promise<Raw> {
   const r = await fetch(`${SITE}/api/${path}`, { cache: 'force-cache' });
   if (!r.ok) throw new Error(`Прод ответил ${r.status} на ${path}`);
   return r.json();
+}
+
+// С ноября 2026 Payload на проде отдаёт не больше 50 записей за запрос, сколько ни проси
+// в `limit`, — добираем остальные страницы.
+async function get(path: string): Promise<Raw> {
+  const first = await page(path);
+  const rest = await Promise.all(
+    Array.from({ length: (first.totalPages ?? 1) - 1 }, (_, i) => page(`${path}&page=${i + 2}`)),
+  );
+  return { ...first, docs: [first.docs, ...rest.map((r) => r.docs)].flat() };
 }
 
 const img = (m: Raw | null | undefined, alt = ''): ProdImg | undefined =>
@@ -111,7 +123,7 @@ function base(d: Raw) {
   return {
     id: d.id,
     slug: d.slug,
-    title: name(d.title),
+    title: prodTitles[d.slug] ?? name(d.title),
     order: d.menuOrder ?? 0,
     img: img(d.image ?? d.images?.[0], d.title),
     desc: rich(d.description),
@@ -143,32 +155,27 @@ export async function catalog() {
   return { cats: all.filter(live), services: list };
 }
 
+// Коллекция `portfolio`. Прежний `/api/projects` (выгрузка для старого фронта) с ноября 2026
+// отдаёт только первые 12 работ и параметры страниц не принимает.
 export async function projects(): Promise<ProdProject[]> {
-  const data = await get('projects?perPage=2000');
-  return (data.posts as Raw[]).map((p) => {
-    const tags: Record<string, string[]> = {};
-    for (const t of String(p.tags ?? '').split(',')) {
-      const [, name, kind] = t.split('|');
-      if (name && kind) (tags[kind] ??= []).push(name);
-    }
-    const urls = String(p.slides || p.image?.url || '')
-      .split('|')
-      .filter(Boolean);
-    const first = new URL(urls[0] ?? '/x', SITE);
+  const data = await get('portfolio?limit=50&depth=1');
+  const titles = (a?: Raw[]) => (a ?? []).map((t) => t?.title).filter(Boolean);
+  return (data.docs as Raw[]).map((p) => {
+    const slides = ((p.slider ?? []) as Raw[]).filter((m) => m?.url);
     return {
       id: p.id,
-      title: p.title,
-      slides: urls.map((u, i) => ({
-        src: SITE + u,
-        w: i === 0 ? (p.image?.width ?? 1200) : 1200,
-        h: i === 0 ? (p.image?.height ?? 800) : 800,
+      title: name(p.title),
+      slides: slides.map((m) => ({
+        src: SITE + m.url,
+        w: m.width ?? 1200,
+        h: m.height ?? 800,
         alt: p.title,
       })),
-      dir: tags.portfolio_direction ?? [],
-      prod: tags.portfolio_product ?? [],
-      tech: tags.portfolio_technology ?? [],
-      ind: tags.portfolio_branch ?? [],
-      key: `${first.searchParams.get('prefix') ?? ''}/${first.pathname.split('/').pop()}`,
+      dir: titles(p.directions),
+      prod: titles(p.products),
+      tech: titles(p.technologies),
+      ind: titles(p.branches),
+      key: slides[0] ? `${slides[0].prefix ?? ''}/${slides[0].filename}` : '/x',
     };
   });
 }
@@ -203,7 +210,7 @@ export async function texts() {
   ]);
   const text = (d: Raw): ProdText => ({
     slug: d.slug,
-    title: name(d.title),
+    title: prodTitles[d.slug] ?? name(d.title),
     seo: seo(d),
     img: img(d.featuredImage, d.title),
     body: body(d),

@@ -121,3 +121,10 @@
     margin-top: 0;
   }
 }
+
+/* статья без обложки: подложка вместо картинки (Cover в BlogList.tsx) */
+.ls-cover-empty {
+  display: block;
+  width: 100%;
+  background: var(--placeholder);
+}

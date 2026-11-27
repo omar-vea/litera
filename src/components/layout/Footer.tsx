@@ -3,6 +3,12 @@ import { site } from '@/content/site';
 import { directions } from '@/content/directions';
 import './Footer.css';
 
+const messengers: { label: string; href: string }[] = [
+  { label: 'WhatsApp', href: site.messengers.whatsapp },
+  { label: 'Telegram', href: site.messengers.telegram },
+  { label: 'Max', href: site.messengers.max },
+];
+
 export function Footer() {
   return (
     <footer className="ls-foot">
@@ -21,12 +27,14 @@ export function Footer() {
             <li>
               <a href={`mailto:${site.email}`}>{site.email}</a>
             </li>
-            <li>
-              <a href={site.messengers.telegram}>Telegram</a>
-            </li>
-            <li>
-              <a href={site.messengers.max}>Max</a>
-            </li>
+            {/* Мессенджер без ссылки в site-settings не выводится: заказчик включает его сам. */}
+            {messengers
+              .filter((m) => m.href)
+              .map((m) => (
+                <li key={m.label}>
+                  <a href={m.href}>{m.label}</a>
+                </li>
+              ))}
           </ul>
           <p className="ls-addr">
             <a href={site.address.map} target="_blank" rel="noopener">
@@ -68,11 +76,13 @@ export function Footer() {
         <div className="ls-foot-group">
           <h3>Соцсети</h3>
           <ul>
-            {site.socials.map((s) => (
-              <li key={s.href}>
-                <a href={s.href}>{s.label}</a>
-              </li>
-            ))}
+            {site.socials
+              .filter((s) => s.href)
+              .map((s) => (
+                <li key={s.href}>
+                  <a href={s.href}>{s.label}</a>
+                </li>
+              ))}
           </ul>
         </div>
       </div>

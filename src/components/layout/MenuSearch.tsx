@@ -86,7 +86,11 @@ let cache: Promise<{ data: Data; names: string[] }> | null = null;
 const load = () =>
   (cache ??= fetch(withBase('/data/services.json'))
     .then((r) => r.json() as Promise<Data>)
-    .then((data) => ({ data, names: data.s.map((x) => norm(x[0])) })));
+    .then((data) => ({ data, names: data.s.map((x) => norm(x[0])) }))
+    .catch((e) => {
+      cache = null; // не запоминаем сбой: следующий ввод попробует снова
+      throw e;
+    }));
 
 type Props = { onAsk: (text: string) => void; resetKey: number };
 
@@ -105,7 +109,14 @@ export function MenuSearch({ onAsk, resetKey }: Props) {
   }, [resetKey]);
 
   const update = async (raw: string) => {
-    const { data, names } = await load();
+    const loaded = await load().catch(() => null);
+    // индекс не загрузился — пустая выдача: под ней кнопка «Описать задачу», человек не застрянет
+    if (!loaded) {
+      setHits([]);
+      setOpen(true);
+      return;
+    }
+    const { data, names } = loaded;
     setHits(
       search(data, names, raw).map((i) => {
         const [name, path, group] = data.s[i];

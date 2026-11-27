@@ -108,7 +108,8 @@ export default function HomePage() {
             </p>
           </Directions>
 
-          <section className="ls-small">
+          {/* Блок «Малый тираж» пока скрыт: текст дорабатывается. Вернуть — убрать hidden. */}
+          <section className="ls-small" hidden>
             <span className="ls-small-num" aria-hidden="true">
               30
             </span>

@@ -49,7 +49,7 @@ export function ArticleTemplate({ data }: { data: ArticleData }) {
           headline: data.metaTitle,
           datePublished: data.published,
           dateModified: data.modified,
-          image: data.image,
+          ...(data.image && { image: data.image }),
           author: { '@type': 'Organization', name: site.name },
           publisher: { '@type': 'Organization', name: site.name, url: `${site.url}/` },
         }}
@@ -80,13 +80,15 @@ export function ArticleTemplate({ data }: { data: ArticleData }) {
             </div>
           </aside>
         </article>
-        <section className="ls-article-more ls-blog">
-          <div className="ls-works-head">
-            <h2>{data.rubric.more}</h2>
-            <Link href="/blog">Все статьи</Link>
-          </div>
-          <PostRows posts={data.related} />
-        </section>
+        {data.related.length > 0 && (
+          <section className="ls-article-more ls-blog">
+            <div className="ls-works-head">
+              <h2>{data.rubric.more}</h2>
+              <Link href="/blog">Все статьи</Link>
+            </div>
+            <PostRows posts={data.related} />
+          </section>
+        )}
         <LeadForm />
         <Proof />
       </div>

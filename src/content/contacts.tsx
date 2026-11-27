@@ -20,7 +20,7 @@ export const contactMessengers = [
   { label: 'WhatsApp', href: site.messengers.whatsapp },
   { label: 'Max', href: site.messengers.max },
   { label: 'ВКонтакте', href: site.socials[0].href },
-];
+].filter((m) => m.href); // пустая ссылка в site-settings — пункта нет
 
 export const contactHours =
   'Пишите в любое время. Отвечаем по будням с 10:00 до 19:00, обычно в тот же день.';

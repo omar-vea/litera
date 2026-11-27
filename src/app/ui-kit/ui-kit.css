@@ -1,0 +1,232 @@
+/* Служебная страница UI-кита: только подписи и раскладка образцов.
+   Сами компоненты стилей отсюда не получают — показываются как на сайте. */
+
+.ls-kit-toc {
+  margin-top: 24px;
+  padding: 0 var(--side);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: var(--t-ui);
+}
+.ls-kit-toc a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line);
+}
+
+.ls-kit {
+  margin-top: var(--gap-block);
+  padding: 0 var(--side);
+}
+.ls-kit-head {
+  padding-top: 18px;
+  border-top: 1px dashed var(--line-check);
+}
+.ls-kit-head h2 {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: var(--t-ui);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ls-kit-head code,
+.ls-kit code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: var(--t-cap);
+  color: var(--ink-2);
+}
+.ls-kit-head > code {
+  display: block;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.ls-kit-head ul {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  max-width: 72ch;
+  font-size: var(--t-ui);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.ls-kit-body {
+  margin-top: 24px;
+}
+.ls-kit-cap {
+  margin: 18px 0 8px;
+  font-size: var(--t-cap);
+  color: var(--muted);
+}
+.ls-kit-text {
+  font-size: var(--t-base);
+  max-width: 60ch;
+}
+.ls-kit-text a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line);
+}
+.ls-kit-text a:hover {
+  text-decoration-color: var(--ink);
+}
+
+/* цвет */
+.ls-kit-swatches {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+}
+.ls-kit-swatches li {
+  display: grid;
+  gap: 4px;
+  font-size: var(--t-cap);
+  color: var(--muted);
+}
+.ls-kit-swatch {
+  display: block;
+  height: 56px;
+  border: 1px solid var(--line);
+}
+.ls-kit-dirs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+}
+.ls-kit-dirs .ls-kit-swatches {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* текст */
+.ls-kit-type {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ls-kit-type li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 4px;
+}
+.ls-kit-type span {
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* отступы */
+.ls-kit-sizes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.ls-kit-sizes li {
+  display: grid;
+  grid-template-columns: 110px 140px 1fr;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--t-cap);
+  color: var(--muted);
+}
+.ls-kit-sizes i {
+  display: block;
+  height: 12px;
+  max-width: 100%;
+  background: var(--ink);
+}
+@media (max-width: 599px) {
+  .ls-kit-sizes li {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ls-kit-sizes i {
+    grid-column: 1 / -1;
+  }
+}
+
+/* иконки */
+.ls-kit-icons {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 12px;
+}
+.ls-kit-icons li {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 16px 8px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+/* кнопки */
+.ls-kit-table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.ls-kit-table th,
+.ls-kit-table td {
+  padding: 10px 12px 10px 0;
+  text-align: left;
+  vertical-align: middle;
+  font-size: var(--t-cap);
+  font-weight: 400;
+  color: var(--muted);
+}
+.ls-kit-table td .ls-btn {
+  padding: 0 22px;
+  white-space: nowrap;
+}
+.ls-kit-dark th,
+.ls-kit-dark td {
+  background: var(--ink);
+}
+.ls-kit-dark th {
+  padding-left: 12px;
+}
+.ls-kit-dark code {
+  color: var(--on-dark-2);
+}
+
+/* состояния полей: каждая ячейка — кусок формы на её сером поле */
+.ls-kit-states {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+}
+.ls-kit-states .ls-lead-form {
+  margin-top: 0;
+  padding: 16px 20px 24px;
+  display: flex;
+  flex-direction: column;
+}
+.ls-kit-states .ls-lead-form .ls-kit-cap {
+  margin-top: 0;
+}
+.ls-kit-states .ls-lead-form .ls-btn {
+  margin-top: 0;
+}
+.ls-kit-states .ls-lead-form input + .ls-err {
+  margin-top: 8px;
+}
+.ls-kit-links {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: var(--t-base);
+}
+.ls-kit-links a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line);
+}

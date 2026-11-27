@@ -77,6 +77,7 @@ export function ProjectsGrid() {
   const router = useRouter();
   const pathname = usePathname();
   const [data, setData] = useState<Data | null>(null);
+  const [failed, setFailed] = useState(false);
   const [shown, setShown] = useState(PAGE);
 
   useEffect(() => {
@@ -85,6 +86,9 @@ export function ProjectsGrid() {
       .then((r) => r.json() as Promise<Data>)
       .then((d) => {
         if (alive) setData(d);
+      })
+      .catch(() => {
+        if (alive) setFailed(true);
       });
     return () => {
       alive = false;
@@ -192,6 +196,11 @@ export function ProjectsGrid() {
               </li>
             ))}
         </ul>
+        {!data && (
+          <p className="ls-projects-empty" role="status">
+            {failed ? 'Не получилось загрузить работы\u00a0— обновите страницу.' : 'Загружаем работы…'}
+          </p>
+        )}
         <p className="ls-projects-empty" hidden={!data || current.length > 0}>
           По этому фильтру работ нет&nbsp;— попробуйте другую услугу.
         </p>

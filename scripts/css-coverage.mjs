@@ -3,7 +3,7 @@
 // реально подключил странице (браузер нормализует и те и другие одинаково).
 // Сообщает классы, чьи правила лежат только в неподключённых файлах.
 //
-//   npm run build && PORT=3100 npm start
+//   npm run dev                      (на собранном сайте CSS склеен — сравнивать не с чем)
 //   node scripts/css-coverage.mjs / /dizajn-vizitki ...
 import { spawn } from 'node:child_process';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -11,7 +11,7 @@ import { join, relative } from 'node:path';
 const ROOT = new URL('..', import.meta.url).pathname;
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : p.endsWith('.css') && !p.endsWith('site.css') ? [p] : []; });
 const css = Object.fromEntries(walk(join(ROOT, 'src')).map((f) => [relative(join(ROOT, 'src'), f), readFileSync(f, 'utf8')]));
-const BASE = process.env.BASE || 'http://localhost:3100';
+const BASE = process.env.BASE || 'http://localhost:3000/litera';
 const PORT = +(process.env.CDP_PORT || 9495);
 const c = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=/tmp/cdp-cov-${PORT}`, 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); let t;

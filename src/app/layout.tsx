@@ -52,6 +52,9 @@ export const metadata: Metadata = {
   title: { default: `${site.name} — дизайн и печать в Москве`, template: `%s — ${site.name}` },
   openGraph: { type: 'website', siteName: site.name, locale: 'ru_RU' },
   twitter: { card: 'summary_large_image' },
+  // Копия на GitHub Pages — прототип, в поиск не пускаем, чтобы не спорила с litera.studio.
+  // На проде убрать вместе с basePath и output: 'export' (см. README, «Перед продом»).
+  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {

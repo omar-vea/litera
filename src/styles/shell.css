@@ -99,9 +99,11 @@
     animation-delay: 0.06s;
   }
 }
-/* Последний блок страницы отстоит от футера. */
-.ls-rest > *:last-child,
-.ls-card:not(:has(.ls-rest)) > *:last-child {
+/* Последний блок страницы отстоит от футера. Полоса доверия задаёт поля
+   сама (Proof.css): исключена здесь, чтобы два правила одной силы не спорили
+   о порядке подключения CSS. */
+.ls-rest > *:last-child:not(.ls-proof),
+.ls-card:not(:has(.ls-rest)) > *:last-child:not(.ls-proof) {
   padding-bottom: 96px;
 }
 /* Широкий экран: первый экран липнет, страница наезжает на него. */

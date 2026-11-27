@@ -141,6 +141,8 @@ function Shorts({ shorts, hidden }: { shorts: Short[]; hidden: boolean }) {
 
 export function Works({ set }: { set: WorksSet }) {
   const [tab, setTab] = useState<'photo' | 'video'>('photo');
+  // работа без кадров не рисуется; не осталось ни работ, ни роликов — блока нет
+  const works = set.works.filter((w) => w.shots.length);
   const withTabs = set.title === 'Работы';
   const tabs = set.shorts.length ? (['photo', 'video'] as const) : (['photo'] as const);
 
@@ -150,6 +152,8 @@ export function Works({ set }: { set: WorksSet }) {
     setTab(next);
     document.getElementById(`tab-${next}`)?.focus();
   };
+
+  if (!works.length && !set.shorts.length) return null;
 
   return (
     <section className="ls-works">
@@ -167,7 +171,7 @@ export function Works({ set }: { set: WorksSet }) {
                 tabIndex={tab === 'photo' ? 0 : -1}
                 onClick={() => setTab('photo')}
               >
-                Фото<em>{set.works.length}</em>
+                Фото<em>{works.length}</em>
               </button>
               {set.shorts.length > 0 && (
                 <>
@@ -200,7 +204,7 @@ export function Works({ set }: { set: WorksSet }) {
         aria-labelledby={withTabs ? 'tab-photo' : undefined}
         hidden={tab !== 'photo'}
       >
-        {set.works.map((w) => (
+        {works.map((w) => (
           <WorkCard key={w.title + w.shots[0]?.src} work={w} />
         ))}
       </ul>

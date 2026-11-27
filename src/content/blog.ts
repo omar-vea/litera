@@ -9,7 +9,7 @@ export type Rubric = { title: string; posts: Post[] };
 
 const posts = {
   p0: {
-    title: 'Готовим макет к печати: какой формат файла подходит для типографии',
+    title: 'Какой формат файла нужен типографии',
     href: '/blog/kakoj-format-fajla-podhodit-dlya-tipografii',
     cover: 'https://litera.studio/wp-content/uploads/2024/02/kakoi_format-min-544x300.jpg',
   },
@@ -32,7 +32,7 @@ const posts = {
       'https://litera.studio/wp-content/uploads/2024/02/cvetoperedacha-kak-poluchit-nuzhnyj-cvet-544x300.png',
   },
   p4: {
-    title: 'Цветопроба печати: назначение, особенности, правило 3\u00a0дней',
+    title: 'Цветопроба: зачем нужна и правило трёх дней',
     href: '/blog/cvetoproba-pechati-naznachenie-osobennosti-pravilo-3-dnej',
     cover: 'https://litera.studio/wp-content/uploads/2024/02/cvetoproba-pechati-1-544x300.png',
   },
@@ -42,12 +42,12 @@ const posts = {
     cover: 'https://litera.studio/wp-content/uploads/2024/02/kto-pishet-tekst-dlya-maketa-544x300.png',
   },
   p6: {
-    title: 'Где взять картинки для сайта: обзор 7 лучших фотостоков',
+    title: 'Где взять картинки для сайта: 7 фотостоков',
     href: '/blog/gde-vzyat-kartinki-dlya-sajta-obzor-7-luchshih-fotostokov-2',
     cover: 'https://litera.studio/wp-content/uploads/2024/02/7_photostockov-min-544x300.jpg',
   },
   p7: {
-    title: 'Всё о тиснении: виды, преимущества, способы нанесения',
+    title: 'Всё о тиснении: виды и способы нанесения',
     href: '/blog/vsyo-o-tisnenii-vidy-preimushchestva-sposoby-naneseniya',
     cover: 'https://litera.studio/wp-content/uploads/2024/02/vidy-i-tipy-tisneniya-544x300.jpg',
   },
@@ -63,7 +63,7 @@ const posts = {
       'https://litera.studio/wp-content/uploads/2024/02/otlichie-tisneniya-ot-3d-folgi-1.png-544x300.webp',
   },
   p10: {
-    title: 'Дизайн упаковки как инструмент продаж: привлекаем покупателей с первого взгляда',
+    title: 'Дизайн упаковки как инструмент продаж',
     href: '/blog/dizajn-upakovki-kak-instrument-prodazh-privlekaem-pokupatelej-s-pervogo-vzglyada',
     cover:
       'https://litera.studio/wp-content/uploads/2024/08/top-packaging-design-ideas-creative-packaging-inspiration-examples-544x300.jpg',
@@ -75,7 +75,7 @@ const posts = {
       'https://litera.studio/wp-content/uploads/2024/02/osobennosti-izgotovleniya-korobki-iz-mgk-1-544x300.png',
   },
   p12: {
-    title: 'Коробка из МГК: сравнение матовой и глянцевой ламинации',
+    title: 'Ламинация МГК: матовая или глянцевая',
     href: '/blog/korobka-iz-mgk-sravnenie-matovoj-i-glyancevoj-laminacii',
     cover:
       'https://litera.studio/wp-content/uploads/2024/02/korobka-iz-mgk-sravnenie-matovoj-i-glyancevoj-laminacii-1-544x300.png',
@@ -91,7 +91,7 @@ const posts = {
     cover: 'https://litera.studio/wp-content/uploads/2024/02/new_year_brand-min-544x300.jpg',
   },
   p15: {
-    title: 'Зачем бренды делают редизайн: подробно и с примерами',
+    title: 'Зачем бренды делают редизайн',
     href: '/blog/zachem-brendy-delayut-redizajn-podrobno-i-s-primerami',
     cover: 'https://litera.studio/wp-content/uploads/2024/02/zachem_redisign1-min-544x300.jpg',
   },
@@ -111,7 +111,7 @@ const posts = {
     cover: 'https://litera.studio/wp-content/uploads/2024/02/aidentik-min-544x300.jpg',
   },
   p19: {
-    title: 'Простыми словами о брендбуке: что это, из чего состоит и зачем нужен',
+    title: 'Брендбук простыми словами',
     href: '/blog/prostymi-slovami-o-brendbuke',
     cover: 'https://litera.studio/wp-content/uploads/2024/02/o_brandbooke_banner-min-544x300.jpg',
   },
@@ -128,7 +128,7 @@ const posts = {
       'https://litera.studio/wp-content/uploads/2024/02/kogda-luchshe-zakazyvat-kalendari_1.png-544x300.webp',
   },
   p22: {
-    title: 'Как заставить ваши листовки продавать: правила создания макета',
+    title: 'Как сделать листовку, которая продаёт',
     href: '/blog/kak-zastavit-vashi-listovki-prodavat-pravila-sozdaniya-maketa',
     cover: 'https://litera.studio/wp-content/uploads/2024/02/kak_listovki1-min-544x300.jpg',
   },
@@ -143,19 +143,19 @@ const posts = {
     cover: 'https://litera.studio/wp-content/uploads/2024/02/vidy_prisov_banner-min-544x300.jpg',
   },
   p25: {
-    title: 'Litera.Studio участвует в выставке InterCHARM 2023 с 25 по 28 октября',
+    title: 'InterCHARM 2023: участвуем 25–28 октября',
     href: '/blog/litera-studio-uchastvuet-v-vystavke-intercharm',
     cover:
       'https://litera.studio/wp-content/uploads/2024/02/litera-studio-uchastvuet-v-vystavke-intercharm.jpg-544x300.webp',
   },
   p26: {
-    title: 'Litera.Studio участвует в выставке RosUpack 2023 с 6 по 9 июня',
+    title: 'RosUpack 2023: участвуем 6–9 июня',
     href: '/blog/vystavka-rosupack-2023',
     cover:
       'https://litera.studio/wp-content/uploads/2024/02/litera-studio-uchastvuet-v-vystavke-rosupack-2023.jpg-544x300.webp',
   },
   p27: {
-    title: 'Litera.Studio примет участие в выставке «Wedding Fashion Moscow»',
+    title: 'Участвуем в выставке Wedding Fashion Moscow',
     href: '/blog/litera-studio-primet-uchastie-v-vystavke-wedding-fashion-moscow',
     cover:
       'https://litera.studio/wp-content/uploads/2024/02/litera-studio-primet-uchastie-v-vystavke-wedding-fashion-moscow-min-544x300.jpg',
