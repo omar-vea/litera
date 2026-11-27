@@ -11,7 +11,6 @@ import { Clients, Proof } from '@/components/blocks/Proof';
 import { LeadForm } from '@/components/blocks/LeadForm';
 import { JsonLd } from '@/components/ui/JsonLd';
 import './home.css';
-import './small-runs.css';
 
 export const metadata: Metadata = {
   title: { absolute: `${site.name} — дизайн и печать в Москве` },
@@ -26,27 +25,6 @@ export const metadata: Metadata = {
     images: ['/img/home-hero.jpg'],
   },
 };
-
-// Заявки с сайта: люди приходят с малыми тиражами и боятся, что их не возьмут.
-const smallRuns = [
-  {
-    quote:
-      'Сможете ли вы изготовить коробки малым тиражом? Коробка желательно с окном, размер 30×30×15\u00a0см, ',
-    run: 'тираж 35\u00a0шт.',
-    when: 'Заявка с сайта, сентябрь 2025',
-  },
-  {
-    quote:
-      'Хотели бы под корпоративный стиль в новогоднем дизайне разработать настольную игру для партнёров в качестве подарка. ',
-    run: 'Тираж\u00a0— 50\u00a0шт.',
-    when: 'Заявка с сайта, август 2024',
-  },
-  {
-    quote: 'Сориентируйте, пожалуйста, сможете ли вы сделать суперобложку для книг? ',
-    run: 'Тираж: 50\u00a0шт.',
-    when: 'Заявка с сайта, ноябрь 2025',
-  },
-];
 
 export default function HomePage() {
   return (
@@ -107,45 +85,6 @@ export default function HomePage() {
               и настольной игрой. <a href="#zayavka">Опишите задачу</a>&nbsp;— разберёмся.
             </p>
           </Directions>
-
-          {/* Блок «Малый тираж» пока скрыт: текст дорабатывается. Вернуть — убрать hidden. */}
-          <section className="ls-small" hidden>
-            <span className="ls-small-num" aria-hidden="true">
-              30
-            </span>
-            <h2>Берёмся за тиражи от&nbsp;тридцати штук</h2>
-            <p>
-              Половина наших заказов&nbsp;— до ста экземпляров. Дизайн на таком тираже стоит дороже печати,
-              поэтому считаем прежде всего работу студии, а бумагу и станки подбираем под неё.
-            </p>
-            <ul className="ls-small-ex">
-              {smallRuns.map((r) => (
-                <li key={r.when}>
-                  <svg
-                    className="ls-small-ico"
-                    width="18"
-                    height="18"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect x="1.5" y="4" width="17" height="12" rx="1.5" />
-                    <path d="M2 5l8 6 8-6" />
-                  </svg>
-                  <div>
-                    <q>
-                      {r.quote}
-                      <b>{r.run}</b>
-                    </q>
-                    <span>{r.when}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
 
           <Works set={homeWorks} />
           <HowWeWork />

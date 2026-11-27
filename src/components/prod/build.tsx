@@ -240,9 +240,16 @@ export function build(slug: string, cat: Catalog, projects: ProdProject[]): Page
         back: home ? { href: `/${home.slug}`, label: home.title } : { href: '/', label: 'Главная' },
         title: s.title,
         desc: intro || (list[0] ? sentence(list[0]) : ''),
-        // кадр из портфолио, иначе своё фото, иначе обложка из карточки, иначе кадр первой
-        // подходящей работы, иначе снимок направления: первый экран без фото не бывает
-        hero: picked(s.slug, projects) ?? s.head ?? s.img ?? set?.works[0].shots[0] ?? dirShot(dir(home)),
+        // кадр из портфолио, иначе своё фото, иначе кадр первой подходящей работы, иначе
+        // обложка из карточки, иначе снимок направления: первый экран без фото не бывает.
+        // Кадр работы раньше обложки: на проде обложки 600–834 px, кадры работ 1200 px.
+        // Вертикальное своё фото пропускаем: на проде это коллажи плиток, а кадр здесь 3:2
+        hero:
+          picked(s.slug, projects) ??
+          (s.head && s.head.w >= s.head.h ? s.head : undefined) ??
+          set?.works[0].shots[0] ??
+          s.img ??
+          dirShot(dir(home)),
         works: set,
         value: value.length ? { title: 'Что сделаем', items: value } : undefined,
         about: about('Об услуге', s.more, s.moreTitle),
