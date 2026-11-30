@@ -201,7 +201,8 @@ export function build(slug: string, cat: Catalog, projects: ProdProject[]): Page
         jsonLd: [],
         back: { href: `/${parent.slug}`, label: parent.title },
         title: c.title,
-        desc: plain(c.desc),
+        // как у услуги: на проде описание часто только список — первый пункт идёт под заголовок
+        desc: plain(c.desc) || (points(c.desc)[0] ? sentence(points(c.desc)[0]) : ''),
         catalog: [groups],
         works: works(projects, [...c.tax, ...inCat(c).flatMap((s) => s.tax)]),
         about: about(`О разделе «${c.title}»`, c.more, c.moreTitle),

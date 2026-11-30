@@ -143,7 +143,8 @@ export function Works({ set }: { set: WorksSet }) {
   const [tab, setTab] = useState<'photo' | 'video'>('photo');
   // работа без кадров не рисуется; не осталось ни работ, ни роликов — блока нет
   const works = set.works.filter((w) => w.shots.length);
-  const withTabs = set.title === 'Работы';
+  // одна вкладка «Фото» без «Видео» выглядит обрывком — тогда просто заголовок
+  const withTabs = set.title === 'Работы' && set.shorts.length > 0;
   const tabs = set.shorts.length ? (['photo', 'video'] as const) : (['photo'] as const);
 
   const onKey = (e: React.KeyboardEvent) => {
