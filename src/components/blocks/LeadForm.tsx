@@ -6,6 +6,7 @@ import { site } from '@/content/site';
 import { submitLead } from '@/app/actions.static';
 import { FILE_LIMIT, PHONE, type LeadState } from '@/lib/lead';
 import { withBase } from '@/lib/base';
+import { goal } from '@/lib/goal';
 import '@/styles/shared/form.css';
 
 const FILE_NOTE = 'PDF, AI, CDR, PSD, фото или архив — до 25 МБ';
@@ -49,7 +50,10 @@ export function LeadForm() {
   }, [files]);
 
   useEffect(() => {
-    if (state.status === 'sent') done.current?.focus();
+    if (state.status === 'sent') {
+      done.current?.focus();
+      goal('lead');
+    }
   }, [state.status]);
 
   const sent = state.status === 'sent';

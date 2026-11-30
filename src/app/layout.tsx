@@ -6,6 +6,7 @@ import { CookieNotice } from '@/components/layout/CookieNotice';
 import { ChatWidget } from '@/components/layout/ChatWidget';
 import { CursorLabel } from '@/components/layout/CursorLabel';
 import { CopyContact } from '@/components/layout/CopyContact';
+import { Metrika } from '@/components/layout/Metrika';
 import '@/styles/site.css';
 
 // Inter двумя файлами с диапазонами символов, как в прототипе: кириллица
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', siteName: site.name, locale: 'ru_RU' },
   twitter: { card: 'summary_large_image' },
   // Копия на GitHub Pages — прототип, в поиск не пускаем, чтобы не спорила с litera.studio.
-  // На проде убрать вместе с basePath и output: 'export' (см. README, «Перед продом»).
+  // На проде убрать вместе с basePath и output: 'export' (см. README, «План переноса»).
   robots: { index: false, follow: false },
 };
 
@@ -78,6 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ChatWidget />
         <CursorLabel />
         <CopyContact />
+        <Metrika />
       </body>
     </html>
   );
