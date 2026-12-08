@@ -18,6 +18,8 @@ const MOVED: Record<string, string> = {
 const href = (url = '') => {
   // файлы — на проде
   if (/^\/(api|wp-content)\//.test(url)) return `https://litera.studio${url}`;
+  // из CMS пропускаем только веб, почту, телефон и относительные адреса
+  if (/^[a-z][a-z\d+.-]*:/i.test(url) && !/^(https?|mailto|tel):/i.test(url)) return undefined;
   const m = url.match(/^(?:https?:\/\/(?:www\.)?litera\.studio)?(?:\/((?:blog\/|case\/)?[^/?#]*)\/?)?$/);
   return m && url ? withBase(`/${MOVED[m[1] ?? ''] ?? m[1] ?? ''}`) : url;
 };

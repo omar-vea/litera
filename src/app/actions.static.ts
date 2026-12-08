@@ -4,8 +4,9 @@
  * сайте форма должна вызывать серверный `submitLead` из `actions.ts`
  * (см. README, «План переноса»).
  */
-import { checkLead, type LeadState } from '@/lib/lead';
+import { checkLead, isBot, type LeadState } from '@/lib/lead';
 
 export async function submitLead(_prev: LeadState, form: FormData): Promise<LeadState> {
+  if (isBot(form)) return { status: 'sent' };
   return checkLead(form) ?? { status: 'sent' };
 }
