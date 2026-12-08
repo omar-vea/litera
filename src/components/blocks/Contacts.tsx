@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import type { ReactNode } from 'react';
+import { Starred } from '@/components/ui/Starred';
 import {
   contactChannels,
   contactHours,
@@ -14,120 +14,152 @@ import {
 import { RequisitesCopy } from './ContactsRequisitesCopy';
 import './Contacts.css';
 
-/** Каналы связи: телефоны и почта крупно, мессенджеры строкой ссылок. */
+/**
+ * Каналы связи — одна строка ячеек одного устройства: подпись, значение
+ * крупно, пояснение. Мессенджеры — четвёртой ячейкой, а не отдельной строкой.
+ */
 export function ContactChannels() {
   return (
-    <section className="ls-contacts">
-      <h2 className="ls-sr-only">Связаться</h2>
-      <ul>
+    <section className="ls-contacts" aria-labelledby="contacts-reach">
+      <h2 id="contacts-reach" className="ls-sr-only">
+        Связаться
+      </h2>
+      <ul className="ls-contacts-cells">
         {contactChannels.map((c) => (
           <li key={c.href}>
-            <a href={c.href}>{c.label}</a>
-            <span>{c.note}</span>
+            <span className="ls-contacts-term">
+              <Starred text={c.term} />
+            </span>
+            <a className="ls-contacts-value" href={c.href}>
+              {c.label}
+            </a>
+            {c.note && <span className="ls-contacts-note">{c.note}</span>}
           </li>
         ))}
+        <li>
+          <span className="ls-contacts-term">Мессенджеры</span>
+          <span className="ls-contacts-im">
+            {contactMessengers.map((m) => (
+              <a key={m.href} href={m.href}>
+                <Starred text={m.label} />
+              </a>
+            ))}
+          </span>
+        </li>
       </ul>
-      <p className="ls-contacts-im">
-        {contactMessengers.map((m) => (
-          <a key={m.href} href={m.href}>
-            {m.label}
-          </a>
-        ))}
-      </p>
       <p className="ls-contacts-hours">{contactHours}</p>
     </section>
   );
 }
 
-function Pairs({ pairs }: { pairs: Pair[] }) {
+function Pairs({ pairs, className }: { pairs: Pair[]; className?: string }) {
   return (
-    <dl>
-      {pairs.map((p) => [<dt key={`t-${p.term}`}>{p.term}</dt>, <dd key={`d-${p.term}`}>{p.text}</dd>])}
+    <dl className={className}>
+      {pairs.map((p) => (
+        <div key={p.term}>
+          <dt>{p.term}</dt>
+          <dd>{p.text}</dd>
+        </div>
+      ))}
     </dl>
   );
 }
 
-function Block({
-  className = '',
-  id,
-  title,
-  children,
-}: {
-  className?: string;
-  id?: string;
+type Place = {
   title: string;
-  children: ReactNode;
-}) {
-  return (
-    <section className={`ls-contacts-block ${className}`.trim()} id={id}>
-      <h2>{title}</h2>
-      {children}
-    </section>
-  );
-}
+  metro: string;
+  address: string;
+  detail: string;
+  hours: string;
+  action: { label: string; href: string; external: boolean };
+  pairs: Pair[];
+};
 
-function Action({ label, href, external }: { label: string; href: string; external: boolean }) {
+/** Карточка места: офис и склад устроены одинаково, чтобы их было легко сравнить. */
+function PlaceCard({ id, place }: { id: string; place: Place }) {
+  const { action } = place;
   return (
-    <a
-      className="ls-btn ls-btn-line ls-btn-s"
-      href={href}
-      {...(external ? { target: '_blank', rel: 'noopener' } : {})}
-    >
-      {label}
-    </a>
+    <article className="ls-place" id={id}>
+      <p className="ls-place-kicker">
+        {place.title} · {place.metro}
+      </p>
+      <h3>{place.address}</h3>
+      <p className="ls-place-detail">{place.detail}</p>
+      <p className="ls-place-hours">{place.hours}</p>
+      <a
+        className="ls-btn ls-btn-line ls-btn-s"
+        href={action.href}
+        {...(action.external ? { target: '_blank', rel: 'noopener' } : {})}
+      >
+        {action.label}
+      </a>
+      <Pairs pairs={place.pairs} className="ls-place-pairs" />
+    </article>
   );
 }
 
 /**
- * Практические разделы. На десктопе две колонки: слева офис, доставка, оплата;
- * справа склад и реквизиты — высоты сходятся, оба «Забрать» рядом. До 1024
- * обёртки колонок прозрачны (`display:contents`), порядок задаёт `order`.
+ * Практические разделы: где забрать (две одинаковые карточки), как найти
+ * офис (снимок входа и схема двора), доставка и оплата строкой из трёх
+ * ячеек, реквизиты — одной строкой с кнопкой, полный список по раскрытию.
  */
 export function ContactPlaces() {
   return (
-    <div className="ls-contacts-cols">
-      <div className="ls-contacts-col">
-        <Block className="ls-o1" id="office" title={office.title}>
-          <p>{office.text}</p>
-          <Action {...office.action} />
-          {office.steps.map(({ pair, photo }) => [
-            <Pairs key={`p-${pair.term}`} pairs={[pair]} />,
-            <figure key={`f-${pair.term}`}>
+    <>
+      <section className="ls-contacts-sec" aria-labelledby="contacts-pickup">
+        <h2 id="contacts-pickup">Где забрать заказ</h2>
+        <div className="ls-places">
+          <PlaceCard id="office" place={{ ...office, pairs: office.steps.map((s) => s.pair) }} />
+          <PlaceCard id="store" place={store} />
+        </div>
+        <div className="ls-place-pics">
+          {office.steps.map(({ pair, photo }) => (
+            <figure key={pair.term}>
               <Image
                 src={photo.src}
                 width={photo.w}
                 height={photo.h}
                 alt={photo.alt}
-                sizes="(min-width: 1024px) 560px, 100vw"
+                sizes="(min-width: 1024px) 600px, 100vw"
               />
               <figcaption>{photo.caption}</figcaption>
-            </figure>,
-          ])}
-        </Block>
-        <Block className="ls-o3" title={delivery.title}>
-          <p>{delivery.text}</p>
-        </Block>
-        <Block className="ls-o4" title={payment.title}>
-          <Pairs pairs={payment.pairs} />
-        </Block>
-      </div>
-      <div className="ls-contacts-col">
-        <Block className="ls-o2" id="store" title={store.title}>
-          <p>{store.text}</p>
-          <Action {...store.action} />
-          <Pairs pairs={store.pairs} />
-        </Block>
-        <Block className="ls-contacts-req ls-o5" title="Реквизиты">
-          <p className="ls-req-name">{requisites.company}</p>
-          <dl>
-            {requisites.rows.map(([term, value]) => [
-              <dt key={`t-${term}`}>{term}</dt>,
-              <dd key={`d-${term}`}>{value}</dd>,
-            ])}
-          </dl>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="ls-contacts-sec" aria-labelledby="contacts-pay">
+        <h2 id="contacts-pay">
+          {delivery.title} и&nbsp;{payment.title.toLowerCase()}
+        </h2>
+        <Pairs
+          className="ls-contacts-facts"
+          pairs={[{ term: delivery.title, text: delivery.text }, ...payment.pairs]}
+        />
+      </section>
+
+      <section className="ls-contacts-sec ls-contacts-req" aria-labelledby="contacts-req">
+        <div className="ls-req-head">
+          <div>
+            <h2 id="contacts-req">Реквизиты</h2>
+            <p className="ls-req-name">
+              {requisites.company} · ИНН {requisites.rows[1][1].split(' / ')[0]}
+            </p>
+          </div>
           <RequisitesCopy />
-        </Block>
-      </div>
-    </div>
+        </div>
+        <details className="ls-req-all">
+          <summary>Все реквизиты</summary>
+          <dl>
+            {requisites.rows.map(([term, value]) => (
+              <div key={term}>
+                <dt>{term}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+      </section>
+    </>
   );
 }

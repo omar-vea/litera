@@ -81,27 +81,6 @@ export function RequirementsCta() {
   );
 }
 
-/** Оглавление — после врезки: список из 23 строк первым экраном отпугивает. */
-export function RequirementsToc() {
-  return (
-    <nav className="ls-req-toc" aria-label="Содержание">
-      <h2>Содержание</h2>
-      {reqGroups.map((g) => [
-        <p key={`h-${g.title}`} className="ls-req-toc-h">
-          {g.title}
-        </p>,
-        <ul key={`l-${g.title}`}>
-          {g.sections.map((s) => (
-            <li key={s.id}>
-              <a href={`#${s.id}`}>{s.title}</a>
-            </li>
-          ))}
-        </ul>,
-      ])}
-    </nav>
-  );
-}
-
 /** Полный свод: группы разделов аккордеоном, якоря с сайта студии. */
 export function RequirementsGroups() {
   return reqGroups.map((g) => (

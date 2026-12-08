@@ -9,15 +9,21 @@ import { site } from '@/content/site';
 export type Pair = { term: string; text: ReactNode };
 export type Photo = { src: string; w: number; h: number; alt: string; caption: ReactNode };
 
+/** Каналы: подпись над значением, значение крупно, пояснение мелко. */
 export const contactChannels = [
-  { label: site.phone.display, href: site.phone.href, note: site.phone.note },
-  { label: '+7 977 793-64-81', href: 'tel:+79777936481', note: 'WhatsApp и\u00a0звонки' },
-  { label: site.email, href: `mailto:${site.email}`, note: 'Макеты и\u00a0заявки\u00a0— сюда' },
+  { term: 'Телефон', label: site.phone.display, href: site.phone.href, note: site.phone.note },
+  { term: 'WhatsApp* и\u00a0звонки', label: '+7 977 793-64-81', href: 'tel:+79777936481', note: '' },
+  {
+    term: 'Почта',
+    label: site.email,
+    href: `mailto:${site.email}`,
+    note: 'Макеты и\u00a0заявки\u00a0— сюда',
+  },
 ];
 
 export const contactMessengers = [
   { label: 'Telegram', href: site.messengers.telegram },
-  { label: 'WhatsApp', href: site.messengers.whatsapp },
+  { label: 'WhatsApp*', href: site.messengers.whatsapp },
   { label: 'Max', href: site.messengers.max },
   { label: 'ВКонтакте', href: site.socials[0].href },
 ].filter((m) => m.href); // пустая ссылка в site-settings — пункта нет
@@ -25,9 +31,16 @@ export const contactMessengers = [
 export const contactHours =
   'Пишите в\u00a0любое время. Отвечаем по\u00a0будням с\u00a010:00 до\u00a019:00, обычно в\u00a0тот же день.';
 
+/**
+ * Офис и склад — одинаковые карточки: что это, метро, адрес крупно,
+ * уточнение, часы, кнопка, практические пары. Поля до 80 знаков, кроме пар.
+ */
 export const office = {
-  title: 'Забрать в\u00a0офисе',
-  text: 'м.\u00a0Тульская, Холодильный пер., 3к1с3, подъезд\u00a06, этаж\u00a02, офис\u00a0404. Здание Рябовской мануфактуры. По\u00a0будням с\u00a010:00 до\u00a019:00.',
+  title: 'Офис',
+  metro: 'м.\u00a0Тульская',
+  address: 'Холодильный пер., 3к1с3',
+  detail: 'Подъезд\u00a06, этаж\u00a02, офис\u00a0404. Здание Рябовской мануфактуры.',
+  hours: 'Пн–пт, 10:00–19:00',
   action: { label: 'Открыть на\u00a0карте', href: site.address.map, external: true },
   // Пояснение и снимок идут парами: «как пройти» — вход, «на машине» — схема двора.
   steps: [
@@ -62,8 +75,11 @@ export const office = {
 };
 
 export const store = {
-  title: 'Забрать со\u00a0склада',
-  text: 'м.\u00a0Автозаводская, Автозаводская ул., 25\u00a0стр.\u00a02. Через проходную НПО\u00a0Гелиймаш, пункт выдачи и\u00a0склад Литеры\u00a0— строение\u00a015. По\u00a0будням с\u00a010:00 до\u00a019:00.',
+  title: 'Склад и\u00a0пункт выдачи',
+  metro: 'м.\u00a0Автозаводская',
+  address: 'Автозаводская ул., 25\u00a0стр.\u00a02',
+  detail: 'Через проходную НПО\u00a0Гелиймаш, строение\u00a015.',
+  hours: 'Пн–пт, 10:00–19:00',
   action: { label: 'Позвонить на\u00a0склад', href: 'tel:+79168190493', external: false },
   pairs: [
     {
