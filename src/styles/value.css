@@ -85,7 +85,8 @@
 .ls-cta-alt {
   margin-top: 14px;
   padding: 0 20px;
-  text-align: center;
+  /* по краю первого экрана; по центру только на главной, где центрирован весь экран */
+  text-align: left;
   font-size: var(--t-ui);
   color: var(--ink);
 }
@@ -285,4 +286,8 @@
       animation-range: entry 0% entry 46%;
     }
   }
+}
+
+.ls-home-lead .ls-cta-alt {
+  text-align: center;
 }

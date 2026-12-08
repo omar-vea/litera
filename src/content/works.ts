@@ -18,7 +18,7 @@ export const adventWorks: WorksSet = {
   title: 'Работы',
   works: [
     {
-      title: 'Календарь с дверцами на 31 день',
+      title: 'Календарь с\u00a0дверцами на\u00a031 день',
       tags: 'Корпоративный подарок · кашировка, вырубка дверец',
       href: '/projects/697',
       shots: [
@@ -26,7 +26,7 @@ export const adventWorks: WorksSet = {
           src: '/img/advent/w-ny-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Закрытый зелёный адвент-календарь с гирляндой и шарами на створках',
+          alt: 'Закрытый зелёный адвент-календарь с\u00a0гирляндой и\u00a0шарами на\u00a0створках',
         },
         {
           src: '/img/advent/w-ny-2.jpg',
@@ -43,20 +43,20 @@ export const adventWorks: WorksSet = {
       ],
     },
     {
-      title: 'Шкатулка с ящичками FIRDAWS',
-      tags: 'Мода · тиснение, лента, ящички под размер',
+      title: 'Шкатулка с\u00a0ящичками FIRDAWS',
+      tags: 'Мода · тиснение, лента, ящички под\u00a0размер',
       href: '/projects/782',
       shots: [
         {
           src: '/img/advent/w-firdaws.jpg',
           w: 900,
           h: 600,
-          alt: 'Шкатулка FIRDAWS с выдвижными ящичками двух оттенков коричневого',
+          alt: 'Шкатулка FIRDAWS с\u00a0выдвижными ящичками двух оттенков коричневого',
         },
       ],
     },
     {
-      title: 'Коробка с окошком CHOCOhunter',
+      title: 'Коробка с\u00a0окошком CHOCOhunter',
       tags: 'Шоколад · картон, окошко-шкала',
       href: '/projects/571',
       shots: [
@@ -64,7 +64,7 @@ export const adventWorks: WorksSet = {
           src: '/img/advent/w-choco.jpg',
           w: 900,
           h: 600,
-          alt: 'Картонные коробки CHOCOhunter с окошком и стопкой шоколадок рядом',
+          alt: 'Картонные коробки CHOCOhunter с\u00a0окошком и\u00a0стопкой шоколадок рядом',
         },
       ],
     },
@@ -80,7 +80,7 @@ export const caseBourbakiWorks: WorksSet = {
   title: 'Ещё работы',
   works: [
     {
-      title: 'Подарочный сертификат для «Complex Smile»',
+      title: 'Подарочный сертификат для\u00a0«Complex Smile»',
       tags: 'Медицина · конверт, тиснение фольгой',
       href: '/projects/780',
       shots: [
@@ -88,12 +88,12 @@ export const caseBourbakiWorks: WorksSet = {
           src: 'https://litera.studio/api/media/file/podarochnyj-sertifikat-v-konverte-s-tisneniem-folgoj-1.jpg?prefix=2026%2F03',
           w: 1200,
           h: 800,
-          alt: 'Подарочный сертификат для «Complex Smile» в конверте',
+          alt: 'Подарочный сертификат для\u00a0«Complex Smile» в\u00a0конверте',
         },
       ],
     },
     {
-      title: 'Подарочный сертификат для «AG-Smile»',
+      title: 'Подарочный сертификат для\u00a0«AG-Smile»',
       tags: 'Медицина · объёмный лак',
       href: '/projects/750',
       shots: [
@@ -101,14 +101,14 @@ export const caseBourbakiWorks: WorksSet = {
           src: 'https://litera.studio/api/media/file/dizajn-i-izgotovlenie-podarochnyh-sertifikatov-v-konverte-1.jpg?prefix=2025%2F10',
           w: 1200,
           h: 800,
-          alt: 'Подарочный сертификат для «AG-Smile» в конверте',
+          alt: 'Подарочный сертификат для\u00a0«AG-Smile» в\u00a0конверте',
         },
       ],
     },
   ],
   shorts: [],
   more: {
-    href: '/projects?dir=poligrafiya&prod=Абонементы и сертификаты',
+    href: '/projects?dir=poligrafiya&prod=Абонементы и\u00a0сертификаты',
     label: 'Все сертификаты',
   },
 };
@@ -118,14 +118,14 @@ export const listovayaWorks: WorksSet = {
   works: [
     {
       title: 'Визитки Woodberry Beauty',
-      tags: 'Салон красоты · плотный картон, узор на обороте',
+      tags: 'Салон красоты · плотный картон, узор на\u00a0обороте',
       href: '/projects/695',
       shots: [
         {
           src: '/img/works/woodberry-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Визитки Woodberry Beauty: белая лицевая сторона и оборот с узором',
+          alt: 'Визитки Woodberry Beauty: белая лицевая сторона и\u00a0оборот с\u00a0узором',
         },
         {
           src: '/img/works/woodberry-2.jpg',
@@ -142,7 +142,7 @@ export const listovayaWorks: WorksSet = {
       ],
     },
     {
-      title: 'Приглашение на премию в туризме',
+      title: 'Приглашение на\u00a0премию в\u00a0туризме',
       tags: 'Событие · фольга, конверт, объёмная вклейка',
       href: '/projects/642',
       shots: [
@@ -150,7 +150,7 @@ export const listovayaWorks: WorksSet = {
           src: '/img/works/premia-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Чёрное приглашение с золотой фольгой и раскладным силуэтом Москвы',
+          alt: 'Чёрное приглашение с\u00a0золотой фольгой и\u00a0раскладным силуэтом Москвы',
         },
         {
           src: '/img/works/premia-2.jpg',
@@ -175,7 +175,7 @@ export const listovayaWorks: WorksSet = {
           src: '/img/works/intourist-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Буклеты Intourist с фигурной вырубкой по верхнему краю',
+          alt: 'Буклеты Intourist с\u00a0фигурной вырубкой по\u00a0верхнему краю',
         },
         {
           src: '/img/works/intourist-2.jpg',
@@ -200,7 +200,7 @@ export const listovayaWorks: WorksSet = {
           src: '/img/works/bourbaki-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Подарочный сертификат BOURBAKI в конверте с золотой рамкой',
+          alt: 'Подарочный сертификат BOURBAKI в\u00a0конверте с\u00a0золотой рамкой',
         },
         {
           src: '/img/works/bourbaki-2.jpg',
@@ -228,7 +228,7 @@ export const listovayaWorks: WorksSet = {
       href: 'https://vk.com/video191195025_456239214',
       video: '191195025_456239214',
       poster: '/img/shorts/v2.jpg',
-      alt: 'Сертификаты с тиснением, крупный план',
+      alt: 'Сертификаты с\u00a0тиснением, крупный план',
     },
     {
       href: 'https://vk.com/video191195025_456239129',
@@ -255,7 +255,7 @@ export const igryWorks: WorksSet = {
           src: '/img/works/lifesync-igra-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Белая коробка настольной игры LifeSync с карточками',
+          alt: 'Белая коробка настольной игры LifeSync с\u00a0карточками',
         },
         {
           src: '/img/works/lifesync-igra-2.jpg',
@@ -272,7 +272,7 @@ export const igryWorks: WorksSet = {
       ],
     },
     {
-      title: 'Колода по вселенной «Дюны»',
+      title: 'Колода по\u00a0вселенной «Дюны»',
       tags: 'Премиальная колода · окрашенный торец, акрил',
       href: '/projects/694',
       shots: [
@@ -280,7 +280,7 @@ export const igryWorks: WorksSet = {
           src: '/img/works/duna-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Колода по вселенной «Дюны» с коробкой и акриловой картой',
+          alt: 'Колода по\u00a0вселенной «Дюны» с\u00a0коробкой и\u00a0акриловой картой',
         },
         {
           src: '/img/works/duna-2.jpg',
@@ -305,7 +305,7 @@ export const igryWorks: WorksSet = {
           src: '/img/works/taro-ueyta-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Колода Таро Уэйта с голографической фольгой на чёрном',
+          alt: 'Колода Таро Уэйта с\u00a0голографической фольгой на\u00a0чёрном',
         },
         {
           src: '/img/works/taro-ueyta-2.jpg',
@@ -330,7 +330,7 @@ export const igryWorks: WorksSet = {
           src: '/img/works/gazpolia-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Игровое поле «Газполия» с карточками и коробкой',
+          alt: 'Игровое поле «Газполия» с\u00a0карточками и\u00a0коробкой',
         },
         {
           src: '/img/works/gazpolia-2.jpg',
@@ -366,7 +366,7 @@ export const homeWorks: WorksSet = {
           src: '/img/works/luxe-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Каталог LUXE CITY: чёрная обложка с выборочным лаком и разворот с интерьерами',
+          alt: 'Каталог LUXE CITY: чёрная обложка с\u00a0выборочным лаком и\u00a0разворот с\u00a0интерьерами',
         },
         {
           src: '/img/works/luxe-2.jpg',
@@ -383,7 +383,7 @@ export const homeWorks: WorksSet = {
       ],
     },
     {
-      title: 'Коробка для премиального подарка',
+      title: 'Коробка для\u00a0премиального подарка',
       tags: 'Упаковка · кашировка, объёмная фольга',
       href: '/projects/747',
       shots: [
@@ -391,7 +391,7 @@ export const homeWorks: WorksSet = {
           src: '/img/works/gift-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Кашированная коробка с золотой фольгой на синем фоне',
+          alt: 'Кашированная коробка с\u00a0золотой фольгой на\u00a0синем фоне',
         },
         {
           src: '/img/works/gift-2.jpg',
@@ -409,14 +409,14 @@ export const homeWorks: WorksSet = {
     },
     {
       title: 'Фирменный стиль «Любимая кружка»',
-      tags: 'Логотип и фирменный стиль · маскот, гайдлайн',
+      tags: 'Логотип и\u00a0фирменный стиль · маскот, гайдлайн',
       href: '/projects/786',
       shots: [
         {
           src: '/img/works/kruzhka-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Разворот гайдлайна кофейни «Любимая кружка» с маскотом',
+          alt: 'Разворот гайдлайна кофейни «Любимая кружка» с\u00a0маскотом',
         },
         {
           src: '/img/works/kruzhka-2.jpg',
@@ -441,7 +441,7 @@ export const homeWorks: WorksSet = {
           src: '/img/works/ambar-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Холщовый шоппер и блокнот с паттерном из логотипов «Амбар»',
+          alt: 'Холщовый шоппер и\u00a0блокнот с\u00a0паттерном из\u00a0логотипов «Амбар»',
         },
         {
           src: '/img/works/ambar-2.jpg',
@@ -469,7 +469,7 @@ export const homeWorks: WorksSet = {
       href: 'https://vk.com/video191195025_456239214',
       video: '191195025_456239214',
       poster: '/img/shorts/v2.jpg',
-      alt: 'Сертификаты с тиснением, крупный план',
+      alt: 'Сертификаты с\u00a0тиснением, крупный план',
     },
     {
       href: 'https://vk.com/video191195025_456239129',
@@ -488,7 +488,7 @@ export const menuPraysWorks: WorksSet = {
   title: 'Работы',
   works: [
     {
-      title: 'Премиальное меню для ресторана',
+      title: 'Премиальное меню для\u00a0ресторана',
       tags: 'Рестораны · твёрдый переплёт, фольга',
       href: '/projects/805',
       shots: [
@@ -496,7 +496,7 @@ export const menuPraysWorks: WorksSet = {
           src: '/img/works/opera-menu-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Чёрное меню ресторана с золотой фольгой',
+          alt: 'Чёрное меню ресторана с\u00a0золотой фольгой',
         },
         {
           src: '/img/works/opera-menu-2.jpg',
@@ -513,15 +513,15 @@ export const menuPraysWorks: WorksSet = {
       ],
     },
     {
-      title: 'Меню для ресторана «Ohana»',
-      tags: 'Рестораны · сменные листы на болтах',
+      title: 'Меню для\u00a0ресторана «Ohana»',
+      tags: 'Рестораны · сменные листы на\u00a0болтах',
       href: '/projects/778',
       shots: [
         {
           src: '/img/works/ohana-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Фиолетовое меню Ohana на столе',
+          alt: 'Фиолетовое меню Ohana на\u00a0столе',
         },
         {
           src: '/img/works/ohana-2.jpg',
@@ -538,7 +538,7 @@ export const menuPraysWorks: WorksSet = {
       ],
     },
     {
-      title: 'Прайс для салона «SalvaDali»',
+      title: 'Прайс для\u00a0салона «SalvaDali»',
       tags: 'Салон красоты · кашировка, ламинация',
       href: '/projects/617',
       shots: [
@@ -546,7 +546,7 @@ export const menuPraysWorks: WorksSet = {
           src: '/img/works/salvadali-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Прайс салона SalvaDali в твёрдой обложке',
+          alt: 'Прайс салона SalvaDali в\u00a0твёрдой обложке',
         },
         {
           src: '/img/works/salvadali-2.jpg',
@@ -563,7 +563,7 @@ export const menuPraysWorks: WorksSet = {
       ],
     },
     {
-      title: 'Меню с блинтовым тиснением',
+      title: 'Меню с\u00a0блинтовым тиснением',
       tags: 'Рестораны · блинт, кашировка',
       href: '/projects/799',
       shots: [
@@ -571,7 +571,7 @@ export const menuPraysWorks: WorksSet = {
           src: '/img/works/blint-menu-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Оранжевое меню с блинтовым тиснением знака',
+          alt: 'Оранжевое меню с\u00a0блинтовым тиснением знака',
         },
         {
           src: '/img/works/blint-menu-2.jpg',
@@ -599,7 +599,7 @@ export const naboryWorks: WorksSet = {
   title: 'Работы',
   works: [
     {
-      title: 'Коробка к 30-летию «Аресбанка»',
+      title: 'Коробка к\u00a030-летию «Аресбанка»',
       tags: 'Банк · объёмная фольга, ложемент',
       href: '/projects/705',
       shots: [
@@ -607,7 +607,7 @@ export const naboryWorks: WorksSet = {
           src: '/img/works/aresbank-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Чёрная коробка к 30-летию Аресбанка с золотой фольгой',
+          alt: 'Чёрная коробка к\u00a030-летию Аресбанка с\u00a0золотой фольгой',
         },
         {
           src: '/img/works/aresbank-2.jpg',
@@ -624,7 +624,7 @@ export const naboryWorks: WorksSet = {
       ],
     },
     {
-      title: 'Набор к 23 Февраля',
+      title: 'Набор к\u00a023 Февраля',
       tags: 'Корпоративный подарок · кашировка, фольга',
       href: '/projects',
       shots: [
@@ -632,7 +632,7 @@ export const naboryWorks: WorksSet = {
           src: '/img/works/23-fevralya-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Коричневая коробка набора к 23 Февраля',
+          alt: 'Коричневая коробка набора к\u00a023 Февраля',
         },
         {
           src: '/img/works/23-fevralya-2.jpg',
@@ -649,7 +649,7 @@ export const naboryWorks: WorksSet = {
       ],
     },
     {
-      title: 'Набор к 8 Марта',
+      title: 'Набор к\u00a08 Марта',
       tags: 'Корпоративный подарок · фольга, открытка',
       href: '/projects',
       shots: [
@@ -657,7 +657,7 @@ export const naboryWorks: WorksSet = {
           src: '/img/works/8-marta-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Коробка набора к 8 Марта с открыткой',
+          alt: 'Коробка набора к\u00a08 Марта с\u00a0открыткой',
         },
         {
           src: '/img/works/8-marta-2.jpg',
@@ -674,15 +674,15 @@ export const naboryWorks: WorksSet = {
       ],
     },
     {
-      title: 'Набор к 8 Марта для «Модум-Транс»',
-      tags: 'Логистика · коробка с ручкой, текстиль',
+      title: 'Набор к\u00a08 Марта для\u00a0«Модум-Транс»',
+      tags: 'Логистика · коробка с\u00a0ручкой, текстиль',
       href: '/projects',
       shots: [
         {
           src: '/img/works/modum-8-marta-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Голубая коробка с текстилем и открыткой к 8 Марта',
+          alt: 'Голубая коробка с\u00a0текстилем и\u00a0открыткой к\u00a08 Марта',
         },
         {
           src: '/img/works/modum-8-marta-2.jpg',
@@ -718,7 +718,7 @@ export const poligrafiyaWorks: WorksSet = {
           src: '/img/works/luxe-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Каталог LUXE CITY: чёрная обложка с выборочным лаком и разворот с интерьерами',
+          alt: 'Каталог LUXE CITY: чёрная обложка с\u00a0выборочным лаком и\u00a0разворот с\u00a0интерьерами',
         },
         {
           src: '/img/works/luxe-2.jpg',
@@ -743,7 +743,7 @@ export const poligrafiyaWorks: WorksSet = {
           src: '/img/works/bourbaki-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Подарочный сертификат BOURBAKI в конверте с золотой рамкой',
+          alt: 'Подарочный сертификат BOURBAKI в\u00a0конверте с\u00a0золотой рамкой',
         },
         {
           src: '/img/works/bourbaki-2.jpg',
@@ -760,7 +760,7 @@ export const poligrafiyaWorks: WorksSet = {
       ],
     },
     {
-      title: 'Календарь с дверцами на 31 день',
+      title: 'Календарь с\u00a0дверцами на\u00a031 день',
       tags: 'Корпоративный подарок · кашировка, вырубка дверец',
       href: '/projects/697',
       shots: [
@@ -768,7 +768,7 @@ export const poligrafiyaWorks: WorksSet = {
           src: '/img/advent/w-ny-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Закрытый зелёный адвент-календарь с гирляндой и шарами на створках',
+          alt: 'Закрытый зелёный адвент-календарь с\u00a0гирляндой и\u00a0шарами на\u00a0створках',
         },
         {
           src: '/img/advent/w-ny-2.jpg',
@@ -785,7 +785,7 @@ export const poligrafiyaWorks: WorksSet = {
       ],
     },
     {
-      title: 'Приглашение на премию в туризме',
+      title: 'Приглашение на\u00a0премию в\u00a0туризме',
       tags: 'Событие · фольга, конверт, объёмная вклейка',
       href: '/projects/642',
       shots: [
@@ -793,7 +793,7 @@ export const poligrafiyaWorks: WorksSet = {
           src: '/img/works/premia-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Чёрное приглашение с золотой фольгой и раскладным силуэтом Москвы',
+          alt: 'Чёрное приглашение с\u00a0золотой фольгой и\u00a0раскладным силуэтом Москвы',
         },
         {
           src: '/img/works/premia-2.jpg',
@@ -821,7 +821,7 @@ export const poligrafiyaWorks: WorksSet = {
       href: 'https://vk.com/video191195025_456239214',
       video: '191195025_456239214',
       poster: '/img/shorts/v2.jpg',
-      alt: 'Сертификаты с тиснением, крупный план',
+      alt: 'Сертификаты с\u00a0тиснением, крупный план',
     },
     {
       href: 'https://vk.com/video191195025_456239129',
@@ -840,7 +840,7 @@ export const sertifikatWorks: WorksSet = {
   title: 'Работы',
   works: [
     {
-      title: 'Подарочный сертификат для «BOURBAKI»',
+      title: 'Подарочный сертификат для\u00a0«BOURBAKI»',
       tags: 'Мода · тиснение фольгой',
       href: '/projects/sertifikat-bourbaki',
       shots: [
@@ -848,7 +848,7 @@ export const sertifikatWorks: WorksSet = {
           src: '/img/works/bourbaki-1.jpg',
           w: 900,
           h: 600,
-          alt: 'Подарочный сертификат BOURBAKI в упаковке, тиснение фольгой',
+          alt: 'Подарочный сертификат BOURBAKI в\u00a0упаковке, тиснение фольгой',
         },
         {
           src: '/img/works/bourbaki-2.jpg',
@@ -865,7 +865,7 @@ export const sertifikatWorks: WorksSet = {
       ],
     },
     {
-      title: 'Подарочный сертификат для «Complex Smile»',
+      title: 'Подарочный сертификат для\u00a0«Complex Smile»',
       tags: 'Медицина',
       href: '/projects/780',
       shots: [
@@ -873,12 +873,12 @@ export const sertifikatWorks: WorksSet = {
           src: '/img/works/cert-complexsmile.jpg',
           w: 900,
           h: 600,
-          alt: 'Сертификат Complex Smile на зелёном конверте',
+          alt: 'Сертификат Complex Smile на\u00a0зелёном конверте',
         },
       ],
     },
     {
-      title: 'Сертификат с тиснением фольгой',
+      title: 'Сертификат с\u00a0тиснением фольгой',
       tags: 'Производство',
       href: '/projects/776',
       shots: [
@@ -886,12 +886,12 @@ export const sertifikatWorks: WorksSet = {
           src: '/img/works/cert-tisnenie.jpg',
           w: 900,
           h: 600,
-          alt: 'Сертификат с тиснением в обложке, перевязанной лентой',
+          alt: 'Сертификат с\u00a0тиснением в\u00a0обложке, перевязанной лентой',
         },
       ],
     },
     {
-      title: 'Подарочный сертификат для «AG-Smile»',
+      title: 'Подарочный сертификат для\u00a0«AG-Smile»',
       tags: 'Медицина · объёмный лак',
       href: '/projects/750',
       shots: [
@@ -899,12 +899,12 @@ export const sertifikatWorks: WorksSet = {
           src: '/img/works/cert-agsmile.jpg',
           w: 900,
           h: 600,
-          alt: 'Сертификат AG Smile на 5000 рублей с конвертом и сургучом',
+          alt: 'Сертификат AG Smile на\u00a05000 рублей с\u00a0конвертом и\u00a0сургучом',
         },
       ],
     },
     {
-      title: 'Подарочный сертификат для «IZGIB»',
+      title: 'Подарочный сертификат для\u00a0«IZGIB»',
       tags: 'Спорт · цифровая печать',
       href: '/projects/717',
       shots: [
@@ -912,12 +912,12 @@ export const sertifikatWorks: WorksSet = {
           src: '/img/works/cert-izgib.jpg',
           w: 900,
           h: 600,
-          alt: 'Сертификат IZGIB на бокале',
+          alt: 'Сертификат IZGIB на\u00a0бокале',
         },
       ],
     },
     {
-      title: 'Абонементы для «Woodberry beauty»',
+      title: 'Абонементы для\u00a0«Woodberry beauty»',
       tags: 'Салон красоты · объёмный лак',
       href: '/projects/301',
       shots: [
@@ -925,7 +925,7 @@ export const sertifikatWorks: WorksSet = {
           src: '/img/works/cert-woodberry.jpg',
           w: 900,
           h: 600,
-          alt: 'Абонементы Woodberry beauty с объёмным лаком',
+          alt: 'Абонементы Woodberry beauty с\u00a0объёмным лаком',
         },
       ],
     },
@@ -941,7 +941,7 @@ export const sertifikatWorks: WorksSet = {
       href: 'https://vk.com/video191195025_456239214',
       video: '191195025_456239214',
       poster: '/img/shorts/v2.jpg',
-      alt: 'Сертификаты с тиснением, крупный план',
+      alt: 'Сертификаты с\u00a0тиснением, крупный план',
     },
     {
       href: 'https://vk.com/video191195025_456239129',

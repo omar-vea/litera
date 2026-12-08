@@ -12,6 +12,7 @@ import { HowWeWork } from '@/components/blocks/HowWeWork';
 import { Faq } from '@/components/blocks/Faq';
 import { Proof } from '@/components/blocks/Proof';
 import { LeadForm } from '@/components/blocks/LeadForm';
+import { PromoBlock } from '@/components/blocks/PromoBlock';
 import { About } from '@/components/blocks/About';
 import { Related } from '@/components/blocks/Related';
 import { JsonLd } from '@/components/ui/JsonLd';
@@ -32,8 +33,9 @@ export function ServiceTemplate({ data }: { data: ServiceData }) {
       {data.specs && <Specs {...data.specs} />}
       <HowWeWork steps={data.how?.steps} total={data.how?.total} />
       {data.faq && <Faq title={data.faq.title} items={data.faq.items} />}
-      <LeadForm />
       {data.about && <About {...data.about} />}
+      <PromoBlock />
+      <LeadForm />
       {data.related && <Related {...data.related} />}
       <Proof />
     </>

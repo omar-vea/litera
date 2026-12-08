@@ -1,3 +1,4 @@
+import { og } from '@/lib/og';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { site } from '@/content/site';
@@ -13,12 +14,12 @@ export const metadata: Metadata = {
   description:
     'Работы студии: полиграфия, упаковка, логотипы и фирменный стиль, корпоративный брендинг. Фото настоящих тиражей.',
   alternates: { canonical: '/projects' },
-  openGraph: {
+  openGraph: og({
     title: `Работы — ${site.name}`,
     description: 'Работы студии: полиграфия, упаковка, логотипы и фирменный стиль, корпоративный брендинг.',
     url: '/projects',
     images: ['/img/works/gift-1.jpg'],
-  },
+  }),
 };
 
 export default function ProjectsPage() {
@@ -39,7 +40,8 @@ export default function ProjectsPage() {
         <BackLink href="/" label="Главная" />
         <h1 className="ls-title">Работы</h1>
         <p className="ls-desc">
-          Что нарисовали и напечатали за тринадцать лет&nbsp;— от визитки до кашированной коробки.
+          Что нарисовали и&nbsp;напечатали за&nbsp;тринадцать лет&nbsp;— от&nbsp;визитки до&nbsp;кашированной
+          коробки.
         </p>
       </div>
       {/* Метка виджета связи: кадра здесь нет, поэтому своя, не общая с шапкой. */}

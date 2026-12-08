@@ -1,0 +1,122 @@
+/* Полоса акции над шапкой.
+
+   Тёмная, как шапка над кадром: на главной сливается с первым экраном и не
+   спорит со снимком, на белых страницах читается отдельной строкой.
+   Не липкая — уезжает при прокрутке, место под страницей не отнимает.
+   На телефоне только заголовок и ссылка, срок — с 600, описание — с 1024. Длинный
+   заголовок и описание обрезаются многоточием, полоса всегда в одну строку. */
+
+.ls-promo {
+  position: relative;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  /* те же поля, что у шапки: текст начинается от логотипа, крестик стоит
+     над кнопкой «Обсудить» (на телефоне — над бургером) */
+  padding: env(safe-area-inset-top) var(--side) 0;
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom: 1px solid var(--line-dark);
+  font-size: var(--t-ui);
+  line-height: 1.3;
+}
+.ls-promo-off .ls-promo,
+.ls-promo-over .ls-promo,
+.ls-promo-over .ls-promo-block {
+  display: none;
+}
+
+.ls-promo-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ls-promo-link b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+.ls-promo-until {
+  display: none;
+  flex: none;
+  color: var(--on-dark-2);
+}
+.ls-promo-text {
+  display: none;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--on-dark-2);
+}
+.ls-promo-more {
+  flex: none;
+  /* как ссылки футера: тонкая светлая линия, белеет при наведении */
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--line-dark-2);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.18s var(--ease);
+}
+.ls-promo-link:hover .ls-promo-more {
+  text-decoration-color: var(--paper);
+}
+/* Уже 400 заголовок с подписью ссылки не помещаются: «Дизайн в под…».
+   Подпись прячем, ссылкой становится подчёркнутый заголовок — полоса и так
+   ссылка целиком. */
+@media (max-width: 399px) {
+  .ls-promo-more {
+    display: none;
+  }
+  .ls-promo-link b {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--line-dark-2);
+    text-underline-offset: 3px;
+  }
+}
+.ls-promo-link:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: -4px;
+}
+
+.ls-promo-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 40px;
+  /* иконка 18 в кнопке 44: сдвигаем, чтобы край иконки встал по краю контейнера */
+  margin-right: -13px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--on-dark-3);
+  cursor: pointer;
+  transition: color 0.18s var(--ease);
+}
+.ls-promo-close:hover {
+  color: var(--paper);
+}
+.ls-promo-close:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: -4px;
+}
+
+@media (min-width: 600px) {
+  .ls-promo-until {
+    display: block;
+  }
+}
+@media (min-width: 1024px) {
+  .ls-promo-text {
+    display: block;
+  }
+}

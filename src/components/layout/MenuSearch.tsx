@@ -149,7 +149,7 @@ export function MenuSearch({ onAsk, resetKey }: Props) {
         }}
       >
         <label className="ls-sr-only" htmlFor="q">
-          Поиск по услугам
+          Поиск по&nbsp;услугам
         </label>
         <Icon name="search" className="ls-menu-search-ico" width={18} height={18} />
         <input
@@ -202,7 +202,7 @@ export function MenuSearch({ onAsk, resetKey }: Props) {
         {hits && hits.length === 0 && (
           <>
             <p className="ls-menu-hints-empty">
-              Такого в списке нет. Опишите задачу своими словами — подберём и посчитаем.
+              Такого в&nbsp;списке нет. Опишите задачу своими словами — подберём и&nbsp;посчитаем.
             </p>
             <button className="ls-menu-hints-ask" type="button" onClick={() => onAsk(value)}>
               Описать задачу

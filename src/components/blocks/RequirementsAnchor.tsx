@@ -10,7 +10,12 @@ import { useEffect } from 'react';
 export function RequirementsAnchor() {
   useEffect(() => {
     const open = () => {
-      const id = decodeURIComponent(window.location.hash.slice(1));
+      let id = '';
+      try {
+        id = decodeURIComponent(window.location.hash.slice(1));
+      } catch {
+        return; // битый якорь из чужой ссылки: просто не раскрываем ничего
+      }
       if (!id) return;
       const el = document.getElementById(id);
       if (!(el instanceof HTMLDetailsElement)) return;

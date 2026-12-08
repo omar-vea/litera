@@ -8,6 +8,7 @@ import { Works } from '@/components/blocks/Works';
 import { HowWeWork } from '@/components/blocks/HowWeWork';
 import { Proof } from '@/components/blocks/Proof';
 import { LeadForm } from '@/components/blocks/LeadForm';
+import { PromoBlock } from '@/components/blocks/PromoBlock';
 import { About } from '@/components/blocks/About';
 import { Related } from '@/components/blocks/Related';
 import { JsonLd } from '@/components/ui/JsonLd';
@@ -47,8 +48,9 @@ export function SectionTemplate({ page }: { page: SectionPage }) {
         )}
         {page.works && <Works set={page.works} />}
         <HowWeWork steps={page.how?.steps} total={page.how?.total} />
-        <LeadForm />
         {page.about && <About {...page.about} />}
+        <PromoBlock />
+        <LeadForm />
         {page.related && <Related {...page.related} />}
         <Proof />
       </main>

@@ -34,8 +34,8 @@ const PAGE = 24;
 const DIRS = [
   { value: '', label: 'Все' },
   { value: 'poligrafiya', label: 'Полиграфия' },
-  { value: 'upakovka', label: 'Упаковка и этикетки' },
-  { value: 'logotip', label: 'Логотип и фирменный стиль' },
+  { value: 'upakovka', label: 'Упаковка и\u00a0этикетки' },
+  { value: 'logotip', label: 'Логотип и\u00a0фирменный стиль' },
   { value: 'brending', label: 'Корпоративный брендинг' },
 ];
 
@@ -58,14 +58,23 @@ function options(rows: Row[], dir: string, pick: (w: Row) => string[]) {
  */
 function caption(w: Row, names: Record<string, string>) {
   const [title, dir, [service], , inds, techs] = w;
-  let who = inds[0] || service || names[dir];
+  // отрасль из CMS приходит через палку: «Рестораны | Кафе | Бары» → «Рестораны, кафе, бары»
+  let who =
+    (inds[0] || '')
+      .split(/\s*\|\s*/)
+      .map((s, i) => (i ? s.toLowerCase() : s))
+      .join(', ') ||
+    service ||
+    names[dir];
   if (!inds[0] && service) {
     const first = service.split(' ')[0].toLowerCase().replace(/ё/g, 'е');
     const name = title.toLowerCase().replace(/ё/g, 'е');
     if (first.length >= 5 && name.includes(first.slice(0, 6))) who = names[dir] || service;
   }
   const how = techs[0];
-  return how ? `${who} · ${how.charAt(0).toLowerCase()}${how.slice(1)}` : who;
+  // аббревиатуру не трогаем: «УФ-печать», а не «уФ-печать»
+  const low = /^\p{Lu}\p{Lu}/u.test(how || '') ? how : how && how.charAt(0).toLowerCase() + how.slice(1);
+  return how ? `${who} · ${low}` : who;
 }
 
 const pickProd = (w: Row) => w[2];
@@ -202,7 +211,7 @@ export function ProjectsGrid() {
           </p>
         )}
         <p className="ls-projects-empty" hidden={!data || current.length > 0}>
-          По этому фильтру работ нет&nbsp;— попробуйте другую услугу.
+          По&nbsp;этому фильтру работ нет&nbsp;— попробуйте другую услугу.
         </p>
         <button
           className="ls-btn ls-btn-line ls-btn-s ls-projects-more"

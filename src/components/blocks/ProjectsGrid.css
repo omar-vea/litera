@@ -119,3 +119,22 @@
     min-width: 240px;
   }
 }
+
+/* Планшет: три списка в ряд, а не столбиком на всю ширину — иначе до первой
+   работы 250 px фильтров. Чипы своей строкой, счётчик под списками. */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .ls-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .ls-filter .ls-way,
+  .ls-filter-count {
+    flex: 0 0 100%;
+  }
+  .ls-filter select {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+  }
+}

@@ -42,3 +42,52 @@
     }
   }
 }
+
+/* Кнопки страницы ошибки (app/error.tsx) */
+.ls-error-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.ls-error-act .ls-btn {
+  padding: 0 24px;
+}
+
+/* ── Блок «подпись слева, текст справа» ──
+   «О разделе», «Об услуге», «Что сделаем», «Задача» и «Что сделали» кейса на десктопе: заголовок в левой
+   трети, содержимое в правых двух. Текстом у левого края блоки оставляли
+   полэкрана пустоты и выглядели недоделанными. Та же раскладка у групп
+   требований к макетам. Тонкая линия сверху отделяет блок от соседей. */
+@media (min-width: 1024px) {
+  .ls-about,
+  .ls-value,
+  .ls-case-text {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: 80px;
+    align-items: start;
+  }
+  .ls-about > h2,
+  .ls-value > h2,
+  .ls-case-text > h2 {
+    grid-column: 1;
+    grid-row: 1 / span 8;
+    margin: 0;
+    font-size: var(--t-lead);
+    line-height: 1.15;
+  }
+  .ls-about > :not(h2),
+  .ls-value > :not(h2),
+  .ls-case-text > :not(h2) {
+    grid-column: 2;
+  }
+  .ls-about > :nth-child(2),
+  .ls-value > ul {
+    margin-top: 0;
+  }
+  .ls-about p {
+    max-width: none;
+    font-size: var(--t-base);
+  }
+}

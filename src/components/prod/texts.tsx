@@ -69,6 +69,7 @@ export function buildText(path: string, texts: Texts): TextPage | null {
       data: {
         back: { href: '/', label: 'Главная' },
         title: 'Кейсы',
+        lead: 'Проекты от\u00a0задачи до\u00a0тиража: что придумали, из\u00a0чего и\u00a0как напечатали.',
         list: [...texts.cases]
           .sort((a, b) => b.date.localeCompare(a.date))
           .map((t) => ({ title: t.title, href: `/case/${t.slug}`, cover: t.img?.src ?? '' })),

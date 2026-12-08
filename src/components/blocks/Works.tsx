@@ -79,36 +79,38 @@ function Shorts({ shorts, hidden }: { shorts: Short[]; hidden: boolean }) {
 
   return (
     <>
-      <ul
-        className="ls-shorts-list"
+      <div
+        className="ls-works-panel"
         id="works-video"
         role="tabpanel"
         aria-labelledby="tab-video"
         hidden={hidden}
       >
-        {shorts.map((s) => (
-          <li key={s.video} className="ls-short">
-            <a
-              href={s.href}
-              data-cursor="Смотреть ролик"
-              target="_blank"
-              rel="noopener"
-              onClick={(e) => play(e, s.video)}
-            >
-              <Image
-                src={s.poster}
-                width={405}
-                height={720}
-                alt={s.alt}
-                sizes="(min-width: 1024px) 25vw, 45vw"
-              />
-              <i className="ls-short-play" aria-hidden="true">
-                <Icon name="play" width={15} height={18} />
-              </i>
-            </a>
-          </li>
-        ))}
-      </ul>
+        <ul className="ls-shorts-list">
+          {shorts.map((s) => (
+            <li key={s.video} className="ls-short">
+              <a
+                href={s.href}
+                data-cursor="Смотреть ролик"
+                target="_blank"
+                rel="noopener"
+                onClick={(e) => play(e, s.video)}
+              >
+                <Image
+                  src={s.poster}
+                  width={405}
+                  height={720}
+                  alt={s.alt}
+                  sizes="(min-width: 1024px) 25vw, 45vw"
+                />
+                <i className="ls-short-play" aria-hidden="true">
+                  <Icon name="play" width={15} height={18} />
+                </i>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
       {/* src снимаем при закрытии: иначе ролик играет за кулисами */}
       <dialog
         ref={dialog}
@@ -198,17 +200,20 @@ export function Works({ set }: { set: WorksSet }) {
         <Link href={set.more.href}>{set.more.label}</Link>
       </div>
 
-      <ul
-        className="ls-works-list"
+      {/* Роль вкладки — на обёртке: на самом ul она отнимала у скринридера список. */}
+      <div
+        className="ls-works-panel"
         id={withTabs ? 'works-photo' : undefined}
         role={withTabs ? 'tabpanel' : undefined}
         aria-labelledby={withTabs ? 'tab-photo' : undefined}
         hidden={tab !== 'photo'}
       >
-        {works.map((w) => (
-          <WorkCard key={w.title + w.shots[0]?.src} work={w} />
-        ))}
-      </ul>
+        <ul className="ls-works-list">
+          {works.map((w) => (
+            <WorkCard key={w.title + w.shots[0]?.src} work={w} />
+          ))}
+        </ul>
+      </div>
       {set.shorts.length > 0 && <Shorts shorts={set.shorts} hidden={tab !== 'video'} />}
     </section>
   );

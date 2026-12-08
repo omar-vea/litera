@@ -199,3 +199,28 @@
     max-width: 62ch;
   }
 }
+
+/* Переключатель Метрики на странице положения о файлах куки (ConsentSwitch) */
+.ls-consent-switch {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid var(--line);
+}
+.ls-consent-switch > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+.ls-consent-switch .ls-btn {
+  padding: 0 24px;
+}
+.ls-consent-switch .ls-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ссылка рядом с кнопкой врезки: зона нажатия 24+ px на телефоне */
+.ls-article-cta .ls-article-cta-row a:not(.ls-btn) {
+  padding: 6px 0;
+}

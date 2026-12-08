@@ -8,13 +8,15 @@
  * Пока адресата нет, `deliver` пишет заявку в лог сервера; до выкатки
  * на прод его обязательно заменить.
  */
-import { checkLead, leadFiles, type LeadState } from '@/lib/lead';
+import { checkLead, isBot, leadFiles, type LeadState } from '@/lib/lead';
 
 async function deliver(lead: Record<string, unknown>) {
-  console.info('[lead]', JSON.stringify(lead));
+  // в лог только служебное: телефон, почта и комментарий — персональные данные
+  console.info('[lead]', { page: lead.page, channel: lead.channel, files: (lead.files as unknown[]).length });
 }
 
 export async function submitLead(_prev: LeadState, form: FormData): Promise<LeadState> {
+  if (isBot(form)) return { status: 'sent' }; // боту — как человеку, но без отправки
   const error = checkLead(form);
   if (error) return error;
   try {
@@ -31,7 +33,7 @@ export async function submitLead(_prev: LeadState, form: FormData): Promise<Lead
     // адресат не ответил — человек не должен терять заявку молча
     return {
       status: 'error',
-      message: 'Не получилось отправить. Попробуйте ещё раз или напишите нам в мессенджер',
+      message: 'Не получилось отправить. Попробуйте ещё раз или напишите нам в\u00a0мессенджер',
     };
   }
   return { status: 'sent' };

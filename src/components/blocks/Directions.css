@@ -219,8 +219,13 @@
     align-items: start;
     padding: 0;
   }
+  /* Название и описание — одна колонка без разрыва (строки 3–4 общей сетки).
+     По общей линии выровнены верх названий и строка «N услуг»; описание идёт
+     сразу под своим названием, а не на высоте самого длинного из соседних. */
   .ls-dir-text {
-    display: contents;
+    grid-area: 3 / 1 / 5 / 2;
+    display: flex;
+    flex-direction: column;
   }
   .ls-dir-shot {
     grid-area: 1 / 1;
@@ -253,19 +258,18 @@
     background: linear-gradient(90deg, var(--dir), var(--line) 60%);
   }
   .ls-dirs b {
-    grid-area: 3 / 1;
     margin-top: 12px;
     font-size: var(--t-sub);
     line-height: 1.1;
     transition: color 0.18s var(--ease);
   }
   .ls-dir-note {
-    grid-area: 4 / 1;
     margin-top: 8px;
   }
   .ls-dir-count {
     grid-area: 5 / 1;
     justify-self: start;
+    align-self: end;
     margin-top: 14px;
     font-size: var(--t-ui);
     color: var(--ink);
@@ -511,6 +515,32 @@
   color: var(--ink-2);
   max-width: 52ch;
 }
+/* На широком — строка-подвал блока под всеми колонками: линия, текст слева,
+   ссылка справа. Раньше абзац крупным кеглем висел на полширины и читался
+   отдельным блоком. */
+@media (min-width: 600px) {
+  .ls-dirs-else {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 32px;
+    max-width: none;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: var(--t-ui);
+    color: var(--muted);
+  }
+  .ls-dirs-else a {
+    flex: none;
+    font-size: var(--t-ui);
+    text-decoration: none;
+  }
+  .ls-dirs-else a::after {
+    content: ' →';
+  }
+}
 /* Ссылка внутри абзаца: правила плитки `.ls-dirs a` (сетка, блок) на неё
    не распространяются. */
 .ls-dirs-else a {
@@ -521,4 +551,18 @@
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* «Другие направления» внизу страницы: на телефоне с заголовком, иначе серые
+   полосы шли встык с серой формой и читались как её продолжение. */
+@media (max-width: 599px) {
+  .ls-dirs-more .ls-dirs-head {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    padding-top: var(--gap-block);
+    margin-bottom: 20px;
+  }
 }

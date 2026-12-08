@@ -181,3 +181,48 @@ html:has(.ls-menu-search input:focus) {
     transform: scaleX(1);
   }
 }
+
+/* Подсказка у «WhatsApp*» (ui/Starred.tsx): только там, где есть мышь.
+   Тёмная плашка над названием; у кнопки чата в правом углу — от правого края. */
+.ls-meta {
+  position: relative;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ls-meta:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    z-index: 30;
+    bottom: calc(100% + 8px);
+    left: 0;
+    width: max-content;
+    max-width: 260px;
+    padding: 8px 10px;
+    background: var(--ink);
+    border: 1px solid var(--line-dark);
+    color: var(--paper);
+    font: 400 var(--t-cap) / 1.4 var(--font-text, inherit);
+    letter-spacing: 0;
+    text-align: left;
+    text-transform: none;
+    white-space: normal;
+    pointer-events: none;
+  }
+  .ls-chat .ls-meta:hover::after {
+    left: auto;
+    right: 0;
+  }
+}
+
+/* Висячие хвосты абзацев: браузер подбирает переносы так, чтобы последняя
+   строка не была в одно-два слова. Заголовки — ровными строками. */
+p,
+li,
+dd,
+figcaption {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}

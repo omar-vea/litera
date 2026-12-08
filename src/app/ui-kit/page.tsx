@@ -18,6 +18,8 @@ import { About } from '@/components/blocks/About';
 import { PostRows } from '@/components/blocks/BlogList';
 import { LeadForm } from '@/components/blocks/LeadForm';
 import { Proof } from '@/components/blocks/Proof';
+import { PromoBlock } from '@/components/blocks/PromoBlock';
+import { ReviewsStrip } from '@/components/blocks/Reviews';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { listovaya } from '@/content/sections/listovaya';
 import { sertifikat } from '@/content/services/dizajn-sertifikata';
@@ -109,13 +111,13 @@ const edgeTiles: Tile[] = [
   { title: 'Без фото', note: 'Кадра нет — серая подложка того же размера', href: '#kit-catalog' },
   {
     title: 'Разработка логобука / брендбука / гайдлайна',
-    note: 'Самое длинное название на проде — 43 знака, лимит плитки 34: третья строка',
+    note: 'Самое длинное название на\u00a0проде — 43 знака, лимит плитки 34: третья строка',
     href: '#kit-catalog',
     img: realTiles[0].img,
   },
   {
     title: 'Термотрансферные этикетки',
-    note: 'Пояснение длиннее разумного: плитки не обрезают текст, ряд вытягивается по самой высокой — поэтому лимит 80 знаков',
+    note: 'Пояснение длиннее разумного: плитки не\u00a0обрезают текст, ряд вытягивается по\u00a0самой высокой — поэтому лимит 80 знаков',
     href: '#kit-catalog',
     img: realTiles[1].img,
   },
@@ -123,7 +125,7 @@ const edgeTiles: Tile[] = [
 
 const longWork = {
   ...homeWorks.works[1],
-  title: 'Коробка для премиального подарка с ложементом и магнитным клапаном',
+  title: 'Коробка для\u00a0премиального подарка с\u00a0ложементом и\u00a0магнитным клапаном',
   shots: homeWorks.works[1].shots.slice(0, 1),
 };
 
@@ -147,7 +149,9 @@ export default function UiKitPage() {
           ['kit-icons', 'Иконки'],
           ['kit-buttons', 'Кнопки'],
           ['kit-links', 'Ссылки'],
-          ['kit-fields', 'Поля и форма'],
+          ['kit-promo', 'Акция'],
+          ['kit-reviews', 'Отзывы'],
+          ['kit-fields', 'Поля и\u00a0форма'],
           ['kit-lead', 'Первый экран'],
           ['kit-catalog', 'Каталог'],
           ['kit-rows', 'Строки'],
@@ -168,7 +172,7 @@ export default function UiKitPage() {
         title="Цвет"
         file="src/styles/tokens.css"
         notes={[
-          'Интерфейс чёрно-белый; цвет несут фото и акцент направления. Значения читаются из живого CSS.',
+          'Интерфейс чёрно-белый; цвет несут фото и\u00a0акцент направления. Значения читаются из\u00a0живого CSS.',
           'Ошибка формы — единственный «сигнальный» цвет (--err).',
         ]}
       >
@@ -191,9 +195,9 @@ export default function UiKitPage() {
         title="Текст"
         file="src/styles/tokens.css · text.css"
         notes={[
-          'Шкала меняется на 600 и 1024 — сузьте окно, значения пересчитаются.',
+          'Шкала меняется на\u00a0600 и\u00a01024 — сузьте окно, значения пересчитаются.',
           'Заголовки — Raptor (--font-display), текст — Inter (--font-text).',
-          'Неразрывные пробелы перед тире и между числом и единицей ставит typo() при выводе.',
+          'Неразрывные пробелы перед тире и\u00a0между числом и\u00a0единицей ставит typo() при\u00a0выводе.',
         ]}
       >
         <TypeScale names={TYPE} />
@@ -204,8 +208,8 @@ export default function UiKitPage() {
         title="Отступы и сетка"
         file="src/styles/tokens.css"
         notes={[
-          '--side — поле страницы: на телефоне --pad, на 600–1023 колонка 680, с 1024 колонка 1240 (--shell).',
-          'Радиусов нет: углы везде прямые. Тень одна — --pop-shadow у всплывающего.',
+          '--side — поле страницы: на\u00a0телефоне --pad, на\u00a0600–1023 колонка 680, с\u00a01024 колонка 1240 (--shell).',
+          'Радиусов нет: углы везде прямые. Тень одна — --pop-shadow у\u00a0всплывающего.',
         ]}
       >
         <Sizes names={SPACE} />
@@ -232,9 +236,9 @@ export default function UiKitPage() {
         title="Кнопки"
         file="src/styles/button.css"
         notes={[
-          'Размеры: 52 (основная), 44 (-s, тап-цель пальца), 36 (-xs, мышь в шапке). Компактные не переносятся.',
-          'Наведение — только на устройствах с мышью; нажатие — scale 0.985; фокус — рамка 2\u00a0px со смещением 3.',
-          'Недоступна или занята (disabled / aria-disabled): прозрачность 0.55, без реакции.',
+          'Размеры: 52 (основная), 44 (-s, тап-цель пальца), 36 (-xs, мышь в\u00a0шапке). Компактные не\u00a0переносятся.',
+          'Наведение — только на\u00a0устройствах с\u00a0мышью; нажатие — scale 0.985; фокус — рамка 2\u00a0px со\u00a0смещением 3.',
+          'Недоступна или занята (disabled / aria-disabled): прозрачность 0.55, без\u00a0реакции.',
         ]}
       >
         <table className="ls-kit-table">
@@ -293,16 +297,45 @@ export default function UiKitPage() {
         title="Ссылки"
         file="components/blocks/BackLink.tsx · Messengers.tsx"
         notes={[
-          'Крошка «назад» — один уровень вверх, не цепочка.',
-          'Мессенджеры: пустая ссылка в site-settings убирает пункт, фраза собирается из оставшихся; нет ни одного — строки нет.',
+          'Крошка «назад» — один уровень вверх, не\u00a0цепочка.',
+          'Мессенджеры: пустая ссылка в\u00a0site-settings убирает пункт, фраза собирается из\u00a0оставшихся; нет ни\u00a0одного — строки нет.',
         ]}
       >
         <BackLink href="/" label="Главная" />
         <p className="ls-kit-text">
-          Ссылка в тексте: <a href="/trebovaniya-k-maketam">требования к макетам</a> — подчёркивание светлое,
-          при наведении темнеет.
+          Ссылка в&nbsp;тексте: <a href={withBase('/trebovaniya-k-maketam')}>требования к&nbsp;макетам</a> —
+          подчёркивание светлое, при&nbsp;наведении темнеет.
         </p>
         <Messengers />
+      </Kit>
+
+      <Kit
+        id="kit-promo"
+        title="Акция"
+        file="components/layout/PromoBar.tsx · components/blocks/PromoBlock.tsx"
+        notes={[
+          'Полоса — над\u00a0шапкой этой страницы: на\u00a0всех страницах, уезжает при\u00a0прокрутке, закрывается до\u00a0конца сеанса.',
+          'В полосе одна строка: на\u00a0телефоне заголовок и\u00a0ссылка, срок с\u00a0600, описание с\u00a01024. Длиннее — многоточие.',
+          'Блок — перед формой заявки. Заголовок до\u00a024 знаков, срок до\u00a016 (обязателен), описание до\u00a0140, кнопка до\u00a020.',
+          'Картинки нет: растр рисуется CSS и\u00a0один на\u00a0любую акцию. Весь текст — в\u00a0полях.',
+          'Блок стоит вплотную к\u00a0форме заявки, отступа между ними нет.',
+          'Выключена акция — нет ни\u00a0полосы, ни\u00a0блока.',
+        ]}
+      >
+        <PromoBlock />
+      </Kit>
+
+      <Kit
+        id="kit-reviews"
+        title="Отзывы"
+        file="components/blocks/Reviews.tsx · components/blocks/ReviewForm.tsx"
+        notes={[
+          'Полоса — на\u00a0главной после работ и\u00a0в\u00a0контактах: оценка, три последних отзыва (на\u00a0телефоне два), ссылка на\u00a0все.',
+          'Карточка: текст до\u00a03000 знаков, в\u00a0карточке 8 строк, длиннее — «Читать полностью». Фото до\u00a05, превью 72×72.',
+          'Страница /reviews: сводка, отзывы по\u00a010, форма внизу (#otzyv). Нет отзывов — «Отзывов пока нет».',
+        ]}
+      >
+        <ReviewsStrip />
       </Kit>
 
       <Kit
@@ -310,10 +343,10 @@ export default function UiKitPage() {
         title="Поля и форма заявки"
         file="components/blocks/LeadForm.tsx · styles/shared/form.css · lib/lead.ts"
         notes={[
-          'Подписи у полей скрыты визуально (для скринридера есть), роль подписи играет подсказка.',
-          'Телефон обязателен: цифры, пробелы, скобки, + и −, от 7 знаков. Проверяет браузер и сервер одним текстом.',
-          'Файлы: до 25 МБ каждый, число не ограничено; тяжёлый не прикрепляется, подпись становится ошибкой.',
-          'После отправки форма сменяется знаком, заголовок — «Заявка у нас».',
+          'Подписи у\u00a0полей скрыты визуально (для\u00a0скринридера есть), роль подписи играет подсказка.',
+          'Телефон обязателен: цифры, пробелы, скобки, + и −, от\u00a07 знаков. Проверяет браузер и\u00a0сервер одним текстом.',
+          'Файлы: до\u00a025 МБ каждый, число не\u00a0ограничено; тяжёлый не\u00a0прикрепляется, подпись становится ошибкой.',
+          'После отправки форма сменяется знаком, заголовок — «Заявка у\u00a0нас».',
         ]}
       >
         <div className="ls-kit-states">
@@ -326,10 +359,10 @@ export default function UiKitPage() {
             <input type="tel" defaultValue="+7 999 123-45-67" aria-label="Телефон, заполнено" />
           </div>
           <div className="ls-lead-form">
-            <p className="ls-kit-cap">Ошибка с сервера</p>
+            <p className="ls-kit-cap">Ошибка с&nbsp;сервера</p>
             <input type="tel" defaultValue="12" aria-invalid aria-label="Телефон, ошибка" />
             <p className="ls-file-note ls-err">
-              Укажите номер телефона — по нему мы напишем в мессенджер или позвоним
+              Укажите номер телефона — по&nbsp;нему мы напишем в&nbsp;мессенджер или позвоним
             </p>
           </div>
           <div className="ls-lead-form">
@@ -337,7 +370,7 @@ export default function UiKitPage() {
             <fieldset className="ls-way">
               <legend className="ls-sr-only">Как удобнее ответить</legend>
               <div className="ls-way-row">
-                {['Telegram', 'WhatsApp', 'Звонок'].map((c, i) => (
+                {['Telegram', 'WhatsApp*', 'Звонок'].map((c, i) => (
                   <label key={c}>
                     <input type="radio" name="kit-way" defaultChecked={i === 0} />
                     <span>{c}</span>
@@ -347,7 +380,7 @@ export default function UiKitPage() {
             </fieldset>
           </div>
           <div className="ls-lead-form">
-            <p className="ls-kit-cap">Файлы: список и ошибка лимита</p>
+            <p className="ls-kit-cap">Файлы: список и&nbsp;ошибка лимита</p>
             <ul className="ls-file-list">
               <li>
                 <span className="ls-n">maket-vizitki-final-final-2-pechat-cmyk.pdf</span>
@@ -358,14 +391,14 @@ export default function UiKitPage() {
               </li>
             </ul>
             <p className="ls-file-note ls-err">
-              Файл korobka-3d.psd тяжелее 25 МБ — пришлите ссылкой на облако
+              Файл korobka-3d.psd тяжелее 25 МБ — пришлите ссылкой на&nbsp;облако
             </p>
           </div>
           <div className="ls-lead-form">
             <p className="ls-kit-cap">Согласие</p>
             <label className="ls-agree">
               <input type="checkbox" defaultChecked />
-              <span>Даю согласие на обработку персональных данных</span>
+              <span>Даю согласие на&nbsp;обработку персональных данных</span>
             </label>
           </div>
           <div className="ls-lead-form">
@@ -376,7 +409,7 @@ export default function UiKitPage() {
           </div>
         </div>
         <p className="ls-kit-cap">
-          Живая форма — та же, что на страницах (в прототипе заявка никуда не уходит):
+          Живая форма — та же, что на&nbsp;страницах (в&nbsp;прототипе заявка никуда не&nbsp;уходит):
         </p>
       </Kit>
       <LeadForm />
@@ -386,8 +419,8 @@ export default function UiKitPage() {
         title="Первый экран"
         file="components/blocks/PageLead.tsx · templates/ServiceTemplate.tsx · styles/intro.css"
         notes={[
-          'H1 — до 44 знаков: дальше четвёртая строка на телефоне. Описание — мягкий лимит 110 (растёт только высота).',
-          'Блок держится раскладкой страницы (липкий кадр, наезд слоя), поэтому крайние случаи — на живых страницах:',
+          'H1 — до\u00a044 знаков: дальше четвёртая строка на\u00a0телефоне. Описание — мягкий лимит 110 (растёт только высота).',
+          'Блок держится раскладкой страницы (липкий кадр, наезд слоя), поэтому крайние случаи — на\u00a0живых страницах:',
         ]}
       >
         <ul className="ls-kit-links">
@@ -396,14 +429,14 @@ export default function UiKitPage() {
           </li>
           <li>
             <a href={withBase('/blog/cvetoproba-pechati-naznachenie-osobennosti-pravilo-3-dnej')}>
-              Длинный H1 статьи и описание в три строки
+              Длинный H1 статьи и&nbsp;описание в&nbsp;три строки
             </a>
           </li>
           <li>
-            <a href={withBase('/listovaya-poligrafiya')}>Раздел: описание на сером поле</a>
+            <a href={withBase('/listovaya-poligrafiya')}>Раздел: описание на&nbsp;сером поле</a>
           </li>
           <li>
-            <a href={withBase('/poligrafiya')}>Направление: описание под полем</a>
+            <a href={withBase('/poligrafiya')}>Направление: описание под&nbsp;полем</a>
           </li>
         </ul>
       </Kit>
@@ -413,27 +446,27 @@ export default function UiKitPage() {
         title="Плитки каталога"
         file="components/blocks/Catalog.tsx · Catalog.css"
         notes={[
-          'Название до 34 знаков, пояснение до 80. Текст не обрезается — ряд тянется по самой высокой плитке.',
-          'Без фото — серая подложка. Группа без услуг не выводится.',
+          'Название до\u00a034 знаков, пояснение до\u00a080. Текст не\u00a0обрезается — ряд тянется по\u00a0самой высокой плитке.',
+          'Без фото — серая подложка. Группа без\u00a0услуг не\u00a0выводится.',
         ]}
       />
-      <Catalog columns={[[{ title: 'Обычные и крайние', items: edgeTiles }]]} />
+      <Catalog columns={[[{ title: 'Обычные и\u00a0крайние', items: edgeTiles }]]} />
 
       <Kit
         id="kit-rows"
         title="Строки: разделы, соседние услуги, статьи"
         file="Catalog.tsx (SectionList) · Related.tsx · BlogList.tsx (PostRows) · styles/shared/rows.css"
-        notes={['Миниатюра 1:1; нет кадра — подложка. В «Ещё в разделе» до 6 строк.']}
+        notes={['Миниатюра 1:1; нет кадра — подложка. В\u00a0«Ещё в\u00a0разделе» до\u00a06 строк.']}
       >
         <PostRows
           posts={[
             {
-              title: 'Статья с обложкой',
+              title: 'Статья с\u00a0обложкой',
               href: '#kit-rows-post',
               cover: listovaya.related!.items[0].img?.src ?? '',
             },
             {
-              title: 'Статья без обложки — серая подложка того же размера',
+              title: 'Статья без\u00a0обложки — серая подложка того же размера',
               href: '#kit-rows-post-empty',
               cover: '',
             },
@@ -444,8 +477,8 @@ export default function UiKitPage() {
         items={[
           { ...realTiles[0], count: '12 услуг' },
           {
-            title: 'Раздел без фото',
-            note: 'Пояснение до 80 знаков',
+            title: 'Раздел без\u00a0фото',
+            note: 'Пояснение до\u00a080 знаков',
             href: '#kit-rows-section',
             count: '1 услуга',
           },
@@ -456,7 +489,7 @@ export default function UiKitPage() {
         all={{ href: '#kit-rows', label: 'Весь раздел' }}
         items={[
           ...sertifikat.related!.items.slice(0, 2),
-          { title: 'Соседняя услуга без фото', note: '', href: '#kit-rows-related' },
+          { title: 'Соседняя услуга без\u00a0фото', note: '', href: '#kit-rows-related' },
         ]}
       />
 
@@ -464,7 +497,7 @@ export default function UiKitPage() {
         id="kit-dirs"
         title="Направления"
         file="components/blocks/Directions.tsx"
-        notes={['Всегда четыре; на странице направления своё убирается («Другие направления», три).']}
+        notes={['Всегда четыре; на\u00a0странице направления своё убирается («Другие направления», три).']}
       />
       <Directions />
 
@@ -473,9 +506,9 @@ export default function UiKitPage() {
         title="Работы"
         file="components/blocks/Works.tsx"
         notes={[
-          'Карточка 3:2. Несколько кадров — сменяются при наведении. Работа без кадров не выводится; нет работ и роликов — блока нет.',
-          'Вкладки «Фото · Видео» — только у блока с заголовком «Работы» и с роликами.',
-          'Ниже: настоящие работы и одна с длинным названием и одним кадром.',
+          'Карточка 3:2. Несколько кадров — сменяются при\u00a0наведении. Работа без\u00a0кадров не\u00a0выводится; нет работ и\u00a0роликов — блока нет.',
+          'Вкладки «Фото · Видео» — только у\u00a0блока с\u00a0заголовком «Работы» и\u00a0с\u00a0роликами.',
+          'Ниже: настоящие работы и\u00a0одна с\u00a0длинным названием и\u00a0одним кадром.',
         ]}
       />
       <Works set={{ ...homeWorks, works: [homeWorks.works[0], longWork] }} />
@@ -484,7 +517,9 @@ export default function UiKitPage() {
         id="kit-service"
         title="Блоки услуги"
         file="components/blocks: Can · Value · BeforeAfter · Specs · HowWeWork · About"
-        notes={['Данные — с настоящей услуги «Сертификаты». Необязательный блок без данных не выводится.']}
+        notes={[
+          'Данные — с\u00a0настоящей услуги «Сертификаты». Необязательный блок без\u00a0данных не\u00a0выводится.',
+        ]}
       />
       {sertifikat.can && <Can {...sertifikat.can} />}
       {sertifikat.value && <Value {...sertifikat.value} />}
@@ -498,7 +533,7 @@ export default function UiKitPage() {
         title="Аккордеоны"
         file="components/blocks/Faq.tsx · styles/shared/faq.css"
         notes={[
-          'Открыт один ответ за раз (details name). «Что выбрать» — тот же компонент, вариант choose, с карточками услуг.',
+          'Открыт один ответ за\u00a0раз (details name). «Что выбрать» — тот же компонент, вариант choose, с\u00a0карточками услуг.',
         ]}
       />
       {sertifikat.faq && <Faq title={sertifikat.faq.title} items={sertifikat.faq.items.slice(0, 3)} />}
@@ -517,7 +552,7 @@ export default function UiKitPage() {
         id="kit-proof"
         title="Доверие"
         file="components/blocks/Proof.tsx"
-        notes={['Тёмная полоса перед футером на всех страницах: цифры и лента клиентов.']}
+        notes={['Тёмная полоса перед футером на\u00a0всех страницах: цифры и\u00a0лента клиентов.']}
       />
       <Proof />
     </main>

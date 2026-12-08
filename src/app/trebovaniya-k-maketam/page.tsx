@@ -1,3 +1,4 @@
+import { og } from '@/lib/og';
 import type { Metadata } from 'next';
 import { site } from '@/content/site';
 import { SiteHeader } from '@/components/layout/SiteHeader';
@@ -7,7 +8,6 @@ import {
   RequirementsCta,
   RequirementsGroups,
   RequirementsRules,
-  RequirementsToc,
 } from '@/components/blocks/Requirements';
 import { RequirementsAnchor } from '@/components/blocks/RequirementsAnchor';
 import { Proof } from '@/components/blocks/Proof';
@@ -19,12 +19,12 @@ export const metadata: Metadata = {
   description:
     'Технические требования к макетам: формат файла, вылеты, цвет, разрешение, шрифты, отделка и упаковка. Не уверены в файле — пришлите как есть, проверим бесплатно.',
   alternates: { canonical: '/trebovaniya-k-maketam' },
-  openGraph: {
+  openGraph: og({
     title: `Требования к макетам — ${site.name}`,
     description: 'Формат файла, вылеты, цвет, разрешение, шрифты, отделка и упаковка.',
     url: '/trebovaniya-k-maketam',
     images: ['/img/dirs/poligrafiya-set.jpg'],
-  },
+  }),
 };
 
 /**
@@ -56,10 +56,10 @@ export default function RequirementsPage() {
 
       <div className="ls-body">
         <BackLink href="/" label="Главная" />
-        <h1 className="ls-title">Требования к макетам</h1>
+        <h1 className="ls-title">Требования к&nbsp;макетам</h1>
         <p className="ls-desc">
-          Чтобы тираж вышел таким, как на экране. Не уверены в файле&nbsp;— пришлите как есть, проверим до
-          расчёта.
+          Чтобы тираж вышел таким, как на&nbsp;экране. Не&nbsp;уверены в&nbsp;файле&nbsp;— пришлите как есть,
+          проверим до&nbsp;расчёта.
         </p>
       </div>
 
@@ -67,9 +67,10 @@ export default function RequirementsPage() {
         <i className="ls-rest-sentinel" aria-hidden="true" />
         <i className="ls-chat-sentinel" aria-hidden="true" />
         <RequirementsRules />
-        <RequirementsChecklist />
-        <RequirementsCta />
-        <RequirementsToc />
+        <div className="ls-req-top">
+          <RequirementsChecklist />
+          <RequirementsCta />
+        </div>
         <RequirementsGroups />
         <LeadForm />
         <Proof />

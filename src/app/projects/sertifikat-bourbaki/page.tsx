@@ -1,3 +1,4 @@
+import { og } from '@/lib/og';
 import type { Metadata } from 'next';
 import { CaseTemplate } from '@/components/templates/CaseTemplate';
 import { JsonLd } from '@/components/ui/JsonLd';
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   title: data.metaTitle,
   description: data.description,
   alternates: { canonical: url },
-  openGraph: { title: data.title, description: data.description, url, images: [data.hero.src] },
+  openGraph: og({ title: data.title, description: data.description, url, images: [data.hero.src] }),
 };
 
 export default function Page() {

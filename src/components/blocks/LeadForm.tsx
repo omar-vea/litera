@@ -1,28 +1,34 @@
 'use client';
 
+import { Starred } from '@/components/ui/Starred';
 import { Fragment, useActionState, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { site } from '@/content/site';
 import { submitLead } from '@/app/actions.static';
-import { FILE_LIMIT, PHONE, type LeadState } from '@/lib/lead';
+import { FILE_LIMIT, phoneOk, type LeadState } from '@/lib/lead';
 import { withBase } from '@/lib/base';
 import { goal } from '@/lib/goal';
 import '@/styles/shared/form.css';
 
-const FILE_NOTE = 'PDF, AI, CDR, PSD, фото или архив — до 25 МБ';
+const FILE_NOTE = 'PDF, AI, CDR, PSD, фото или архив — до\u00a025 МБ';
 const channels = [
-  { value: 'telegram', label: 'Telegram' },
-  { value: 'whatsapp', label: 'WhatsApp' },
-  { value: 'max', label: 'Max' },
+  // С февраля 2026 WhatsApp в России доступен только через VPN, Telegram ограничен:
+  // по умолчанию звонок — он дойдёт точно, и он первый: выбранный пункт
+  // посреди ряда читался случайным. Мессенджеры — по доступности.
   { value: 'звонок', label: 'Звонок' },
+  { value: 'max', label: 'Max' },
+  { value: 'telegram', label: 'Telegram' },
+  { value: 'whatsapp', label: 'WhatsApp*' },
   { value: 'почта', label: 'Почта' },
 ];
+
+const DEFAULT_CHANNEL = 'звонок';
 
 // Мессенджер без ссылки в site-settings из строки «Не любите формы…» пропадает.
 const chats = [
   { label: 'Telegram', href: site.messengers.telegram },
-  { label: 'WhatsApp', href: site.messengers.whatsapp },
   { label: 'Max', href: site.messengers.max },
+  { label: 'WhatsApp*', href: site.messengers.whatsapp },
 ].filter((m) => m.href);
 
 const sizeLabel = (b: number) =>
@@ -60,8 +66,8 @@ export function LeadForm() {
   const err = state.status === 'error' ? state.field : undefined;
   const fileNote = heavy.length
     ? heavy.length === 1
-      ? `Файл ${heavy[0]} тяжелее 25 МБ — пришлите ссылкой на облако`
-      : `${heavy.length} файла тяжелее 25 МБ — пришлите ссылкой на облако`
+      ? `Файл ${heavy[0]} тяжелее 25 МБ — пришлите ссылкой на\u00a0облако`
+      : `${heavy.length} файла тяжелее 25 МБ — пришлите ссылкой на\u00a0облако`
     : FILE_NOTE;
 
   return (
@@ -72,17 +78,18 @@ export function LeadForm() {
       <h2>
         {sent ? (
           <>
-            Заявка у нас.
+            Заявка у&nbsp;нас.
             <br />
-            Ответим в рабочее время
+            Ответим в&nbsp;рабочее время
           </>
         ) : (
-          'Посчитаем и подскажем'
+          'Посчитаем и\u00a0подскажем'
         )}
       </h2>
       {!sent && (
         <p className="ls-sub">
-          Оставьте контакт&nbsp;— вернёмся со сметой и вариантами. Если задача решается проще, так и скажем.
+          Оставьте контакт&nbsp;— вернёмся со&nbsp;сметой и&nbsp;вариантами. Если задача решается проще, так
+          и&nbsp;скажем.
         </p>
       )}
 
@@ -97,12 +104,22 @@ export function LeadForm() {
       ) : (
         <form action={action}>
           <input type="hidden" name="page" value={pathname} />
+          {/* ловушка для ботов (lib/lead.ts, isBot): человек поле не видит и не заполнит */}
+          <input
+            className="ls-trap"
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
           <div className="ls-pair">
             <label className="ls-sr-only" htmlFor="contact">
               Телефон
             </label>
             <input
               id="contact"
+              className="ym-disable-keys"
               type="tel"
               name="phone"
               placeholder="Телефон"
@@ -115,9 +132,12 @@ export function LeadForm() {
               aria-describedby={err === 'phone' ? 'lead-err' : undefined}
               onInput={(e) => e.currentTarget.setCustomValidity('')}
               onInvalid={(e) => {
-                if (!PHONE.test(e.currentTarget.value.trim()))
+                const v = e.currentTarget.value.trim();
+                if (!phoneOk(v))
                   e.currentTarget.setCustomValidity(
-                    'Укажите номер телефона — по нему мы напишем в мессенджер или позвоним',
+                    v
+                      ? 'Проверьте номер: нужны цифры, можно с\u00a0пробелами, скобками и\u00a0+'
+                      : 'Укажите телефон: по\u00a0нему напишем или позвоним',
                   );
               }}
             />
@@ -126,6 +146,7 @@ export function LeadForm() {
             </label>
             <input
               id="mail"
+              className="ym-disable-keys"
               type="email"
               name="email"
               placeholder="Почта, если удобнее"
@@ -137,6 +158,7 @@ export function LeadForm() {
           </label>
           <input
             id="fname"
+            className="ym-disable-keys"
             type="text"
             name="first-name"
             placeholder="Имя, если хотите"
@@ -147,6 +169,7 @@ export function LeadForm() {
           </label>
           <textarea
             id="task"
+            className="ym-disable-keys"
             name="comment"
             rows={1}
             maxLength={2000}
@@ -161,10 +184,17 @@ export function LeadForm() {
           <fieldset className="ls-way">
             <legend>Как удобнее ответить</legend>
             <div className="ls-way-row">
-              {channels.map((c, i) => (
+              {channels.map((c) => (
                 <label key={c.value}>
-                  <input type="radio" name="methodofcommunication" value={c.value} defaultChecked={i === 0} />
-                  <span>{c.label}</span>
+                  <input
+                    type="radio"
+                    name="methodofcommunication"
+                    value={c.value}
+                    defaultChecked={c.value === DEFAULT_CHANNEL}
+                  />
+                  <span>
+                    <Starred text={c.label} />
+                  </span>
                 </label>
               ))}
             </div>
@@ -232,20 +262,22 @@ export function LeadForm() {
               ) : (
                 'согласие'
               )}{' '}
-              {site.company.name} на обработку моих персональных данных для ответа на заявку и подтверждаю,
-              что ознакомлен с{' '}
-              {site.legal[0].href ? (
-                <a href={withBase(site.legal[0].href)} target="_blank" rel="noopener">
-                  политикой обработки персональных данных
-                </a>
-              ) : (
-                'политикой обработки персональных данных'
-              )}
+              {site.company.name} на&nbsp;обработку моих персональных данных для&nbsp;ответа на&nbsp;заявку
             </span>
           </label>
+          {/* Согласие — отдельно от ознакомления с политикой: с 01.09.2025 его нельзя
+              склеивать с другими подтверждениями в одной галочке. */}
           <p className="ls-agree-note">
-            Отозвать согласие можно письмом на <a href={`mailto:${site.email}`}>{site.email}</a> — укажите в
-            нём телефон, оставленный в форме.
+            Как храним и&nbsp;защищаем данные&nbsp;— в{' '}
+            {site.legal[0].href ? (
+              <a href={withBase(site.legal[0].href)} target="_blank" rel="noopener">
+                политике обработки персональных данных
+              </a>
+            ) : (
+              'политике обработки персональных данных'
+            )}
+            . Отозвать согласие можно письмом на <a href={`mailto:${site.email}`}>{site.email}</a>, указав
+            телефон из&nbsp;формы.
           </p>
           {state.status === 'error' && (
             <p className="ls-file-note ls-err" role="alert" id="lead-err">
@@ -261,9 +293,9 @@ export function LeadForm() {
       <div className="ls-lead-side">
         <h3>Что дальше</h3>
         <ol className="ls-lead-next">
-          <li>Посмотрим задачу и уточним, если чего-то не хватает</li>
-          <li>Посчитаем стоимость под ваш тираж и сроки</li>
-          <li>Пришлём смету и первый вариант макета</li>
+          <li>Посмотрим задачу и&nbsp;уточним, если чего-то не&nbsp;хватает</li>
+          <li>Посчитаем стоимость под&nbsp;ваш тираж и&nbsp;сроки</li>
+          <li>Пришлём смету и&nbsp;сроки, а&nbsp;если нужен дизайн&nbsp;— его стоимость</li>
         </ol>
         <p className="ls-or">
           {sent ? 'Если нужно быстрее\u00a0— ' : 'Не любите формы\u00a0— '}
@@ -273,7 +305,9 @@ export function LeadForm() {
               {chats.map((m, i) => (
                 <Fragment key={m.label}>
                   {i > 0 && (i === chats.length - 1 ? ' или ' : ', ')}
-                  <a href={m.href}>{m.label}</a>
+                  <a href={m.href}>
+                    <Starred text={m.label} />
+                  </a>
                 </Fragment>
               ))}
               ,{' '}

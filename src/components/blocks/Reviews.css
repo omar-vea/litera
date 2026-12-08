@@ -1,0 +1,264 @@
+/* Отзывы: карточки, сводка, полоса на главной и в контактах.
+
+   Карточка — серая плашка, как подложка формы: отзыв читается отдельным
+   высказыванием, а не продолжением текста страницы. Звёзды чёрные — интерфейс
+   монохромный, цвет тут ничего не добавляет. Текст длиннее восьми строк
+   свёрнут, иначе одна простыня ломает весь ряд. */
+
+.ls-reviews {
+  margin-top: var(--gap-block);
+  padding: 0 20px;
+}
+
+/* ── Звёзды ── */
+.ls-stars {
+  display: inline-flex;
+  gap: 2px;
+  vertical-align: middle;
+}
+.ls-stars path {
+  fill: var(--line-strong);
+}
+.ls-stars path.ls-on {
+  fill: var(--ink);
+}
+
+/* ── Сводка ── */
+.ls-reviews-sum {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+.ls-reviews-score {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ls-reviews-score > b {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--t-display);
+  line-height: 1;
+}
+.ls-reviews-score span {
+  display: block;
+  margin-top: 6px;
+  font-size: var(--t-ui);
+  color: var(--muted);
+}
+.ls-reviews-write {
+  padding: 0 28px;
+}
+.ls-reviews-maps {
+  margin: 0;
+  font-size: var(--t-ui);
+  color: var(--muted);
+}
+.ls-reviews-maps a,
+.ls-reviews-all {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+.ls-reviews-maps a:hover,
+.ls-reviews-all:hover {
+  text-decoration-color: var(--ink);
+}
+
+/* ── Карточки ── */
+.ls-reviews-grid {
+  margin-top: 32px;
+  display: grid;
+  gap: 12px;
+  align-items: start;
+}
+.ls-review {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 20px 20px;
+  background: var(--surface);
+}
+.ls-review-text {
+  margin: 14px 0 0;
+  font-size: var(--t-base);
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 8;
+  line-clamp: 8;
+  overflow: hidden;
+}
+.ls-review-text.ls-is-open {
+  display: block;
+}
+.ls-review-more {
+  align-self: start;
+  /* поле 6 px сверху и снизу: кнопка 29 px, по ней попадают пальцем */
+  margin-top: 2px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--t-ui);
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.ls-review-more:hover {
+  text-decoration-color: var(--ink);
+}
+.ls-review-pics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ls-review-pics button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: var(--placeholder);
+  cursor: zoom-in;
+}
+.ls-review-pics img {
+  display: block;
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+}
+.ls-review-pics button:focus-visible,
+.ls-review-more:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.ls-review footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  /* подпись прижата к низу карточки: в ряду одной высоты подписи стоят на одной линии */
+  margin-top: auto;
+  padding-top: 18px;
+  font-size: var(--t-ui);
+}
+.ls-review footer b {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.ls-review time {
+  color: var(--muted);
+}
+
+.ls-reviews-next {
+  margin-top: 24px;
+  width: 100%;
+}
+.ls-reviews-empty {
+  margin: 32px 0 0;
+  color: var(--muted);
+}
+
+/* ── Полоса на главной и в контактах ── */
+.ls-reviews-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+.ls-reviews-mini {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: var(--t-ui);
+  color: var(--muted);
+}
+.ls-reviews-mini b {
+  font-family: var(--font-display);
+  font-size: var(--t-sub);
+  color: var(--ink);
+}
+.ls-reviews-strip .ls-reviews-grid {
+  margin-top: 24px;
+}
+/* на телефоне два отзыва: три подряд — это уже страница отзывов */
+.ls-reviews-strip .ls-review:nth-child(3) {
+  display: none;
+}
+.ls-reviews-all {
+  margin-left: 14px;
+  padding: 14px 0;
+  margin-block: -14px;
+  font-size: var(--t-ui);
+  white-space: nowrap;
+}
+
+@media (min-width: 600px) {
+  .ls-reviews {
+    padding-left: var(--side);
+    padding-right: var(--side);
+  }
+  .ls-reviews-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ls-reviews-next {
+    width: fit-content;
+    padding: 0 28px;
+  }
+  .ls-review {
+    padding: 26px 24px 22px;
+  }
+}
+@media (min-width: 1024px) {
+  .ls-reviews-sum {
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    column-gap: 40px;
+  }
+  .ls-reviews-maps {
+    justify-self: end;
+  }
+  .ls-reviews-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .ls-reviews-strip .ls-review:nth-child(3) {
+    display: flex;
+  }
+}
+
+/* Полоса из трёх отзывов (главная, контакты): карточки одной высоты, подпись
+   по нижнему краю — разная высота читалась неровной полосой. На странице
+   отзывов так нельзя: один длинный отзыв растягивал ряд пустыми карточками. */
+.ls-reviews-strip .ls-reviews-grid {
+  align-items: stretch;
+}
+
+/* Страница отзывов: колонки потоком, без рядов. В рядах один длинный отзыв
+   оставлял под короткими соседями пустые полосы. */
+@media (min-width: 600px) {
+  .ls-reviews:not(.ls-reviews-strip) .ls-reviews-grid {
+    display: block;
+    columns: 2;
+    column-gap: 12px;
+  }
+  .ls-reviews:not(.ls-reviews-strip) .ls-review {
+    break-inside: avoid;
+    margin-bottom: 12px;
+  }
+}
+@media (min-width: 1024px) {
+  .ls-reviews:not(.ls-reviews-strip) .ls-reviews-grid {
+    columns: 3;
+  }
+}

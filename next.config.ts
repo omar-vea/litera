@@ -5,6 +5,11 @@ const basePath = '/litera';
 const nextConfig: NextConfig = {
   // Индикатор режима разработки перекрывал угол страницы на снимках сверки.
   devIndicators: false,
+  // не раскрываем стек в заголовке ответа; остальные заголовки — docs/SECURITY.md
+  poweredByHeader: false,
+  // Server Action по умолчанию берёт тело до 1 МБ, а форма шлёт до 100 МБ файлов.
+  // В статике прототипа не действует, на проде без этого макет теряется молча.
+  experimental: { serverActions: { bodySizeLimit: '110mb' } },
   // Статический прототип для согласования с заказчиком на GitHub Pages.
   output: 'export',
   basePath,

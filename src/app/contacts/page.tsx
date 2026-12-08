@@ -1,3 +1,4 @@
+import { og } from '@/lib/og';
 import type { Metadata } from 'next';
 import { site } from '@/content/site';
 import { SiteHeader } from '@/components/layout/SiteHeader';
@@ -5,6 +6,7 @@ import { BackLink } from '@/components/blocks/BackLink';
 import { ContactChannels, ContactPlaces } from '@/components/blocks/Contacts';
 import { Proof } from '@/components/blocks/Proof';
 import { LeadForm } from '@/components/blocks/LeadForm';
+import { ReviewsStrip } from '@/components/blocks/Reviews';
 import { JsonLd } from '@/components/ui/JsonLd';
 
 const description =
@@ -14,12 +16,12 @@ export const metadata: Metadata = {
   title: 'Контакты',
   description,
   alternates: { canonical: '/contacts' },
-  openGraph: {
+  openGraph: og({
     title: `Контакты — ${site.name}`,
     description: 'Москва, м. Тульская, Холодильный пер., 3к1с3. +7 495 021-35-77, zakaz@litera.studio.',
     url: '/contacts',
     images: ['/img/contacts/office-entrance.jpg'],
-  },
+  }),
 };
 
 export default function ContactsPage() {
@@ -59,7 +61,9 @@ export default function ContactsPage() {
       <div className="ls-body">
         <BackLink href="/" label="Главная" />
         <h1 className="ls-title">Контакты</h1>
-        <p className="ls-desc">Офис у Тульской, склад у Автозаводской, тираж доставим в любой город.</p>
+        <p className="ls-desc">
+          Офис у&nbsp;Тульской, склад у&nbsp;Автозаводской. Отправляем и&nbsp;в&nbsp;другие города.
+        </p>
       </div>
 
       <div className="ls-rest">
@@ -67,6 +71,7 @@ export default function ContactsPage() {
         <i className="ls-chat-sentinel" aria-hidden="true" />
         <ContactChannels />
         <ContactPlaces />
+        <ReviewsStrip />
         <LeadForm />
         <Proof />
       </div>

@@ -7,7 +7,7 @@ import '@/styles/shared/article.css';
 import './Requirements.css';
 import '@/styles/shared/button-row.css';
 
-const PDF = { href: '/files/trebovaniya-k-maketam.pdf', label: 'Скачать требования в PDF · 4\u00a0МБ' };
+const PDF = { href: '/files/trebovaniya-k-maketam.pdf', label: 'Скачать требования в\u00a0PDF · 4\u00a0МБ' };
 
 /** Три правила сверху и файл целиком. */
 export function RequirementsRules() {
@@ -68,37 +68,16 @@ export function RequirementsCta() {
   return (
     <aside className="ls-article-cta ls-req-cta">
       <p>
-        <b>Не уверены, что с файлом всё в порядке?</b> Пришлите как есть&nbsp;— проверим и скажем, что
-        поправить. Бесплатно и до того, как считать тираж.
+        <b>Не&nbsp;уверены, что с&nbsp;файлом всё в&nbsp;порядке?</b> Пришлите как есть&nbsp;— проверим
+        и&nbsp;скажем, что поправить. Бесплатно и&nbsp;до&nbsp;того, как считать тираж.
       </p>
       <div className="ls-article-cta-row">
         <a className="ls-btn ls-btn-main" href="#zayavka">
           Прислать макет
         </a>
-        <Link href="/blog">Как готовят макет к печати</Link>
+        <Link href="/blog">Как готовят макет к&nbsp;печати</Link>
       </div>
     </aside>
-  );
-}
-
-/** Оглавление — после врезки: список из 23 строк первым экраном отпугивает. */
-export function RequirementsToc() {
-  return (
-    <nav className="ls-req-toc" aria-label="Содержание">
-      <h2>Содержание</h2>
-      {reqGroups.map((g) => [
-        <p key={`h-${g.title}`} className="ls-req-toc-h">
-          {g.title}
-        </p>,
-        <ul key={`l-${g.title}`}>
-          {g.sections.map((s) => (
-            <li key={s.id}>
-              <a href={`#${s.id}`}>{s.title}</a>
-            </li>
-          ))}
-        </ul>,
-      ])}
-    </nav>
   );
 }
 
