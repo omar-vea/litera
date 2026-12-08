@@ -13,7 +13,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/blog',
     '/cases',
     '/contacts',
+    '/reviews',
     '/trebovaniya-k-maketam',
+    // ручные страницы, которых нет в снимке прода: без них поиск узнал бы о них только по ссылкам
+    '/dizajn-menyu',
+    '/novogodnie-nabory',
+    '/pechat-nastolnyh-igr',
+    '/projects/sertifikat-bourbaki',
+    // юридические документы (src/content/legal)
+    ...site.legal.map((l) => l.href).filter(Boolean),
     ...cat.cats.map((c) => `/${c.slug}`),
     ...cat.services.map((s) => `/${s.slug}`),
     ...works.filter((p) => p.slides.length).map((p) => `/projects/${p.id}`),

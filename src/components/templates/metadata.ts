@@ -1,3 +1,4 @@
+import { og } from '@/lib/og';
 import type { Metadata } from 'next';
 import type { PageMeta } from '@/content/sections/types';
 
@@ -7,11 +8,11 @@ export function pageMetadata(meta: PageMeta): Metadata {
     title: { absolute: meta.title },
     description: meta.description,
     alternates: { canonical: meta.canonical },
-    openGraph: {
+    openGraph: og({
       title: meta.ogTitle,
       description: meta.ogDescription,
       url: meta.canonical,
-      images: [meta.ogImage],
-    },
+      images: meta.ogImage ? [meta.ogImage] : undefined,
+    }),
   };
 }
