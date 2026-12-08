@@ -20,18 +20,22 @@ export function checkLead(form: FormData): Extract<LeadState, { status: 'error' 
     return {
       status: 'error',
       field: 'phone',
-      message: 'Укажите номер телефона — по нему мы напишем в мессенджер или позвоним',
+      message: 'Укажите номер телефона — по\u00a0нему мы напишем в\u00a0мессенджер или позвоним',
     };
   }
   if (!form.get('agreement')) {
     return {
       status: 'error',
       field: 'agreement',
-      message: 'Без согласия на обработку данных заявку принять не можем',
+      message: 'Без согласия на\u00a0обработку данных заявку принять не\u00a0можем',
     };
   }
   if (leadFiles(form).some((f) => f.size > FILE_LIMIT)) {
-    return { status: 'error', field: 'files', message: 'Файлы тяжелее 25 МБ пришлите ссылкой на облако' };
+    return {
+      status: 'error',
+      field: 'files',
+      message: 'Файлы тяжелее 25 МБ пришлите ссылкой на\u00a0облако',
+    };
   }
   return null;
 }

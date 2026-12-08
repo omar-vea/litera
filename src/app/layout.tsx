@@ -71,7 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ru" className={`${interCyrillic.variable} ${interLatin.variable} ${raptor.variable}`}>
       <body>
         <a className="ls-skip" href="#main">
-          К содержанию
+          К&nbsp;содержанию
         </a>
         {children}
         <Footer />

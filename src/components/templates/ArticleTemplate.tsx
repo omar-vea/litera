@@ -69,14 +69,14 @@ export function ArticleTemplate({ data }: { data: ArticleData }) {
           {data.body}
           <aside className="ls-article-cta">
             <p>
-              <b>Не уверены, что с файлом всё в порядке?</b> Пришлите как есть&nbsp;— проверим и скажем, что
-              поправить. Бесплатно и до того, как считать тираж.
+              <b>Не&nbsp;уверены, что с&nbsp;файлом всё в&nbsp;порядке?</b> Пришлите как есть&nbsp;— проверим
+              и&nbsp;скажем, что поправить. Бесплатно и&nbsp;до&nbsp;того, как считать тираж.
             </p>
             <div className="ls-article-cta-row">
               <a className="ls-btn ls-btn-main" href="#zayavka">
                 Прислать макет
               </a>
-              <Link href="/trebovaniya-k-maketam">Требования к макетам</Link>
+              <Link href="/trebovaniya-k-maketam">Требования к&nbsp;макетам</Link>
             </div>
           </aside>
         </article>

@@ -9,7 +9,7 @@ import { withBase } from '@/lib/base';
 import { goal } from '@/lib/goal';
 import '@/styles/shared/form.css';
 
-const FILE_NOTE = 'PDF, AI, CDR, PSD, фото или архив — до 25 МБ';
+const FILE_NOTE = 'PDF, AI, CDR, PSD, фото или архив — до\u00a025 МБ';
 const channels = [
   { value: 'telegram', label: 'Telegram' },
   { value: 'whatsapp', label: 'WhatsApp' },
@@ -60,8 +60,8 @@ export function LeadForm() {
   const err = state.status === 'error' ? state.field : undefined;
   const fileNote = heavy.length
     ? heavy.length === 1
-      ? `Файл ${heavy[0]} тяжелее 25 МБ — пришлите ссылкой на облако`
-      : `${heavy.length} файла тяжелее 25 МБ — пришлите ссылкой на облако`
+      ? `Файл ${heavy[0]} тяжелее 25 МБ — пришлите ссылкой на\u00a0облако`
+      : `${heavy.length} файла тяжелее 25 МБ — пришлите ссылкой на\u00a0облако`
     : FILE_NOTE;
 
   return (
@@ -72,17 +72,18 @@ export function LeadForm() {
       <h2>
         {sent ? (
           <>
-            Заявка у нас.
+            Заявка у&nbsp;нас.
             <br />
-            Ответим в рабочее время
+            Ответим в&nbsp;рабочее время
           </>
         ) : (
-          'Посчитаем и подскажем'
+          'Посчитаем и\u00a0подскажем'
         )}
       </h2>
       {!sent && (
         <p className="ls-sub">
-          Оставьте контакт&nbsp;— вернёмся со сметой и вариантами. Если задача решается проще, так и скажем.
+          Оставьте контакт&nbsp;— вернёмся со&nbsp;сметой и&nbsp;вариантами. Если задача решается проще, так
+          и&nbsp;скажем.
         </p>
       )}
 
@@ -117,7 +118,7 @@ export function LeadForm() {
               onInvalid={(e) => {
                 if (!PHONE.test(e.currentTarget.value.trim()))
                   e.currentTarget.setCustomValidity(
-                    'Укажите номер телефона — по нему мы напишем в мессенджер или позвоним',
+                    'Укажите номер телефона — по\u00a0нему мы напишем в\u00a0мессенджер или позвоним',
                   );
               }}
             />
@@ -232,8 +233,8 @@ export function LeadForm() {
               ) : (
                 'согласие'
               )}{' '}
-              {site.company.name} на обработку моих персональных данных для ответа на заявку и подтверждаю,
-              что ознакомлен с{' '}
+              {site.company.name} на&nbsp;обработку моих персональных данных для&nbsp;ответа на&nbsp;заявку
+              и&nbsp;подтверждаю, что ознакомлен с{' '}
               {site.legal[0].href ? (
                 <a href={withBase(site.legal[0].href)} target="_blank" rel="noopener">
                   политикой обработки персональных данных
@@ -244,8 +245,8 @@ export function LeadForm() {
             </span>
           </label>
           <p className="ls-agree-note">
-            Отозвать согласие можно письмом на <a href={`mailto:${site.email}`}>{site.email}</a> — укажите в
-            нём телефон, оставленный в форме.
+            Отозвать согласие можно письмом на <a href={`mailto:${site.email}`}>{site.email}</a> — укажите
+            в&nbsp;нём телефон, оставленный в&nbsp;форме.
           </p>
           {state.status === 'error' && (
             <p className="ls-file-note ls-err" role="alert" id="lead-err">
@@ -261,9 +262,9 @@ export function LeadForm() {
       <div className="ls-lead-side">
         <h3>Что дальше</h3>
         <ol className="ls-lead-next">
-          <li>Посмотрим задачу и уточним, если чего-то не хватает</li>
-          <li>Посчитаем стоимость под ваш тираж и сроки</li>
-          <li>Пришлём смету и первый вариант макета</li>
+          <li>Посмотрим задачу и&nbsp;уточним, если чего-то не&nbsp;хватает</li>
+          <li>Посчитаем стоимость под&nbsp;ваш тираж и&nbsp;сроки</li>
+          <li>Пришлём смету и&nbsp;первый вариант макета</li>
         </ol>
         <p className="ls-or">
           {sent ? 'Если нужно быстрее\u00a0— ' : 'Не любите формы\u00a0— '}

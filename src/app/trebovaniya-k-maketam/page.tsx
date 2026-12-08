@@ -56,10 +56,10 @@ export default function RequirementsPage() {
 
       <div className="ls-body">
         <BackLink href="/" label="Главная" />
-        <h1 className="ls-title">Требования к макетам</h1>
+        <h1 className="ls-title">Требования к&nbsp;макетам</h1>
         <p className="ls-desc">
-          Чтобы тираж вышел таким, как на экране. Не уверены в файле&nbsp;— пришлите как есть, проверим до
-          расчёта.
+          Чтобы тираж вышел таким, как на&nbsp;экране. Не&nbsp;уверены в&nbsp;файле&nbsp;— пришлите как есть,
+          проверим до&nbsp;расчёта.
         </p>
       </div>
 

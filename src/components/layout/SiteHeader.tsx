@@ -124,11 +124,11 @@ export function SiteHeader({ noHero = false, ctaHref = '#zayavka' }: Props) {
     <>
       <header ref={bar} className={`ls-topbar${stuck ? ' ls-is-stuck' : ''}${open ? ' ls-menu-open' : ''}`}>
         <Link className="ls-wordmark" href="/">
-          <span className="ls-sr-only">{site.name}&nbsp;— дизайн и печать</span>
+          <span className="ls-sr-only">{site.name}&nbsp;— дизайн и&nbsp;печать</span>
           <i className="ls-wordmark-mark" aria-hidden="true" />
           <span className="ls-wordmark-text" aria-hidden="true">
             <i className="ls-wordmark-name" />
-            <span className="ls-wordmark-tag">дизайн и печать</span>
+            <span className="ls-wordmark-tag">дизайн и&nbsp;печать</span>
           </span>
         </Link>
         <nav className="ls-topnav" aria-label="Разделы сайта">

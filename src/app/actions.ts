@@ -31,7 +31,7 @@ export async function submitLead(_prev: LeadState, form: FormData): Promise<Lead
     // адресат не ответил — человек не должен терять заявку молча
     return {
       status: 'error',
-      message: 'Не получилось отправить. Попробуйте ещё раз или напишите нам в мессенджер',
+      message: 'Не получилось отправить. Попробуйте ещё раз или напишите нам в\u00a0мессенджер',
     };
   }
   return { status: 'sent' };

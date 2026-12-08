@@ -59,7 +59,9 @@ export default function ContactsPage() {
       <div className="ls-body">
         <BackLink href="/" label="Главная" />
         <h1 className="ls-title">Контакты</h1>
-        <p className="ls-desc">Офис у Тульской, склад у Автозаводской, тираж доставим в любой город.</p>
+        <p className="ls-desc">
+          Офис у&nbsp;Тульской, склад у&nbsp;Автозаводской, тираж доставим в&nbsp;любой город.
+        </p>
       </div>
 
       <div className="ls-rest">

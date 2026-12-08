@@ -11,8 +11,8 @@ export const dynamic = 'force-static';
 
 const NAMES = {
   poligrafiya: 'Полиграфия',
-  upakovka: 'Упаковка и этикетки',
-  logotip: 'Логотип и фирменный стиль',
+  upakovka: 'Упаковка и\u00a0этикетки',
+  logotip: 'Логотип и\u00a0фирменный стиль',
   brending: 'Корпоративный брендинг',
 };
 const ROOTS: Record<string, string> = {

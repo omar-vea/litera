@@ -45,7 +45,7 @@ export function TypeScale({ names }: { names: readonly string[] }) {
           <code>
             {n} · {v[n]}
           </code>
-          <span style={{ fontSize: `var(${n})` }}>Печатаем тираж от тридцати штук</span>
+          <span style={{ fontSize: `var(${n})` }}>Печатаем тираж от&nbsp;тридцати штук</span>
         </li>
       ))}
     </ul>

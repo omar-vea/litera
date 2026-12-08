@@ -111,7 +111,7 @@ export function CaseTemplate({ data }: { data: CaseData }) {
 
           <section className="ls-case-next">
             <h2>Напечатаем такой же</h2>
-            <p>Или другой: тираж, бумагу и отделку подберём под повод и бюджет.</p>
+            <p>Или другой: тираж, бумагу и&nbsp;отделку подберём под&nbsp;повод и&nbsp;бюджет.</p>
             <div className="ls-case-next-cta">
               <a className="ls-btn ls-btn-main" href="#zayavka">
                 Обсудить задачу

@@ -61,9 +61,10 @@ export default function HomePage() {
             />
           </figure>
           <section className="ls-home-head">
-            <h1 className="ls-title">Дизайн-студия со своей типографией</h1>
+            <h1 className="ls-title">Дизайн-студия со&nbsp;своей типографией</h1>
             <p className="ls-desc">
-              Рисуем макет и печатаем тираж в Москве, без посредников. Посчитаем под ваш тираж и срок.
+              Рисуем макет и&nbsp;печатаем тираж в&nbsp;Москве, без&nbsp;посредников. Посчитаем под&nbsp;ваш
+              тираж и&nbsp;срок.
             </p>
             <div className="ls-cta">
               <a className="ls-btn ls-btn-main" href="#zayavka">
@@ -81,8 +82,9 @@ export default function HomePage() {
 
           <Directions>
             <p className="ls-dirs-else">
-              Не нашли своё&nbsp;— всё равно напишите. К нам приходят с колодой Таро, суперобложкой для книги
-              и настольной игрой. <a href="#zayavka">Опишите задачу</a>&nbsp;— разберёмся.
+              Не&nbsp;нашли своё&nbsp;— всё равно напишите. К&nbsp;нам приходят с&nbsp;колодой Таро,
+              суперобложкой для&nbsp;книги и&nbsp;настольной игрой. <a href="#zayavka">Опишите задачу</a>
+              &nbsp;— разберёмся.
             </p>
           </Directions>
 

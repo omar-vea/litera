@@ -49,14 +49,14 @@ export function CookieNotice() {
       aria-label="О сборе данных"
     >
       <p>
-        Собираем обезличенные данные о посещениях&nbsp;— по ним видно, что на сайте помогает, а что мешает.
-        Подробности в{' '}
+        Собираем обезличенные данные о&nbsp;посещениях&nbsp;— по&nbsp;ним видно, что на&nbsp;сайте помогает,
+        а&nbsp;что мешает. Подробности в{' '}
         {site.legal[2].href ? (
           <a href={withBase(site.legal[2].href)} target="_blank" rel="noopener">
-            положении о файлах cookies
+            положении о&nbsp;файлах cookies
           </a>
         ) : (
-          'положении о файлах cookies'
+          'положении о\u00a0файлах cookies'
         )}
         .
       </p>

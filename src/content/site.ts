@@ -31,7 +31,7 @@ export const site = {
   // на проде нет (старые адреса отдают 404): без адреса ссылка не выводится, ждём тексты.
   legal: [
     { label: 'Политика обработки персональных данных', href: '' },
-    { label: 'Согласие на обработку данных', href: '/politika-konfidenczialnosti' },
+    { label: 'Согласие на\u00a0обработку данных', href: '/politika-konfidenczialnosti' },
     { label: 'Обработка файлов cookies', href: '' },
     { label: 'Публичная оферта', href: '/publichnaya-oferta' },
     { label: 'Пользовательское соглашение', href: '/terms' },

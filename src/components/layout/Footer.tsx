@@ -15,7 +15,7 @@ export function Footer() {
       <Link className="ls-wordmark" href="/">
         <span className="ls-sr-only">{site.name}</span>
       </Link>
-      <h2 className="ls-sr-only">Контакты и разделы сайта</h2>
+      <h2 className="ls-sr-only">Контакты и&nbsp;разделы сайта</h2>
 
       <div className="ls-foot-cols">
         <div className="ls-foot-group">
@@ -99,7 +99,7 @@ export function Footer() {
 
       <div className="ls-fine">
         <p>
-          © {new Date().getFullYear()} {site.name}&nbsp;— графический дизайн и полиграфия
+          © {new Date().getFullYear()} {site.name}&nbsp;— графический дизайн и&nbsp;полиграфия
         </p>
         <p>
           {site.company.name}, {site.company.address}
@@ -107,7 +107,7 @@ export function Footer() {
         <p>
           ИНН&nbsp;{site.company.inn} · ОГРН&nbsp;{site.company.ogrn}
         </p>
-        <p>Цены на сайте справочные и не являются публичной офертой</p>
+        <p>Цены на&nbsp;сайте справочные и&nbsp;не&nbsp;являются публичной офертой</p>
       </div>
     </footer>
   );

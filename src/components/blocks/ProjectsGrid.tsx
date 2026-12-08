@@ -34,8 +34,8 @@ const PAGE = 24;
 const DIRS = [
   { value: '', label: 'Все' },
   { value: 'poligrafiya', label: 'Полиграфия' },
-  { value: 'upakovka', label: 'Упаковка и этикетки' },
-  { value: 'logotip', label: 'Логотип и фирменный стиль' },
+  { value: 'upakovka', label: 'Упаковка и\u00a0этикетки' },
+  { value: 'logotip', label: 'Логотип и\u00a0фирменный стиль' },
   { value: 'brending', label: 'Корпоративный брендинг' },
 ];
 
@@ -202,7 +202,7 @@ export function ProjectsGrid() {
           </p>
         )}
         <p className="ls-projects-empty" hidden={!data || current.length > 0}>
-          По этому фильтру работ нет&nbsp;— попробуйте другую услугу.
+          По&nbsp;этому фильтру работ нет&nbsp;— попробуйте другую услугу.
         </p>
         <button
           className="ls-btn ls-btn-line ls-btn-s ls-projects-more"
