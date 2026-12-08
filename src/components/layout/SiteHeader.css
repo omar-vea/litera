@@ -114,10 +114,11 @@
 .ls-wordmark {
   display: block;
   width: 124px;
-  height: 19px;
+  /* знак 19 px, а ссылка 44: по логотипу попадают пальцем, как по бургеру */
+  height: 44px;
   background-color: currentColor;
-  -webkit-mask: url('../../../public/img/logo.svg') no-repeat left center/contain;
-  mask: url('../../../public/img/logo.svg') no-repeat left center/contain;
+  -webkit-mask: url('../../../public/img/logo.svg') no-repeat left center/124px 19px;
+  mask: url('../../../public/img/logo.svg') no-repeat left center/124px 19px;
 }
 .ls-wordmark-mark,
 .ls-wordmark-name,

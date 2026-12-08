@@ -93,7 +93,7 @@ export const vizitki: ServiceData = {
         text: 'Тиснение, цветной торец, скругление, ламинация. Каждый шаг добавляет и\u00a0к\u00a0цене, и\u00a0к\u00a0сроку: визитки с\u00a0тиснением делаются вдвое дольше обычных.',
       },
     ],
-    link: { href: '/projects/sertifikat-bourbaki', label: 'Посмотреть кейс с\u00a0расчётом' },
+    link: { href: '/projects/sertifikat-bourbaki', label: 'Кейс с\u00a0расчётом: сертификаты BOURBAKI' },
   },
   faq: {
     title: 'Частые вопросы',
@@ -241,6 +241,12 @@ export const vizitki: ServiceData = {
         title: 'Конверты',
         note: 'Под сертификат или приглашение, с\u00a0печатью изнутри',
         href: '/dizajn-konverta',
+      },
+      {
+        img: { src: '/img/services/blanki.jpg', alt: 'Фирменный бланк компании' },
+        title: 'Бланки',
+        note: 'В\u00a0одном стиле с\u00a0визитками',
+        href: '/dizajn-blanka',
       },
     ],
   },

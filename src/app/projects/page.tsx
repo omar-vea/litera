@@ -1,3 +1,4 @@
+import { og } from '@/lib/og';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { site } from '@/content/site';
@@ -13,12 +14,12 @@ export const metadata: Metadata = {
   description:
     'Работы студии: полиграфия, упаковка, логотипы и фирменный стиль, корпоративный брендинг. Фото настоящих тиражей.',
   alternates: { canonical: '/projects' },
-  openGraph: {
+  openGraph: og({
     title: `Работы — ${site.name}`,
     description: 'Работы студии: полиграфия, упаковка, логотипы и фирменный стиль, корпоративный брендинг.',
     url: '/projects',
     images: ['/img/works/gift-1.jpg'],
-  },
+  }),
 };
 
 export default function ProjectsPage() {

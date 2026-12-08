@@ -98,7 +98,7 @@ export const menyu: ServiceData = {
         text: 'Один лист дешевле буклета, буклет дешевле обложки со\u00a0сменными вкладышами. Но\u00a0обложка окупается со\u00a0второй смены цен.',
       },
     ],
-    link: { href: '/projects/sertifikat-bourbaki', label: 'Посмотреть кейс с\u00a0расчётом' },
+    link: { href: '/projects/sertifikat-bourbaki', label: 'Кейс с\u00a0расчётом: сертификаты BOURBAKI' },
   },
   faq: {
     title: 'Частые вопросы',
@@ -111,7 +111,7 @@ export const menyu: ServiceData = {
               Точную сумму назовём после того, как узнаем три вещи: сколько позиций в&nbsp;меню, нужна ли
               вёрстка и&nbsp;какая конструкция&nbsp;— лист, буклет или обложка со&nbsp;вкладышами. Обычно
               отвечаем в&nbsp;день обращения. Как считается конкретный заказ, показано в{' '}
-              <Link href="/projects/sertifikat-bourbaki">кейсе с&nbsp;расчётом</Link>.
+              <Link href="/projects/sertifikat-bourbaki">кейсе сертификатов BOURBAKI</Link>.
             </p>
           </>
         ),

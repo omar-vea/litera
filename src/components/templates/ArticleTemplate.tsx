@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import type { Post } from '@/content/blog';
+import { articleCta, type Post } from '@/content/blog';
 import { site } from '@/content/site';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { BackLink } from '@/components/blocks/BackLink';
@@ -26,9 +26,10 @@ export type ArticleData = {
   related: Post[];
 };
 
-/** Статья блога: текст, врезка «пришлите макет», соседние статьи рубрики, форма. */
+/** Статья блога: текст, врезка по рубрике (content/blog.ts), соседние статьи рубрики, форма. */
 export function ArticleTemplate({ data }: { data: ArticleData }) {
   const url = `${site.url}/blog/${data.slug}`;
+  const cta = articleCta(`/blog/${data.slug}`, data.rubric.title);
   return (
     <main className="ls-card" id="main">
       <JsonLd
@@ -67,18 +68,19 @@ export function ArticleTemplate({ data }: { data: ArticleData }) {
         <i className="ls-chat-sentinel" aria-hidden="true" />
         <article className="ls-article">
           {data.body}
-          <aside className="ls-article-cta">
-            <p>
-              <b>Не&nbsp;уверены, что с&nbsp;файлом всё в&nbsp;порядке?</b> Пришлите как есть&nbsp;— проверим
-              и&nbsp;скажем, что поправить. Бесплатно и&nbsp;до&nbsp;того, как считать тираж.
-            </p>
-            <div className="ls-article-cta-row">
-              <a className="ls-btn ls-btn-main" href="#zayavka">
-                Прислать макет
-              </a>
-              <Link href="/trebovaniya-k-maketam">Требования к&nbsp;макетам</Link>
-            </div>
-          </aside>
+          {cta && (
+            <aside className="ls-article-cta">
+              <p>
+                <b>{cta.lead}</b> {cta.text}
+              </p>
+              <div className="ls-article-cta-row">
+                <a className="ls-btn ls-btn-main" href="#zayavka">
+                  {cta.button}
+                </a>
+                <Link href={cta.link.href}>{cta.link.label}</Link>
+              </div>
+            </aside>
+          )}
         </article>
         {data.related.length > 0 && (
           <section className="ls-article-more ls-blog">

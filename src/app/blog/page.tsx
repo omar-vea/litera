@@ -1,3 +1,4 @@
+import { og } from '@/lib/og';
 import type { Metadata } from 'next';
 import { site } from '@/content/site';
 import { blogColumns, blogTop } from '@/content/blog';
@@ -15,7 +16,12 @@ export const metadata: Metadata = {
   title: 'Блог',
   description,
   alternates: { canonical: '/blog' },
-  openGraph: { title: `Блог — ${site.name}`, description, url: '/blog', images: ['/img/works/gift-1.jpg'] },
+  openGraph: og({
+    title: `Блог — ${site.name}`,
+    description,
+    url: '/blog',
+    images: ['/img/works/gift-1.jpg'],
+  }),
 };
 
 export default function BlogPage() {

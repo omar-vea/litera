@@ -27,7 +27,12 @@ export function ProdPage({ fallback }: { fallback: ReactNode }) {
   const [page, setPage] = useState<Page | TextPage | null | undefined>(undefined);
 
   useEffect(() => {
-    const path = decodeURI(location.pathname.slice(BASE.length)).replace(/^\/|\/$/g, '');
+    let path = '';
+    try {
+      path = decodeURI(location.pathname.slice(BASE.length)).replace(/^\/|\/$/g, '');
+    } catch {
+      return setPage(null); // битый адрес — обычная 404, а не белый экран
+    }
     const work = path.match(/^projects\/(\d+)$/);
     const text = /^(blog|case)\/[^/]+$/.test(path);
     if (!path || (path.includes('/') && !work && !text)) return setPage(null);

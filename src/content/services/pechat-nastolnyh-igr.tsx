@@ -132,7 +132,7 @@ export const nastolka: ServiceData = {
               Зависит от&nbsp;состава: сколько карт, складывается ли поле, есть ли фишки и&nbsp;какая коробка.
               Назовём сумму после того, как посчитаем комплект&nbsp;— обычно в&nbsp;день обращения. Как это
               выглядит на&nbsp;конкретном заказе, видно в{' '}
-              <Link href="/projects/sertifikat-bourbaki">кейсе с&nbsp;расчётом</Link>.
+              <Link href="/projects/sertifikat-bourbaki">кейсе сертификатов BOURBAKI</Link>.
             </p>
           </>
         ),

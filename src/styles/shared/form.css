@@ -132,7 +132,7 @@
   height: 1px;
   opacity: 0;
 }
-.ls-way span {
+.ls-way label > span {
   display: block;
   padding: 9px 14px;
   border: 1.5px solid var(--line-strong);
@@ -145,7 +145,7 @@
     color 0.15s var(--ease),
     background-color 0.15s var(--ease);
 }
-.ls-way label:hover span {
+.ls-way label:hover > span {
   border-color: var(--ink);
   color: var(--ink);
 }
@@ -381,10 +381,10 @@
 }
 
 /* чип отжимается при нажатии, как физическая кнопка */
-.ls-way label:active span {
+.ls-way label:active > span {
   scale: 0.97;
 }
-.ls-way span {
+.ls-way label > span {
   transition:
     border-color 0.15s var(--ease),
     color 0.15s var(--ease),
@@ -408,7 +408,7 @@
   .ls-lead-form textarea:focus {
     translate: none;
   }
-  .ls-way label:active span,
+  .ls-way label:active > span,
   .ls-lead-form .ls-agree input:active {
     scale: 1;
   }
@@ -573,4 +573,27 @@
     padding-left: var(--side);
     padding-right: var(--side);
   }
+}
+
+/* Ловушка для ботов: убрана из вида и из порядка табуляции, но не display:none —
+   часть ботов такие поля пропускает. */
+.ls-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* В форме заявки чипы переносятся, а не уезжают лентой: на 390 выбранный по
+   умолчанию «Звонок» заходил за поле, «Почты» не было видно, а на 320 не понять,
+   что выбрано. Пять каналов в две строки помещаются. Фильтр работ остаётся лентой. */
+.ls-lead-form .ls-way-row {
+  flex-wrap: wrap;
+  margin: 10px 0 0;
+  padding-left: 0;
+  overflow: visible;
+}
+.ls-lead-form .ls-way-row::after {
+  display: none;
 }

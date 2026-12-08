@@ -134,10 +134,10 @@ export const naborNg: ServiceData = {
         a: (
           <>
             <p>
-              Если состав и&nbsp;список согласованы до&nbsp;20 ноября&nbsp;— да, с&nbsp;запасом. Коробка
-              с&nbsp;вырубкой делается от&nbsp;10&nbsp;дней, брендирование предметов от&nbsp;недели,
-              сборка&nbsp;— два-три дня на&nbsp;сотню наборов. В&nbsp;декабре очередь плотная, поэтому дату
-              вручения называйте в&nbsp;первом же сообщении: под&nbsp;неё подберём состав.
+              Зависит от&nbsp;состава, поэтому дату вручения называйте в&nbsp;первом же сообщении: в&nbsp;тот
+              же день скажем, что успеваем, и&nbsp;подберём состав под&nbsp;срок. Коробка с&nbsp;вырубкой
+              делается от&nbsp;10&nbsp;дней, брендирование предметов от&nbsp;недели, сборка&nbsp;— два-три дня
+              на&nbsp;сотню наборов.
             </p>
           </>
         ),
@@ -150,7 +150,7 @@ export const naborNg: ServiceData = {
               Цена складывается из&nbsp;наполнения, коробки и&nbsp;сборки, поэтому назвать её
               до&nbsp;разговора нечестно. Скажите бюджет на&nbsp;один набор и&nbsp;количество&nbsp;— подберём
               состав под&nbsp;эту сумму и&nbsp;пришлём смету. Как это выглядит на&nbsp;деле, видно в{' '}
-              <Link href="/projects/sertifikat-bourbaki">кейсе с&nbsp;расчётом</Link>.
+              <Link href="/projects/sertifikat-bourbaki">кейсе сертификатов BOURBAKI</Link>.
             </p>
           </>
         ),
@@ -247,7 +247,7 @@ export const naborNg: ServiceData = {
     ),
   },
   related: {
-    title: 'Ещё из\u00a0подарочных наборов',
+    title: 'Вместе с\u00a0набором заказывают',
     all: { href: '/korporativnye-podarochnye-nabory', label: 'Весь раздел' },
     items: [
       {
@@ -261,6 +261,18 @@ export const naborNg: ServiceData = {
         title: 'Коробка под\u00a0набор',
         note: 'Кашированная или из\u00a0микрогофры, с\u00a0магнитом или лентой',
         href: '/korporativnye-podarochnye-nabory',
+      },
+      {
+        img: { src: '/img/advent/hero.jpg', alt: 'Адвент-календарь с\u00a0окошками' },
+        title: 'Адвент-календарь',
+        note: 'Подарок на\u00a0весь декабрь: окошки с\u00a0сюрпризами',
+        href: '/dizajn-advent-kalendarya',
+      },
+      {
+        img: { src: '/img/services/otkrytki.jpg', alt: 'Новогодняя открытка' },
+        title: 'Открытка в\u00a0набор',
+        note: 'С\u00a0именем получателя и\u00a0подписью от\u00a0компании',
+        href: '/dizajn-otkrytki',
       },
     ],
   },

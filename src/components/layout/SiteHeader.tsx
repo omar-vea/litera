@@ -1,5 +1,6 @@
 'use client';
 
+import { Starred } from '@/components/ui/Starred';
 import Link from 'next/link';
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { site } from '@/content/site';
@@ -65,7 +66,23 @@ export function SiteHeader({ noHero = false, ctaHref = '#zayavka' }: Props) {
     document.documentElement.classList.toggle('ls-no-hero', noHero);
   }, [noHero]);
 
+  // Ушли со страницы с открытым меню («Назад» на телефоне): снимаем замок,
+  // иначе body остаётся fixed и новая страница не прокручивается.
+  useEffect(
+    () => () => {
+      if (!document.body.classList.contains('ls-is-menu')) return;
+      document.body.classList.remove('ls-is-menu');
+      Object.assign(document.body.style, { position: '', top: '', left: '', right: '', width: '' });
+    },
+    [],
+  );
+
   const setMenu = useCallback((on: boolean) => {
+    // Полоса акции над шапкой ещё видна — докручиваем до шапки, иначе панель
+    // меню (она от верха окна) встаёт под шапку со сдвигом на высоту полосы.
+    const promo = document.querySelector('.ls-promo');
+    const below = promo ? promo.getBoundingClientRect().bottom : 0;
+    if (on && below > 0) window.scrollBy({ top: below, behavior: 'instant' });
     setOpen(on);
     if (on) setEverOpened(true);
     else setSearchReset((n) => n + 1);
@@ -243,7 +260,11 @@ export function SiteHeader({ noHero = false, ctaHref = '#zayavka' }: Props) {
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <p className="ls-menu-links">
             {site.messengers.telegram && <a href={site.messengers.telegram}>Telegram</a>}
-            {site.messengers.whatsapp && <a href={site.messengers.whatsapp}>WhatsApp</a>}
+            {site.messengers.whatsapp && (
+              <a href={site.messengers.whatsapp}>
+                <Starred text="WhatsApp*" />
+              </a>
+            )}
             {site.messengers.max && <a href={site.messengers.max}>Max</a>}
           </p>
         </div>

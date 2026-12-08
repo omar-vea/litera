@@ -7,6 +7,7 @@ import { SiteHeader } from '@/components/layout/SiteHeader';
 import { BackLink } from '@/components/blocks/BackLink';
 import { Works } from '@/components/blocks/Works';
 import { LeadForm } from '@/components/blocks/LeadForm';
+import { Proof } from '@/components/blocks/Proof';
 import { typo } from '@/lib/typo';
 import { PicGallery, GalleryPic } from '@/components/blocks/PicGallery';
 import './CaseTemplate.css';
@@ -124,6 +125,7 @@ export function CaseTemplate({ data }: { data: CaseData }) {
 
           {data.works.works.length > 0 && <Works set={data.works} />}
           <LeadForm />
+          <Proof />
         </div>
       </PicGallery>
     </main>

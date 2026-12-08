@@ -1,13 +1,15 @@
 'use client';
 
+import { Starred } from '@/components/ui/Starred';
 import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { site } from '@/content/site';
 import { Icon } from '@/components/ui/Icon';
 import './ChatWidget.css';
 
 const channels = [
   { label: 'Telegram', href: site.messengers.telegram },
-  { label: 'WhatsApp', href: site.messengers.whatsapp },
+  { label: 'WhatsApp*', href: site.messengers.whatsapp },
   { label: 'Max', href: site.messengers.max },
 ].filter((c) => c.href); // мессенджер без ссылки в site-settings не выводится
 
@@ -22,16 +24,21 @@ export function ChatWidget() {
   const [away, setAway] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const fab = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
 
   const toggle = (next: boolean) => {
     setOpen(next);
     if (next) setEverOpened(true);
   };
 
-  // Прячем на первом экране телефона.
+  // Прячем на первом экране телефона. Метка у каждой страницы своя, поэтому
+  // ищем её заново после перехода: виджет живёт в layout и не перемонтируется.
   useEffect(() => {
     const mark = document.querySelector('.ls-chat-sentinel');
-    if (!mark) return;
+    if (!mark) {
+      setAway(false);
+      return;
+    }
     const barHeight = document.querySelector<HTMLElement>('.ls-topbar')?.offsetHeight || 54;
     const narrow = window.matchMedia('(max-width: 1023px)');
     let past = false;
@@ -56,7 +63,7 @@ export function ChatWidget() {
       observer.disconnect();
       narrow.removeEventListener('change', paint);
     };
-  }, []);
+  }, [pathname]);
 
   // Escape и клик мимо закрывают список.
   useEffect(() => {
@@ -92,7 +99,7 @@ export function ChatWidget() {
             rel="noopener"
             onClick={() => setOpen(false)}
           >
-            {c.label}
+            <Starred text={c.label} />
           </a>
         ))}
       </div>

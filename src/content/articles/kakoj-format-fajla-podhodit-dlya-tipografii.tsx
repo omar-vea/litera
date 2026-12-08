@@ -10,7 +10,8 @@ import { postByHref } from '@/content/blog';
 export const kakojFormatFajla: ArticleData = {
   slug: 'kakoj-format-fajla-podhodit-dlya-tipografii',
   title: 'Какой формат файла нужен типографии',
-  metaTitle: 'Готовим макет к\u00a0печати: какой формат файла подходит для\u00a0типографии',
+  // до 60 знаков с «— Литера.Студия»: длиннее поиск обрезает
+  metaTitle: 'Какой формат файла подходит для\u00a0типографии',
   description:
     'Растровый — TIFF или PSD, векторный и\u00a0комбинированный — PDF. Почему типография вернёт Word и\u00a0GIF, и\u00a0как не\u00a0потерять тираж из-за формата.',
   image: 'https://litera.studio/wp-content/uploads/2024/02/vector1.jpg',

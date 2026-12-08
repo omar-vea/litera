@@ -58,14 +58,23 @@ function options(rows: Row[], dir: string, pick: (w: Row) => string[]) {
  */
 function caption(w: Row, names: Record<string, string>) {
   const [title, dir, [service], , inds, techs] = w;
-  let who = inds[0] || service || names[dir];
+  // отрасль из CMS приходит через палку: «Рестораны | Кафе | Бары» → «Рестораны, кафе, бары»
+  let who =
+    (inds[0] || '')
+      .split(/\s*\|\s*/)
+      .map((s, i) => (i ? s.toLowerCase() : s))
+      .join(', ') ||
+    service ||
+    names[dir];
   if (!inds[0] && service) {
     const first = service.split(' ')[0].toLowerCase().replace(/ё/g, 'е');
     const name = title.toLowerCase().replace(/ё/g, 'е');
     if (first.length >= 5 && name.includes(first.slice(0, 6))) who = names[dir] || service;
   }
   const how = techs[0];
-  return how ? `${who} · ${how.charAt(0).toLowerCase()}${how.slice(1)}` : who;
+  // аббревиатуру не трогаем: «УФ-печать», а не «уФ-печать»
+  const low = /^\p{Lu}\p{Lu}/u.test(how || '') ? how : how && how.charAt(0).toLowerCase() + how.slice(1);
+  return how ? `${who} · ${low}` : who;
 }
 
 const pickProd = (w: Row) => w[2];

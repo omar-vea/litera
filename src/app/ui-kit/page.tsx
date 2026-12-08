@@ -18,6 +18,8 @@ import { About } from '@/components/blocks/About';
 import { PostRows } from '@/components/blocks/BlogList';
 import { LeadForm } from '@/components/blocks/LeadForm';
 import { Proof } from '@/components/blocks/Proof';
+import { PromoBlock } from '@/components/blocks/PromoBlock';
+import { ReviewsStrip } from '@/components/blocks/Reviews';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { listovaya } from '@/content/sections/listovaya';
 import { sertifikat } from '@/content/services/dizajn-sertifikata';
@@ -147,6 +149,8 @@ export default function UiKitPage() {
           ['kit-icons', 'Иконки'],
           ['kit-buttons', 'Кнопки'],
           ['kit-links', 'Ссылки'],
+          ['kit-promo', 'Акция'],
+          ['kit-reviews', 'Отзывы'],
           ['kit-fields', 'Поля и\u00a0форма'],
           ['kit-lead', 'Первый экран'],
           ['kit-catalog', 'Каталог'],
@@ -299,10 +303,39 @@ export default function UiKitPage() {
       >
         <BackLink href="/" label="Главная" />
         <p className="ls-kit-text">
-          Ссылка в&nbsp;тексте: <a href="/trebovaniya-k-maketam">требования к&nbsp;макетам</a> — подчёркивание
-          светлое, при&nbsp;наведении темнеет.
+          Ссылка в&nbsp;тексте: <a href={withBase('/trebovaniya-k-maketam')}>требования к&nbsp;макетам</a> —
+          подчёркивание светлое, при&nbsp;наведении темнеет.
         </p>
         <Messengers />
+      </Kit>
+
+      <Kit
+        id="kit-promo"
+        title="Акция"
+        file="components/layout/PromoBar.tsx · components/blocks/PromoBlock.tsx"
+        notes={[
+          'Полоса — над\u00a0шапкой этой страницы: на\u00a0всех страницах, уезжает при\u00a0прокрутке, закрывается до\u00a0конца сеанса.',
+          'В полосе одна строка: на\u00a0телефоне заголовок и\u00a0ссылка, срок с\u00a0600, описание с\u00a01024. Длиннее — многоточие.',
+          'Блок — перед формой заявки. Заголовок до\u00a024 знаков, срок до\u00a016 (обязателен), описание до\u00a0140, кнопка до\u00a020.',
+          'Картинки нет: растр рисуется CSS и\u00a0один на\u00a0любую акцию. Весь текст — в\u00a0полях.',
+          'Блок стоит вплотную к\u00a0форме заявки, отступа между ними нет.',
+          'Выключена акция — нет ни\u00a0полосы, ни\u00a0блока.',
+        ]}
+      >
+        <PromoBlock />
+      </Kit>
+
+      <Kit
+        id="kit-reviews"
+        title="Отзывы"
+        file="components/blocks/Reviews.tsx · components/blocks/ReviewForm.tsx"
+        notes={[
+          'Полоса — на\u00a0главной после работ и\u00a0в\u00a0контактах: оценка, три последних отзыва (на\u00a0телефоне два), ссылка на\u00a0все.',
+          'Карточка: текст до\u00a03000 знаков, в\u00a0карточке 8 строк, длиннее — «Читать полностью». Фото до\u00a05, превью 72×72.',
+          'Страница /reviews: сводка, отзывы по\u00a010, форма внизу (#otzyv). Нет отзывов — «Отзывов пока нет».',
+        ]}
+      >
+        <ReviewsStrip />
       </Kit>
 
       <Kit
@@ -337,7 +370,7 @@ export default function UiKitPage() {
             <fieldset className="ls-way">
               <legend className="ls-sr-only">Как удобнее ответить</legend>
               <div className="ls-way-row">
-                {['Telegram', 'WhatsApp', 'Звонок'].map((c, i) => (
+                {['Telegram', 'WhatsApp*', 'Звонок'].map((c, i) => (
                   <label key={c}>
                     <input type="radio" name="kit-way" defaultChecked={i === 0} />
                     <span>{c}</span>

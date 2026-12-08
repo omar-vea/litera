@@ -3,6 +3,7 @@ import { SiteHeader } from '@/components/layout/SiteHeader';
 import { BackLink } from '@/components/blocks/BackLink';
 import { Directions } from '@/components/blocks/Directions';
 import { LeadForm } from '@/components/blocks/LeadForm';
+import { Proof } from '@/components/blocks/Proof';
 import { ProdPage } from '@/components/prod/ProdPage';
 
 export const metadata: Metadata = {
@@ -39,6 +40,7 @@ function Missing() {
         <i className="ls-chat-sentinel" aria-hidden="true" />
         <Directions afterText />
         <LeadForm />
+        <Proof />
       </div>
     </main>
   );

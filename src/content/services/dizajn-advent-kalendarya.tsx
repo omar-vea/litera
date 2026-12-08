@@ -575,7 +575,7 @@ export const advent: ServiceData = {
     ),
   },
   related: {
-    title: 'Ещё из\u00a0календарей',
+    title: 'Ещё календари и\u00a0наборы',
     all: { href: '/dizajn-kalendarya', label: 'Весь раздел' },
     items: [
       {
@@ -595,6 +595,12 @@ export const advent: ServiceData = {
         title: 'Перекидные',
         note: 'Настенный, двенадцать разворотов под\u00a0ваши фотографии',
         href: '/dizajn-perekidnogo-kalendarya',
+      },
+      {
+        img: { src: '/img/nabory/korobka.jpg', alt: 'Кашированная коробка подарочного набора' },
+        title: 'Новогодние наборы',
+        note: 'Адвент вместе с\u00a0другими подарками в\u00a0одной коробке',
+        href: '/novogodnie-nabory',
       },
     ],
   },

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { Post } from '@/content/blog';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { BackLink } from '@/components/blocks/BackLink';
-import { PostRows } from '@/components/blocks/BlogList';
+import { PostCards } from '@/components/blocks/BlogList';
 import { Proof } from '@/components/blocks/Proof';
 import { LeadForm } from '@/components/blocks/LeadForm';
 import '@/styles/shared/article.css';
@@ -11,6 +11,8 @@ export type TextData = {
   back: { href: string; label: string };
   title: string;
   meta?: string;
+  /** строка под заголовком */
+  lead?: string;
   /** текст страницы: документ или кейс */
   body?: ReactNode;
   /** или список записей: «Кейсы» */
@@ -28,6 +30,7 @@ export function TextTemplate({ data }: { data: TextData }) {
         <BackLink href={data.back.href} label={data.back.label} />
         <h1 className="ls-title">{data.title}</h1>
         {data.meta && <p className="ls-article-meta">{data.meta}</p>}
+        {data.lead && <p className="ls-desc">{data.lead}</p>}
       </div>
       <div className="ls-rest">
         <i className="ls-rest-sentinel" aria-hidden="true" />
@@ -35,7 +38,8 @@ export function TextTemplate({ data }: { data: TextData }) {
         {data.body && <article className="ls-article">{data.body}</article>}
         {data.list && (
           <section className="ls-blog">
-            <PostRows posts={data.list} />
+            {/* карточками, как «Новое» в блоге: строки с превью 112 px выглядели заглушкой */}
+            <PostCards posts={data.list} />
           </section>
         )}
         {data.form && (

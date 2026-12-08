@@ -79,8 +79,18 @@ const byName = (name: string) => {
   return (p: ProdProject) => words.length > 0 && words.every((w) => norm(p.title).includes(w));
 };
 
-/** Работы по продуктовым тегам (нет тега — по названию услуги): меньше трёх — блока нет. */
-function works(projects: ProdProject[], tax: string[], skip?: number, name?: string): WorksSet | undefined {
+/** Работы по продуктовым тегам (нет тега — по названию услуги): меньше трёх — блока нет.
+ *  Ручные страницы услуг берут отсюда же, чтобы работы подбирались одинаково. */
+/** «Цифровая печать» → «цифровая печать», но «УФ-печать» и «DTF» как есть. */
+const lowFirst = (s?: string) =>
+  !s || /^\p{Lu}\p{Lu}/u.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1);
+
+export function works(
+  projects: ProdProject[],
+  tax: string[],
+  skip?: number,
+  name?: string,
+): WorksSet | undefined {
   const named = name ? byName(name) : () => false;
   const list = projects
     .filter((p) => p.id !== skip && p.slides.length && (p.prod.some((t) => tax.includes(t)) || named(p)))
@@ -90,7 +100,10 @@ function works(projects: ProdProject[], tax: string[], skip?: number, name?: str
     title: 'Работы',
     works: list.map((p) => ({
       title: p.title,
-      tags: [p.ind[0] || p.prod[0], p.tech[0]?.toLowerCase()].filter(Boolean).join(' · '),
+      // «Автомобили | Транспорт» в отрасли из CMS — через запятую, черта рядом с точкой-разделителем путает
+      tags: [(p.ind[0] || p.prod[0])?.replace(/\s*\|\s*/g, ', '), lowFirst(p.tech[0])]
+        .filter(Boolean)
+        .join(' · '),
       href: `/projects/${p.id}`,
       shots: p.slides.slice(0, 3),
     })),
