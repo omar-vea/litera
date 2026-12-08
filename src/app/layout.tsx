@@ -7,6 +7,7 @@ import { ChatWidget } from '@/components/layout/ChatWidget';
 import { CursorLabel } from '@/components/layout/CursorLabel';
 import { CopyContact } from '@/components/layout/CopyContact';
 import { Metrika } from '@/components/layout/Metrika';
+import { PromoBar } from '@/components/layout/PromoBar';
 import '@/styles/site.css';
 
 // Inter двумя файлами с диапазонами символов, как в прототипе: кириллица
@@ -73,6 +74,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="ls-skip" href="#main">
           К&nbsp;содержанию
         </a>
+        {/* Над карточкой страницы, а не в ней: на широком экране карточка — сетка,
+            шаблоны расставляют свои части по её рядам, и полоса уезжала вниз. */}
+        <PromoBar />
         {children}
         <Footer />
         <CookieNotice />
