@@ -3,6 +3,7 @@ import { SiteHeader } from '@/components/layout/SiteHeader';
 import { BackLink } from '@/components/blocks/BackLink';
 import { Directions } from '@/components/blocks/Directions';
 import { LeadForm } from '@/components/blocks/LeadForm';
+import { Proof } from '@/components/blocks/Proof';
 import { ProdPage } from '@/components/prod/ProdPage';
 
 export const metadata: Metadata = {
@@ -30,7 +31,8 @@ function Missing() {
         <BackLink href="/" label="Главная" />
         <h1 className="ls-title">Такой страницы нет</h1>
         <p className="ls-desc">
-          Возможно, она переехала. Всё, что мы делаем, — ниже, а если не найдёте своё, напишите: подскажем.
+          Возможно, она переехала. Всё, что мы делаем, — ниже, а&nbsp;если не&nbsp;найдёте своё, напишите:
+          подскажем.
         </p>
       </div>
       <div className="ls-rest">
@@ -38,6 +40,7 @@ function Missing() {
         <i className="ls-chat-sentinel" aria-hidden="true" />
         <Directions afterText />
         <LeadForm />
+        <Proof />
       </div>
     </main>
   );

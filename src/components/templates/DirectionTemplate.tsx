@@ -8,6 +8,7 @@ import { HowWeWork } from '@/components/blocks/HowWeWork';
 import { About } from '@/components/blocks/About';
 import { Proof } from '@/components/blocks/Proof';
 import { LeadForm } from '@/components/blocks/LeadForm';
+import { PromoBlock } from '@/components/blocks/PromoBlock';
 import { Directions } from '@/components/blocks/Directions';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { pageMetadata } from './metadata';
@@ -35,6 +36,7 @@ export function DirectionTemplate({ page }: { page: DirectionPage }) {
         {page.works && <Works set={page.works} />}
         <HowWeWork steps={page.how?.steps} total={page.how?.total} />
         {page.about && <About {...page.about} />}
+        <PromoBlock />
         <LeadForm />
         <Directions title="Другие направления" exclude={page.slug} more />
         <Proof />

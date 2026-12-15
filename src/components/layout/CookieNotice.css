@@ -37,12 +37,26 @@
   text-decoration-color: var(--paper);
 }
 
-/* вид и размер берёт у `.ls-btn btn-light btn-s`, здесь только место в полосе */
-.ls-cookie .ls-cookie-ok {
+/* Две кнопки одного размера: отказ не прячем мелкой ссылкой. Вид берут
+   у `.ls-btn btn-s`; «Отказаться» — контур на тёмном. */
+.ls-cookie-act {
   flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ls-cookie-no {
+  background: transparent;
+  color: var(--paper);
+  border: 1.5px solid var(--line-dark-2);
+}
+@media (hover: hover) {
+  .ls-cookie-no:hover {
+    border-color: var(--paper);
+  }
 }
 .ls-cookie a:focus-visible,
-.ls-cookie-ok:focus-visible {
+.ls-cookie-act .ls-btn:focus-visible {
   outline: 2px solid var(--paper);
   outline-offset: 3px;
 }
@@ -57,13 +71,15 @@
     justify-content: space-between;
     gap: 40px;
   }
-  /* Текст умещается в строку: 118 знаков при кегле 12 — это 763 пикселя,
-     а под содержимое даже при окне 1024 остаётся 928. Переносить нечего. */
+  /* Текст в две строки на 1024 и в одну с 1280: ширину не ограничиваем. */
   .ls-cookie p {
     max-width: none;
   }
+  .ls-cookie-act {
+    flex-direction: row;
+  }
   /* тап-цель 44 нужна пальцу, мышью хватит 40 */
-  .ls-cookie .ls-cookie-ok {
+  .ls-cookie-act .ls-btn {
     height: 40px;
   }
 }

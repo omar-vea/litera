@@ -1,3 +1,4 @@
+import { og } from '@/lib/og';
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import { site } from '@/content/site';
@@ -7,8 +8,10 @@ import { Directions } from '@/components/blocks/Directions';
 import { Messengers } from '@/components/blocks/Messengers';
 import { Works } from '@/components/blocks/Works';
 import { HowWeWork } from '@/components/blocks/HowWeWork';
+import { ReviewsStrip } from '@/components/blocks/Reviews';
 import { Clients, Proof } from '@/components/blocks/Proof';
 import { LeadForm } from '@/components/blocks/LeadForm';
+import { PromoBlock } from '@/components/blocks/PromoBlock';
 import { JsonLd } from '@/components/ui/JsonLd';
 import './home.css';
 
@@ -17,13 +20,13 @@ export const metadata: Metadata = {
   description:
     'Дизайн-студия со своей типографией в Москве: полиграфия, упаковка, логотипы и фирменный стиль, корпоративный брендинг. Нарисуем макет и напечатаем тираж.',
   alternates: { canonical: '/' },
-  openGraph: {
+  openGraph: og({
     title: `${site.name} — дизайн и печать в Москве`,
     description:
       'Дизайн-студия со своей типографией: полиграфия, упаковка, логотипы, корпоративный брендинг.',
     url: '/',
     images: ['/img/home-hero.jpg'],
-  },
+  }),
 };
 
 export default function HomePage() {
@@ -61,9 +64,10 @@ export default function HomePage() {
             />
           </figure>
           <section className="ls-home-head">
-            <h1 className="ls-title">Дизайн-студия со своей типографией</h1>
+            <h1 className="ls-title">Дизайн-студия со&nbsp;своей типографией</h1>
             <p className="ls-desc">
-              Рисуем макет и печатаем тираж в Москве, без посредников. Посчитаем под ваш тираж и срок.
+              Рисуем макет и&nbsp;печатаем тираж в&nbsp;Москве, без&nbsp;посредников. Посчитаем под&nbsp;ваш
+              тираж и&nbsp;срок.
             </p>
             <div className="ls-cta">
               <a className="ls-btn ls-btn-main" href="#zayavka">
@@ -81,15 +85,20 @@ export default function HomePage() {
 
           <Directions>
             <p className="ls-dirs-else">
-              Не нашли своё&nbsp;— всё равно напишите. К нам приходят с колодой Таро, суперобложкой для книги
-              и настольной игрой. <a href="#zayavka">Опишите задачу</a>&nbsp;— разберёмся.
+              <span>
+                Не&nbsp;нашли своё? К&nbsp;нам приходят и&nbsp;с&nbsp;колодой Таро,
+                и&nbsp;с&nbsp;суперобложкой для&nbsp;книги, и&nbsp;с&nbsp;настольной игрой.
+              </span>{' '}
+              <a href="#zayavka">Опишите задачу</a>
             </p>
           </Directions>
 
           <Works set={homeWorks} />
+          <ReviewsStrip />
           <HowWeWork />
+          <PromoBlock />
           <LeadForm />
-          <Proof />
+          <Proof clients={false} />
         </div>
       </main>
     </>

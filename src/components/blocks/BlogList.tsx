@@ -27,16 +27,7 @@ export function BlogList({ top, columns }: { top: Post[]; columns: Rubric[][] })
     <section className="ls-blog">
       <h2 className="ls-sr-only">Статьи</h2>
       <h3>Новое</h3>
-      <ul className="ls-blog-top">
-        {top.map((p) => (
-          <li key={p.href}>
-            <Link href={p.href}>
-              <Cover src={p.cover} width={544} height={300} />
-              <b>{typo(p.title)}</b>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <PostCards posts={top} />
       <div className="ls-blog-cols">
         {columns.map((col, i) => (
           <div key={i}>
@@ -58,6 +49,22 @@ function RubricList({ rubric }: { rubric: Rubric }) {
       <h3>{rubric.title}</h3>
       <PostRows posts={rubric.posts} />
     </>
+  );
+}
+
+/** Записи карточками: обложка и название крупно. «Новое» в блоге и список кейсов. */
+export function PostCards({ posts, className = '' }: { posts: Post[]; className?: string }) {
+  return (
+    <ul className={`ls-blog-top ${className}`.trim()}>
+      {posts.map((p) => (
+        <li key={p.href}>
+          <Link href={p.href}>
+            <Cover src={p.cover} width={544} height={300} />
+            <b>{typo(p.title)}</b>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 

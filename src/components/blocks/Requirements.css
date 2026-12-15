@@ -100,39 +100,6 @@
   margin: var(--gap-block) var(--side) 0;
 }
 
-/* ── Содержание ───────────────────────────────────────────────
-   Оглавление стоит после врезки, а не первым блоком: тому, кто пришёл
-   по ссылке менеджера, нужен свой пункт, а тому, кто пришёл из блога, —
-   короткое правило. Список из 23 строк первым экраном отпугивает. */
-.ls-req-toc {
-  margin-top: var(--gap-block);
-  padding: 0 var(--side);
-}
-.ls-req-toc-h {
-  margin: 20px 0 0;
-  font-size: var(--t-cap);
-  color: var(--muted);
-}
-.ls-req-toc ul {
-  margin: 8px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.ls-req-toc li + li {
-  margin-top: 6px;
-}
-.ls-req-toc a {
-  font-size: var(--t-ui);
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
-  text-decoration-color: var(--line-strong);
-}
-.ls-req-toc a:hover {
-  text-decoration-color: var(--ink);
-}
-
 /* ── Разделы ─────────────────────────────────────────────────── */
 .ls-req-group {
   margin-top: var(--gap-block);
@@ -310,25 +277,55 @@
   .ls-req-rules ul {
     grid-template-columns: repeat(3, 1fr);
   }
-  /* Каждая группа — своя колонка: подпись над своим списком. Раньше список
-     группы резался на две колонки, и правая половина висела без подписи.
-     Разметка плоская (подпись, список, подпись, список), колонки раскладывает
-     сетка: подписи во второй строке, списки в третьей. */
-  .ls-req-toc {
+}
+
+/* Десктоп: группа — подпись слева, список справа. Подпись липнет, пока
+   листаешь её пункты: так видно, в каком разделе находишься, и отдельное
+   оглавление не нужно (оно повторяло те же 23 пункта). */
+@media (min-width: 1024px) {
+  .ls-req-group {
     display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr;
-    column-gap: 32px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: 80px;
+    align-items: start;
+    margin-top: 0;
+    padding-top: 48px;
+    padding-bottom: 48px;
+    background-image: linear-gradient(var(--line), var(--line));
+    background-size: calc(100% - 2 * var(--side)) 1px;
+    background-position: var(--side) 0;
+    background-repeat: no-repeat;
   }
-  .ls-req-toc h2 {
-    grid-row: 1;
-    grid-column: 1 / -1;
+  .ls-req-top + .ls-req-group {
+    margin-top: var(--gap-block);
   }
-  .ls-req-toc-h {
-    grid-row: 2;
+  /* список без своего верхнего отступа: первая строка на одной линии с подписью */
+  .ls-req-group .ls-qa-list {
+    margin-top: -14px;
   }
-  .ls-req-toc ul {
-    grid-row: 3;
+  .ls-req-group h2 {
+    position: sticky;
+    top: 96px;
+    margin: 0;
+    font-size: var(--t-lead);
+    line-height: 1.15;
+  }
+}
+
+/* Чек-лист и врезка «пришлите, проверим» рядом: по отдельности обе висели
+   у левого края, справа оставалась пустая половина экрана. */
+@media (min-width: 1024px) {
+  .ls-req-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    column-gap: 80px;
+    align-items: end;
+    padding: 0 var(--side);
+  }
+  .ls-req-top > .ls-req-check {
+    padding: 0;
+  }
+  .ls-req-top > .ls-req-cta {
+    margin: 0;
   }
 }

@@ -1,0 +1,5 @@
+# Механические правки: скрыты из git blame
+# git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# неразрывные пробелы после предлогов (scripts/qa/nbsp.mjs)
+7f468acdfd2a555cb2a721146bf2e5f1f68f27f8

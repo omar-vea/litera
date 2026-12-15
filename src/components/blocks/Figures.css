@@ -19,8 +19,8 @@
 }
 .ls-figures span {
   display: block;
-  margin-top: 7px;
-  font-size: var(--t-cap);
+  margin-top: 8px;
+  font-size: var(--t-ui);
   line-height: 1.35;
   color: var(--muted);
 }

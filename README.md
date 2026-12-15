@@ -72,6 +72,8 @@ npm run build    # статика в out/
 | `email` | клик по почте |
 | `messenger` | Telegram, WhatsApp, Max |
 | `social` | ВК, Дзен, Behance, YouTube |
+| `review` | отзыв отправлен |
+| `pdf` | скачали PDF (требования к макетам) |
 
 Клики ловит один слушатель в `src/components/layout/Metrika.tsx`, ссылки размечать не нужно.
 Новая цель: дописать в `src/lib/goal.ts` и вызвать `goal('имя')`.

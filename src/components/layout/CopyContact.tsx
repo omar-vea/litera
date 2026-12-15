@@ -52,7 +52,8 @@ export function CopyContact() {
     };
     const linkOf = (e: Event) =>
       (e.target as Element | null)?.closest?.<HTMLAnchorElement>(`${LINKS},${MAP}`) ?? null;
-    const label = (a: HTMLAnchorElement) => (a.matches(MAP) ? 'Открыть на Яндекс.Картах' : 'Скопировать');
+    const label = (a: HTMLAnchorElement) =>
+      a.matches(MAP) ? 'Открыть на\u00a0Яндекс.Картах' : 'Скопировать';
 
     const offer = (e: Event) => {
       const a = linkOf(e);

@@ -1,3 +1,4 @@
+import { og } from '@/lib/og';
 import type { Metadata } from 'next';
 import { site } from '@/content/site';
 import { blogColumns, blogTop } from '@/content/blog';
@@ -15,7 +16,12 @@ export const metadata: Metadata = {
   title: 'Блог',
   description,
   alternates: { canonical: '/blog' },
-  openGraph: { title: `Блог — ${site.name}`, description, url: '/blog', images: ['/img/works/gift-1.jpg'] },
+  openGraph: og({
+    title: `Блог — ${site.name}`,
+    description,
+    url: '/blog',
+    images: ['/img/works/gift-1.jpg'],
+  }),
 };
 
 export default function BlogPage() {
@@ -36,8 +42,8 @@ export default function BlogPage() {
         <BackLink href="/" label="Главная" />
         <h1 className="ls-title">Блог</h1>
         <p className="ls-desc">
-          Как подготовить макет, чем тиснение отличается от фольги и когда заказывать календари. Пишем из
-          типографии, а не из интернета.
+          Как подготовить макет, чем тиснение отличается от&nbsp;фольги и&nbsp;когда заказывать календари.
+          Пишем из&nbsp;типографии, а&nbsp;не&nbsp;из&nbsp;интернета.
         </p>
       </div>
       <div className="ls-rest">

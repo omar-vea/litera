@@ -30,8 +30,11 @@ export function Clients() {
   );
 }
 
-/** Последний блок перед футером на всех страницах: цифры студии и лента клиентов. */
-export function Proof() {
+/**
+ * Последний блок перед футером на всех страницах: цифры студии и лента клиентов.
+ * На главной лента уже стоит под первым экраном — там `clients={false}`.
+ */
+export function Proof({ clients = true }: { clients?: boolean }) {
   return (
     <div className="ls-proof">
       <section className="ls-figures" aria-label="Студия в цифрах">
@@ -42,7 +45,7 @@ export function Proof() {
           </div>
         ))}
       </section>
-      <Clients />
+      {clients && <Clients />}
     </div>
   );
 }

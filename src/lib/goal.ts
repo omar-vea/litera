@@ -11,7 +11,7 @@ declare global {
 
 export const YM_ID = Number(process.env.NEXT_PUBLIC_YM_ID) || 0;
 
-export type Goal = 'lead' | 'phone' | 'email' | 'messenger' | 'social';
+export type Goal = 'lead' | 'phone' | 'email' | 'messenger' | 'social' | 'review' | 'pdf';
 
 export function goal(name: Goal) {
   if (YM_ID) window.ym?.(YM_ID, 'reachGoal', name);

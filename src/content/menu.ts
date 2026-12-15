@@ -33,7 +33,7 @@ export const menu: MenuGroup[] = [
         href: '/dizajn-shirokoformatnoj-poligrafii',
       },
       {
-        label: 'Меню и прайсы',
+        label: 'Меню и\u00a0прайсы',
         href: '/dizajn-dlya-bara',
       },
       {
@@ -45,7 +45,7 @@ export const menu: MenuGroup[] = [
         href: '/svadebnaya-poligrafiya',
       },
       {
-        label: 'Карты и настольные игры',
+        label: 'Карты и\u00a0настольные игры',
         href: '/karty-i-nastolnye-igry',
       },
       {
@@ -53,13 +53,13 @@ export const menu: MenuGroup[] = [
         href: '/illyustracii',
       },
       {
-        label: 'Подготовка к печати',
+        label: 'Подготовка к\u00a0печати',
         href: '/prepress',
       },
     ],
   },
   {
-    title: 'Упаковка и этикетки',
+    title: 'Упаковка и\u00a0этикетки',
     href: '/upakovka-i-etiketki',
     items: [
       {
@@ -71,15 +71,15 @@ export const menu: MenuGroup[] = [
         href: '/dizajn-i-pechat-korobok-iz-kartona',
       },
       {
-        label: 'Коробки из МГК',
+        label: 'Коробки из\u00a0МГК',
         href: '/dizajn-i-pechat-korobok-iz-mgk',
       },
       {
-        label: 'Ложементы и вставки',
+        label: 'Ложементы и\u00a0вставки',
         href: '/dizajn-i-pechat-korobok-s-lozhementom',
       },
       {
-        label: 'Этикетки и наклейки',
+        label: 'Этикетки и\u00a0наклейки',
         href: '/dizajn-naklejki',
       },
       {
@@ -90,7 +90,7 @@ export const menu: MenuGroup[] = [
     ],
   },
   {
-    title: 'Логотип и фирменный стиль',
+    title: 'Логотип и\u00a0фирменный стиль',
     href: '/razrabotka-dizajna-logotipa-kompanii',
     items: [
       {
@@ -98,7 +98,7 @@ export const menu: MenuGroup[] = [
         href: '/razrabotka-dizajna-maskota-brenda',
       },
       {
-        label: 'Брендбук и гайдлайн',
+        label: 'Брендбук и\u00a0гайдлайн',
         href: '/razrabotka-brendbuka',
       },
       {

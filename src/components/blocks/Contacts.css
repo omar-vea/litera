@@ -1,59 +1,66 @@
-/* Контакты. Из поиска сюда почти не приходят — это
-   страница для тех, кто уже в разговоре: как позвонить, как дойти, где
-   забрать тираж, как оплатить, реквизиты для бухгалтерии. Поэтому сверху
-   каналы связи крупно, дальше практические разделы, реквизиты свёрнуты. */
+/* Контакты. Страница для тех, кто уже в разговоре: как связаться, где
+   забрать тираж, как оплатить, реквизиты для бухгалтерии.
 
-/* Каналы связи: телефон и почта крупно, мессенджеры строкой ссылок.
-   Телефон и почта — те же ссылки, что в футере: на десктопе копируются
-   (copy-contact.js), на телефоне звонят и пишут. */
+   Одна система на всю страницу, чтобы не было каши:
+   — ячейка «подпись мелко серым → значение → пояснение» (каналы, доставка,
+     пары в карточках, реквизиты);
+   — тонкая линия над ячейкой вместо рамок;
+   — серые карточки только для двух мест, куда можно приехать;
+   — крупный заголовок только у разделов, внутри них заголовков нет. */
+
+/* ── Каналы связи ─────────────────────────────────────────────── */
 .ls-contacts {
   margin-top: 32px;
   padding: 0 var(--side);
 }
-.ls-contacts ul {
+.ls-contacts-cells {
+  display: grid;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.ls-contacts li + li {
-  margin-top: 18px;
+.ls-contacts-cells li {
+  padding: 16px 0 18px;
+  border-top: 1px solid var(--line);
 }
-.ls-contacts li a {
+.ls-contacts-term {
   display: block;
+  font-size: var(--t-cap);
+  color: var(--muted);
+}
+.ls-contacts-value {
+  display: inline-block;
+  margin-top: 6px;
   color: var(--ink);
   text-decoration: none;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: var(--t-lead);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  font-size: var(--t-sub);
+  line-height: 1.15;
   font-variant-numeric: tabular-nums;
-  word-break: break-word;
+  white-space: nowrap;
 }
-.ls-contacts li a:hover {
+.ls-contacts-value:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-thickness: 1.5px;
 }
-.ls-contacts li a:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-}
-.ls-contacts li span {
+.ls-contacts-note {
   display: block;
   margin-top: 4px;
-  font-size: var(--t-cap);
-  color: var(--muted);
+  font-size: var(--t-ui);
+  color: var(--ink-2);
 }
 .ls-contacts-im {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
-  margin: 22px 0 0;
-  font-size: var(--t-base);
+  gap: 4px 16px;
+  margin-top: 6px;
 }
-.ls-contacts-im a {
+.ls-contacts-im a,
+.ls-contacts-sec a:not(.ls-btn) {
   color: var(--ink);
+  font-size: var(--t-base);
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
@@ -63,207 +70,216 @@
   text-decoration-color: var(--ink);
 }
 .ls-contacts-hours {
-  margin: 22px 0 0;
+  margin: 12px 0 0;
   font-size: var(--t-ui);
-  color: var(--ink-2);
+  color: var(--muted);
 }
 
-/* Практические разделы: офис, получение заказа, оплата. Заголовок секции
-   общий (h2 из page.css), внутри пары «подзаголовок — текст» как в паспорте
-   кейса, но строками: здесь тексты длинные, колонками не читаются. */
-.ls-contacts-block {
+/* ── Разделы ──────────────────────────────────────────────────── */
+.ls-contacts-sec {
   margin-top: var(--gap-block);
   padding: 0 var(--side);
 }
-.ls-contacts-block h2 {
-  margin-bottom: 14px;
+.ls-contacts-sec h2 {
+  margin-bottom: 20px;
 }
-.ls-contacts-block p {
+
+/* Пары «подпись — текст»: общий вид для карточек, доставки и реквизитов. */
+.ls-contacts-sec dl {
   margin: 0;
-  font-size: var(--t-base);
-  line-height: 1.5;
-  text-wrap: pretty;
 }
-.ls-contacts-block p + p {
-  margin-top: 12px;
+.ls-contacts-sec dl > div {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
 }
-/* До десктопа обёртки колонок прозрачны, блоки идут в порядке страницы. */
-.ls-contacts-cols {
-  display: flex;
-  flex-direction: column;
+.ls-contacts-sec dt {
+  font-size: var(--t-cap);
+  color: var(--muted);
 }
-.ls-contacts-col {
-  display: contents;
-}
-.ls-o1 {
-  order: 1;
-}
-.ls-o2 {
-  order: 2;
-}
-.ls-o3 {
-  order: 3;
-}
-.ls-o4 {
-  order: 4;
-}
-.ls-o5 {
-  order: 5;
-}
-.ls-contacts-block dl {
-  margin: 20px 0 0;
-}
-.ls-contacts-block dt {
-  margin-top: 18px;
-  font-size: var(--t-ui);
-  font-weight: 600;
-  color: var(--ink);
-}
-.ls-contacts-block dt:first-child {
-  margin-top: 0;
-}
-.ls-contacts-block dd {
+.ls-contacts-sec dd {
   margin: 4px 0 0;
   font-size: var(--t-ui);
   line-height: 1.5;
-  color: var(--ink-2);
+  color: var(--ink);
   text-wrap: pretty;
 }
-.ls-contacts-block a:not(.ls-btn) {
+
+/* ── Где забрать: две одинаковые карточки ─────────────────────── */
+.ls-places {
+  display: grid;
+  gap: 12px;
+}
+.ls-place {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 20px 8px;
+  background: var(--surface);
+}
+.ls-place-kicker {
+  margin: 0;
+  font-size: var(--t-ui);
+  color: var(--muted);
+}
+.ls-place h3 {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--t-lead);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.ls-place-detail {
+  margin: 10px 0 0;
+  font-size: var(--t-base);
+  line-height: 1.45;
   color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
-  text-decoration-color: var(--line-strong);
 }
-.ls-contacts-block a:not(.ls-btn):hover {
-  text-decoration-color: var(--ink);
+.ls-place-hours {
+  margin: 4px 0 0;
+  font-size: var(--t-ui);
+  color: var(--ink-2);
 }
-/* кнопка «Открыть на карте»: контурная, под адресом */
-.ls-contacts-block .ls-btn {
-  margin-top: 16px;
-  width: 100%;
+.ls-place .ls-btn {
+  margin-top: 20px;
+  align-self: flex-start;
 }
-
-/* Блок «Заказ уже в работе?»: рамка общая с врезкой в статье
-   (`.ls-article-cta`), здесь ей нужны только поля — своей секцией
-   она их не получает. */
-.ls-contacts-status {
-  margin: var(--gap-block) var(--side) 0;
+.ls-place-pairs {
+  margin-top: 24px !important;
+}
+.ls-place-pairs > div {
+  border-top-color: var(--line-strong) !important;
 }
 
-/* Снимок входа и схема двора — их же картинки с litera.studio/contacts.
-   Стоят каждая под своим пунктом: фото под «как пройти», схема под
-   «на машине». Словами это описано в соседнем `dd`, но «слева от
-   трансформаторной будки» проверяется одним взглядом, а не чтением.
-   На телефоне выходят на поля: схема мелкая, в колонке 350 номера
-   корпусов не читаются. */
-.ls-contacts-block figure {
-  margin: 16px calc(-1 * var(--side)) 0;
+/* Снимок входа и схема двора — под карточками, одной высоты. */
+.ls-place-pics {
+  display: grid;
+  gap: 20px;
+  margin-top: 24px;
 }
-.ls-contacts-block figure img {
+.ls-place-pics figure {
+  margin: 0;
+}
+.ls-place-pics img {
   display: block;
   width: 100%;
   height: auto;
   background: var(--placeholder);
 }
-.ls-contacts-block figcaption {
-  margin: 8px var(--side) 0;
+.ls-place-pics figcaption {
+  margin-top: 8px;
   font-size: var(--t-cap);
   line-height: 1.45;
   color: var(--muted);
-}
-.ls-contacts-block figure + dl {
-  margin-top: 20px;
 }
 
-/* Реквизиты: пары «поле — значение» с табличными цифрами, чтобы счёт можно
-   было сверить. Раньше лежали в свёрнутой строке `.ls-qa`, теперь открыты:
-   прятать за раскрытием нечего, на странице это последний
-   блок, никому не мешает, а бухгалтеру лишний тап. */
-.ls-contacts-req .ls-req-name {
-  margin: 0 0 4px;
-  font-weight: 600;
+/* ── Доставка и оплата: ячейки строкой ───────────────────────── */
+.ls-contacts-facts {
+  display: grid;
 }
-.ls-contacts-req dl {
-  margin: 12px 0 0;
+
+/* ── Реквизиты: строка с кнопкой, список по раскрытию ────────── */
+.ls-req-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
 }
-.ls-contacts-req dt {
-  margin-top: 12px;
-  font-size: var(--t-cap);
-  font-weight: 400;
+.ls-contacts-req h2 {
+  margin-bottom: 6px;
+}
+.ls-req-name {
+  margin: 0;
+  font-size: var(--t-base);
+  color: var(--ink-2);
+}
+.ls-req-copy {
+  margin: 0;
+}
+.ls-req-all {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.ls-req-all summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0;
+  font-size: var(--t-ui);
+  cursor: pointer;
+  list-style: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-strong);
+}
+.ls-req-all summary::-webkit-details-marker {
+  display: none;
+}
+.ls-req-all summary::after {
+  content: '+';
+  font-size: var(--t-base);
   color: var(--muted);
 }
+.ls-req-all[open] summary::after {
+  content: '−';
+}
+.ls-req-all summary:hover {
+  text-decoration-color: var(--ink);
+}
 .ls-contacts-req dd {
-  margin: 2px 0 0;
-  padding: 0;
-  font-size: var(--t-ui);
-  line-height: 1.45;
-  color: var(--ink);
   font-variant-numeric: tabular-nums;
   user-select: all;
 }
 
-/* Кнопка «Скопировать реквизиты»: их единственный сценарий — отправить
-   всё в бухгалтерию, выделять руками девять полей никто не станет. */
-.ls-req-copy {
-  margin: 4px 0 16px;
-}
-.ls-req-copy .ls-btn {
-  width: 100%;
+/* ── Планшет ─────────────────────────────────────────────────── */
+@media (min-width: 600px) {
+  .ls-contacts-cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+  .ls-place-pics {
+    grid-template-columns: 1fr 1fr;
+  }
+  /* рядом — одной высоты: снимок кадрируется, схема вписывается целиком */
+  .ls-place-pics img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .ls-place-pics figure:last-child img {
+    object-fit: contain;
+    background: none;
+  }
+  .ls-place {
+    padding: 28px 28px 12px;
+  }
+  .ls-contacts-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+  .ls-contacts-req dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
 }
 
-@media (min-width: 600px) {
-  .ls-contacts-block p,
-  .ls-contacts-block dd {
-    max-width: 62ch;
-  }
-  /* на широком поля есть у самой секции — кадру навылет незачем */
-  .ls-contacts-block figure {
-    margin-inline: 0;
-    max-width: 62ch;
-  }
-  .ls-contacts-block figcaption {
-    margin-inline: 0;
-  }
-  /* кнопки по содержимому с той же ширины, что кадр и текст ушли в колонку:
-     на 768 кнопка во всю ширину торчала правее кадра */
-  .ls-contacts-block .ls-btn {
-    width: fit-content;
-    min-width: 220px;
-  }
-  .ls-req-copy .ls-btn {
-    width: fit-content;
-  }
-}
+/* ── Десктоп ─────────────────────────────────────────────────── */
 @media (min-width: 1024px) {
-  .ls-contacts ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px 56px;
+  .ls-contacts-cells {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .ls-contacts li + li {
-    margin-top: 0;
-  }
-  /* Две колонки-обёртки: `columns` балансировал высоту и уносил склад
-     под офис, под реквизитами справа оставалось полэкрана пустоты. */
-  .ls-contacts-cols {
-    display: grid;
+  .ls-places {
     grid-template-columns: 1fr 1fr;
-    column-gap: 80px;
-    align-items: start;
-    padding: var(--gap-block) var(--side) 0;
+    gap: 20px;
   }
-  .ls-contacts-col {
-    display: block;
+  .ls-place {
+    padding: 36px 36px 16px;
   }
-  /* Поля страницы даёт обёртка. У блоков свои поля по --side, и в колонке
-     они считались ещё раз: на 1920 от колонки оставалось 240 пикселей. */
-  .ls-contacts-col > .ls-contacts-block {
-    padding-left: 0;
-    padding-right: 0;
+  .ls-place-pics {
+    gap: 20px;
+    margin-top: 20px;
   }
-  .ls-contacts-col > .ls-contacts-block:first-child {
-    margin-top: 0;
+  .ls-contacts-req dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

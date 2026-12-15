@@ -7,7 +7,8 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 
-const OUT = new URL('../out', import.meta.url).pathname;
+// OUT_DIR — отдать другую копию сборки (например, снимок для ревью, пока out/ пересобирается)
+const OUT = process.env.OUT_DIR || new URL('../out', import.meta.url).pathname;
 const BASE = '/litera';
 const PORT = +(process.env.PORT || 3100);
 const TYPES = {
@@ -28,7 +29,14 @@ const TYPES = {
 const file = async (p) => ((await stat(p).catch(() => null))?.isFile() ? p : null);
 
 createServer(async (req, res) => {
-  const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  // битый адрес («%E0%A4%A») не должен ронять сервер: отвечаем 400
+  let path;
+  try {
+    path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  } catch {
+    res.writeHead(400).end();
+    return;
+  }
   if (!path.startsWith(BASE)) {
     res.writeHead(302, { location: BASE + '/' }).end();
     return;

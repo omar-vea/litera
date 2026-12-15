@@ -60,9 +60,12 @@
 /* На 320 телефон и почта рядом не помещаются (135 + 148 при колонке 134),
    номер ломался по дефису — контакты в один столбик. */
 @media (max-width: 359px) {
+  /* и остальные группы: «Требования к макетам» ломалось рядом с однословными ссылками */
+  .ls-foot ul,
   .ls-foot-group:first-child > ul {
     grid-template-columns: 1fr;
     grid-template-rows: none;
+    grid-auto-flow: row;
   }
 }
 .ls-foot li + li {
@@ -187,6 +190,11 @@
   }
   .ls-foot .ls-fine p + p {
     margin-top: 0;
+  }
+  /* сноска про WhatsApp — отдельной строкой во всю ширину, под реквизитами */
+  .ls-foot .ls-fine .ls-fine-note {
+    grid-column: 1 / -1;
+    margin-top: 16px;
   }
 }
 
